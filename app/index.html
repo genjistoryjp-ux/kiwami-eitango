@@ -1285,6 +1285,14 @@ html{touch-action:manipulation}
 #sheetroot .k-grp.wt .wt-src :is(.input,.textarea,.select){background:var(--bg)}   /* the sheet's fields are on --fill, as this group is */
 .wt-rng .input{flex:1 1 64px;min-width:0;max-width:96px;text-align:center;font-family:var(--f-en);font-weight:600}
 .wt-rng .of{margin-left:auto;font-size:var(--fs-sub);color:var(--ink-2);white-space:nowrap}
+.wt-step{display:grid;gap:8px}
+.wt-step:empty{display:none}
+.chips.wt-lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wt-lv .chip{display:grid;justify-items:center;gap:1px;min-height:48px;padding:5px 4px;border-radius:12px;line-height:1.25}
+.wt-lv .chip .num{font-size:12px;font-weight:500;white-space:nowrap}
+.wt-mv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wt-mv .btn{width:100%}
+.wt-src > .k-srow.chc{padding:2px 0 0}
 .wt-info{display:grid;gap:4px;font-size:var(--fs-sub);color:var(--ink-2);line-height:1.5;overflow-wrap:anywhere}
 .wt-info:empty{display:none}
 .wt-info b{color:var(--ink)}
@@ -11231,10 +11239,13 @@ const SCAN_ACT = {
    JPEG. The PDF is made as soon as the page is drawn, and 保存/共有 wait for it (disabled), so 共有 is called straight from its tap
    (the browser's share needs that) ---------- */
 const WT_KEY = 'kiwami.wtest';
+/* 範囲's words by how far they are learned, named as 単語帳's filter chips name them (status()): [chip, the words, the file name's] */
+const WT_ST = {all: ['すべて', '', ''], new: ['未学習', '未学習の単語', '未学習'], learn: ['学習中', '学習中の単語', '学習中'], master: ['覚えた', '覚えた単語', '覚えた']};
 const WT = (() => {
-  const d = {src: 'range', list: 'jx', from: 1, to: 600, n: 100, dir: 'ej', ans: true, text: '', unk: false};
+  const d = {src: 'range', list: 'jx', from: 1, to: 600, n: 100, dir: 'ej', ans: true, text: '', unk: false, st: 'all'};
   try { const s = JSON.parse(lsGet(WT_KEY) || '{}');
     if (['range', 'own', 'weak'].includes(s.src)) d.src = s.src; if (typeof s.list === 'string') d.list = s.list;
+    if (WT_ST[s.st]) d.st = s.st;
     if (s.from === '' || s.from > 0) d.from = s.from; if (s.to === '' || s.to > 0) d.to = s.to;
     if ([20, 50, 100].includes(s.n)) d.n = s.n; if (['ej', 'je', 'mix'].includes(s.dir)) d.dir = s.dir;
     if (typeof s.ans === 'boolean') d.ans = s.ans; if (typeof s.text === 'string') d.text = s.text.slice(0, 20000); d.unk = !!s.unk;
@@ -11294,19 +11305,22 @@ function wtJq(m){
   return '';
 }
 /* a question: the word, its 英→和 cue (必修多義語: the part of speech when there is none), the 和→英 Japanese, the answers */
-function wtItem(w, m, key, deck, p){
+function wtItem(w, m, key, deck, p, ms){
   w = String(w || '').trim(); m = String(m || '').trim();
-  const a1 = wtPieces(m)[0] || m, s1 = wtSplit(a1), all = wtSplit(m).jp;
+  const a1 = wtPieces(m)[0] || m, s1 = wtSplit(a1);
+  // the answer: every meaning of the word (realize: 気づく／実現する), one sense after another with ／
+  const all = [...new Set((ms && ms.length ? ms : [m]).map(x => wtSplit(x).jp).filter(Boolean))].join('／');
   return {w, m, key, cue: s1.cue ? `(${s1.cue})` : deck === 'tagi' && p ? `（${p}）` : '', jq: wtJq(m), a1: s1.jp || a1, am: all || m};
 }
-const wtC = c => wtItem(c.w, c.m, c.deck + '|' + c.k, c.deck, c.p);
+const wtMs = ss => (ss || []).map(s => String(s?.m || '').trim()).filter(Boolean);
+const wtC = c => wtItem(c.w, c.m, c.deck + '|' + c.k, c.deck, c.p, wtMs((c.isS && c.parent ? c.parent : c).s));
 /* the words the test is picked from, and what its header says */
 function wtPool(){
   if (WT.src === 'own') {
     const a = analyzeImport(WT.text), items = [];
     for (const e of a.list) {
       if (e.c) items.push(wtC(e.c));
-      else if (e.own) items.push(wtItem(e.own.w, e.own.s?.[0]?.m, 'w:' + normW(e.own.w)));
+      else if (e.own) items.push(wtItem(e.own.w, e.own.s?.[0]?.m, 'w:' + normW(e.own.w), '', '', wtMs(e.own.s)));
       else if (e.nw.m || WT.unk) items.push(wtItem(e.nw.w, e.nw.m, 'w:' + normW(e.nw.w)));
     }
     return {items, a, miss: a.unknown.filter(x => !x.m), label: '自分で選んだ単語', tag: '自分の単語'};
@@ -11320,15 +11334,39 @@ function wtPool(){
     return {items, label: '苦手な単語', tag: '苦手'};
   }
   const L = wtList(); if (!L) return {items: [], label: '', tag: ''};
+  const [lo, hi] = wtRange(L), st = WT_ST[WT.st] ? WT.st : 'all';
+  const inR = L.cards.filter((c, i) => { const n = L.num ? L.num(c) : i + 1; return n >= lo && n <= hi; });
+  const items = (st === 'all' ? inR : inR.filter(c => status(prog(c)) === st)).map(wtC);
+  return {items, L, lo, hi, st, inR: inR.length, label: `${L.name}　${lo}〜${hi}${st === 'all' ? '' : `　${WT_ST[st][1]}`}`,
+    tag: (L.tag ? `${L.tag}_${lo}-${hi}` : `${lo}-${hi}`) + (st === 'all' ? '' : `_${WT_ST[st][2]}`)};
+}
+/* the range typed, inside the list and in order ([lo, hi]) */
+function wtRange(L){
   let lo = clamp(Math.floor(+WT.from) || L.min, L.min, L.max), hi = clamp(Math.floor(+WT.to) || L.max, L.min, L.max);
-  if (lo > hi) [lo, hi] = [hi, lo];
-  const items = L.cards.filter((c, i) => { const n = L.num ? L.num(c) : i + 1; return n >= lo && n <= hi; }).map(wtC);
-  return {items, L, lo, hi, label: `${L.name}　${lo}〜${hi}`, tag: L.tag ? `${L.tag}_${lo}-${hi}` : `${lo}-${hi}`};
+  return lo > hi ? [hi, lo] : [lo, hi];
+}
+/* under the range: 基礎・標準・発展 (受験英単語), and the next / the last as many words (1〜600 → 601〜1200) */
+function wtStepUI(){
+  const el = $('#wtstep'); if (!el) return;
+  const L = WT.src === 'range' && wtList(); if (!L) { el.innerHTML = ''; return; }
+  const [lo, hi] = wtRange(L), w = wtSpan(L, lo, hi), back = Math.min(w, lo - L.min), fwd = Math.min(w, L.max - hi);
+  const lv = L.id === 'jx' ? ['j1', 'j2', 'j3'].map(deckById).filter(Boolean).map(d => { const ns = d.cards.map(c => c.n).filter(n => n > 0); return ns.length && [d.nick, Math.min(...ns), Math.max(...ns)]; }).filter(Boolean) : [];
+  const fa = el.contains(document.activeElement) ? document.activeElement : null, fk = fa && `[data-act="${fa.dataset.act}"][data-${fa.dataset.v != null ? 'v' : 'a'}="${fa.dataset.v ?? fa.dataset.a}"]`;
+  el.innerHTML = (lv.length ? `<div class="chips wt-lv">${lv.map(([nm, a, b]) => `<button class="chip" data-act="wtLv" data-a="${a}" data-b="${b}" aria-pressed="${lo === a && hi === b}">${esc(nm)}<span class="num">${a}〜${b}</span></button>`).join('')}</div>` : '')
+    + (back || fwd ? `<div class="wt-mv"><button class="btn btn-ghost btn-sm" data-act="wtStep" data-v="-1"${back ? '' : ' disabled'}>‹ 前の${back || w}語</button><button class="btn btn-ghost btn-sm" data-act="wtStep" data-v="1"${fwd ? '' : ' disabled'}>次の${fwd || w}語 ›</button></div>` : '');
+  if (fk) { const b = el.querySelector(fk); (b && !b.disabled ? b : el.querySelector('button:not(:disabled)'))?.focus({preventScroll: true}); }   // a key or VoiceOver stays on the button it pressed
+}
+/* the step: the range's width, or at the list's end the width the steps came with (3601〜4105 goes back to 3001〜3600) */
+const wtSpan = (L, lo, hi) => hi === L.max && wtRun.span?.hi === hi && wtRun.span.w > hi - lo + 1 ? wtRun.span.w : hi - lo + 1;
+/* a new range from a button: in the boxes too, and drawn at once */
+function wtSetRange(a, b){
+  WT.from = a; WT.to = b; const f = $('#wtfrom'), t = $('#wtto'); if (f) f.value = a; if (t) t.value = b;
+  wtStepUI(); wtRefresh(0);
 }
 /* the questions: the pool in a random order kept until the pool changes or 並びを変える. 和→英 asks a Japanese only once in a test
    (機会 is opportunity and chance) and only the words that have one (wtJq); まぜる asks half of them that way where it can */
 function wtPick(P){
-  const sig = WT.src + '|' + (WT.src === 'range' ? `${P.L?.id}|${P.lo}|${P.hi}` : WT.src === 'own' ? WT.text + '|' + WT.unk : P.items.length);
+  const sig = WT.src + '|' + (WT.src === 'range' ? `${P.L?.id}|${P.lo}|${P.hi}|${P.st}` : WT.src === 'own' ? WT.text + '|' + WT.unk : P.items.length);
   if (wtRun.sig !== sig || !wtRun.order || wtRun.order.length !== P.items.length) {
     wtRun.sig = sig; wtRun.order = shuffle(P.items.map((_, i) => i)); wtRun.mix = null;
   }
@@ -11413,9 +11451,27 @@ function wtDraw(cv, qs, head, answers){
         return;
       }
       if (q.jp) fit(q.w, x2 + 1.4, y + fs * .1, aw, 400, fs * 1.04, WT_EF);
-      else if (q.m) { font(500, fs * .95); const full = x.measureText(q.am).width <= u(aw) / .85;   // every meaning when it fits at 85%, else the first
-        fit(full ? q.am : q.a1, x2 + 1.4, y, aw, 500, fs * .95); }
+      else if (q.m) ansAll(q.am, x2 + 1.4, y, aw);
     });
+  }
+  /* 英→和's answer: every meaning. One line when it fits (a little smaller or narrower is fine); else two lines broken at the
+     、 or ／ that makes them most even, when the row has room for two (in 50 rows: only when one line would get very narrow; its two lines are then a little
+     under 7pt, about 6pt, which reads better than one line at 7pt squeezed under 60%) */
+  function ansAll(s, X, y, aw){
+    const f0 = fs * .95; font(500, f0);
+    const need = x.measureText(s).width / u(aw), f2 = Math.min(f0, rh * (cap === 50 ? .44 : .42));
+    const two = f2 >= WT_MIN * .98 ? need > 1.2 : need * f0 / WT_MIN > 1.7;
+    if (!two) { fit(s, X, y, aw, 500, f0); return; }
+    font(500, f2); const wd = t => x.measureText(t).width;
+    let best = Math.ceil(s.length / 2), bw = Infinity, d = 0;
+    for (let i = 0; i < s.length - 1; i++) { const ch = s[i];
+      if (WT_OPEN.includes(ch)) d++; else if (WT_SHUT.includes(ch)) d = Math.max(0, d - 1);
+      else if (!d && '、／'.includes(ch)) { const w2 = Math.max(wd(s.slice(0, i + 1)), wd(s.slice(i + 1))) - (ch === '／' ? u(f2) * 2 : 0);   // rather between two meanings than inside one
+        if (w2 < bw) { bw = w2; best = i + 1; } } }
+    const l1 = s.slice(0, best).replace(/、$/, ''), l2 = s.slice(best);
+    // both lines one size: the longer one's (never under 7pt; past that each is made narrower)
+    font(500, f2); const f3 = Math.max(Math.min(f2, WT_MIN), Math.min(f2, f2 * u(aw) / Math.max(wd(l1), wd(l2))));
+    fit(l1, X, y - f2 * .58, aw, 500, f3); fit(l2, X, y + f2 * .58, aw, 500, f3);
   }
   x.textBaseline = 'alphabetic'; font(500, 2.5); put('極（きわみ）英単語', 105, 289, 'center');
   return cv;
@@ -11487,9 +11543,11 @@ async function wtDrawNow(){
   if (info && WT.src === 'own') info.innerHTML = !WT.text.trim() ? '' : `<p>見つかった単語 <b class="num">${P.items.filter(i => i.m).length}語</b></p>${P.miss.length ? `<p>アプリにない語：${esc(P.miss.slice(0, 12).map(x => x.w).join(', '))}${P.miss.length > 12 ? ` ほか${P.miss.length - 12}語` : ''}</p>
     <button class="k-srow" role="switch" aria-checked="${WT.unk}" data-act="wtUnk">${kTxt('ない語も出す', '解答は空欄')}<span class="k-sw" aria-hidden="true"></span></button>` : ''}`;
   if (info && WT.src === 'weak') info.innerHTML = P.items.length ? `<p>苦手な単語 <b class="num">${P.items.length}語</b></p>` : '<p>苦手な単語はまだありません</p>';
-  const sum = $('#wtsum'); if (sum) sum.textContent = qs.length ? `${P.items.length}語から ${qs.length}問（A4 ${WT.ans ? 2 : 1}枚）` : '';
+  const part = P.st && P.st !== 'all';   // 範囲 with 学習中 and the like: how many of the range are
+  const sum = $('#wtsum'); if (sum) sum.textContent = qs.length ? `${part ? `${WT_ST[P.st][0]} ${P.items.length}語（${P.inR}語中）` : `${P.items.length}語`}から ${qs.length}問（A4 ${WT.ans ? 2 : 1}枚）` : '';
+  wtStepUI();
   const pv = () => $('#wtpv');
-  if (!qs.length) { wtRun.drawn = wtRun.pdf = null; if (pv()) pv().innerHTML = '<p class="e">単語がありません</p>'; wtBtns(false); return; }
+  if (!qs.length) { wtRun.drawn = wtRun.pdf = null; if (pv()) pv().innerHTML = `<p class="e">${P.items.length && WT.dir === 'je' ? '和→英で出せる単語がありません' : part && P.inR ? `この範囲に${WT_ST[P.st][1]}はありません` : '単語がありません'}</p>`; wtBtns(false); return; }
   wtBtns(true);
   try {
     await wtFonts([...qs.flatMap(q => [q.jq, q.am, q.cue]), P.label, '英単語テスト解答日付名前範囲合格割目標分点数極きわみ英→和・和→英'].join(''));
@@ -11519,7 +11577,7 @@ function wtMakePdf(){
   const D = wtRun.drawn; if (!D) return Promise.resolve(null);
   if (wtRun.pdf?.ver === D.ver) return wtRun.pdf.p;
   const n = D.qs.length, name = `単語テスト_${D.P.tag}_${n}問${{ej: '', je: '_和英', mix: '_まぜる'}[D.dir]}.pdf`;
-  const rec = {ver: D.ver, p: wtPdfBlob(D.pages, `英単語テスト ${D.P.label.replace('　', ' ')}`).then(blob => ({blob, name, n}))};
+  const rec = {ver: D.ver, p: wtPdfBlob(D.pages, `英単語テスト ${D.P.label.replace(/　/g, ' ')}`).then(blob => ({blob, name, n}))};
   rec.p.catch(() => { if (wtRun.pdf === rec) wtRun.pdf = null; });   // a failed one is made again next time
   wtRun.pdf = rec; return rec.p;
 }
@@ -11529,10 +11587,11 @@ async function wtPdf(){
   for (let b; (b = wtRun.busy) && wtRun.drawn?.ver !== wtRun.ver; ) { await b; if (b === wtRun.busy) break; }
   return wtRun.drawn?.ver === wtRun.ver ? wtMakePdf() : null;
 }
+const wtGa = (r, how) => ga('wordtest_pdf', {n: r.n, src: WT.src, how, ...(WT.src === 'range' && WT.st !== 'all' ? {st: WT.st} : {})});
 function wtDownload(r){
   try {
     const url = URL.createObjectURL(r.blob), a = document.createElement('a'); a.href = url; a.download = r.name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000); toast('PDFを保存しました'); ga('wordtest_pdf', {n: r.n, src: WT.src, how: 'save'});
+    setTimeout(() => URL.revokeObjectURL(url), 60000); toast('PDFを保存しました'); wtGa(r, 'save');
   } catch(e) { toast('保存できませんでした'); }
 }
 /* 保存 / 共有 from a tap: one at a time, and a second tap right after does not give the same file twice */
@@ -11550,11 +11609,11 @@ async function wtShare(r){
     try {
       const b64 = await new Promise((ok, ng) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.onerror = ng; f.readAsDataURL(r.blob); });
       const {uri} = await natPlug('Filesystem').writeFile({path: r.name, data: b64, directory: 'CACHE'});
-      await natPlug('Share').share({files: [uri], title: '英単語テスト'}); return;
+      await natPlug('Share').share({files: [uri], title: '英単語テスト'}); wtGa(r, 'share'); return;
     } catch(e) { if (/cancel/i.test(String(e?.message || e))) return; }
   }
   try { const f = new File([r.blob], r.name, {type: 'application/pdf'});
-    if (navigator.canShare?.({files: [f]})) { await navigator.share({files: [f], title: '英単語テスト'}); ga('wordtest_pdf', {n: r.n, src: WT.src, how: 'share'}); return; } }
+    if (navigator.canShare?.({files: [f]})) { await navigator.share({files: [f], title: '英単語テスト'}); wtGa(r, 'share'); return; } }
   catch(e) { if (e?.name === 'AbortError') return; }
   if (IS_APP) toast('共有できませんでした'); else wtDownload(r);
 }
@@ -11569,7 +11628,9 @@ function wtSheet(){
   const src = WT.src === 'own' ? `<textarea class="textarea" id="wttext" placeholder="英単語を1行に1つ" aria-label="出す英単語" autocapitalize="off" autocomplete="off" spellcheck="false">${esc(WT.text)}</textarea><div class="wt-info" id="wtinfo"></div>`
     : WT.src === 'weak' ? '<div class="wt-info" id="wtinfo"></div>'
     : cur ? `<select class="select" id="wtlist" aria-label="単語帳">${L.map(l => `<option value="${esc(l.id)}"${l === cur ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select>
-      <div class="wt-rng">${num('wtfrom', WT.from, '何番から')}<span>〜</span>${num('wtto', WT.to, '何番まで')}<span class="of">${cur.min}〜${cur.max}</span></div>` : '';
+      <div class="wt-rng">${num('wtfrom', WT.from, '何番から')}<span>〜</span>${num('wtto', WT.to, '何番まで')}<span class="of">${cur.min}〜${cur.max}</span></div>
+      <div class="wt-step" id="wtstep"></div>
+      ${opts('範囲の中から', 'wtSt', Object.entries(WT_ST).map(([v, [l]]) => [v, l]), WT.st)}</div>` : '';
   const share = IS_APP ? '' : wtCanShare() ? '<button class="btn btn-ghost" data-act="wtShare" disabled>共有</button>' : '';
   openSheet(`<div class="sheet-h"><h3>単語テスト</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
     <div class="k-grp wt">${opts('出す単語', 'wtSrc', [['range', '範囲'], ['own', '自分で入れる'], ['weak', '苦手な単語']], WT.src)}<div class="wt-src">${src}</div></div>
@@ -11580,7 +11641,7 @@ function wtSheet(){
     <button class="btn btn-primary btn-block" data-act="${IS_APP ? 'wtShare' : 'wtSave'}" disabled>${IS_APP ? 'PDFを共有' : 'PDFを保存'}</button>
     <div class="${share ? 'btn-row' : 'wt-one'}"><button class="btn btn-ghost" data-act="wtShuffle">並びを変える</button>${share}</div>
     <p class="bs-note wt-note">コンビニのコピー機でも印刷できます</p>`, false, sheetOpen() && !!$('#wtpv'));
-  wtShow(); wtRefresh(40);
+  wtStepUI(); wtShow(); wtRefresh(40);
 }
 function wtOpen(id){
   const d = id && deckById(id);
@@ -11634,12 +11695,17 @@ const WT_ACT = {
   wtDir: t => { WT.dir = t.dataset.v; wtSheet(); },
   wtAns: () => { WT.ans = !WT.ans; wtSheet(); },
   wtUnk: () => { WT.unk = !WT.unk; wtRefresh(0); },
+  wtSt: t => { WT.st = t.dataset.v; wtSheet(); },
+  wtLv: t => { wtRun.span = null; wtSetRange(+t.dataset.a, +t.dataset.b); },
+  wtStep: t => { const L = wtList(); if (!L) return; const [lo, hi] = wtRange(L), w = wtSpan(L, lo, hi);
+    if (+t.dataset.v > 0) { if (hi < L.max) { const b = Math.min(L.max, hi + w); wtRun.span = {w, hi: b}; wtSetRange(hi + 1, b); } }
+    else if (lo > L.min) { wtRun.span = null; wtSetRange(Math.max(L.min, lo - w), lo - 1); } },
   wtShuffle: () => { wtRun.order = null; wtRefresh(0); },
   wtSave: () => wtTap(false), wtShare: () => wtTap(true),
 };
 document.addEventListener('input', e => {
   const id = e.target.id;
-  if (id === 'wtfrom' || id === 'wtto') { const v = wtNum(e.target.value); WT[id === 'wtfrom' ? 'from' : 'to'] = v === '' ? '' : Math.max(1, v); wtRefresh(300); }
+  if (id === 'wtfrom' || id === 'wtto') { wtRun.span = null; const v = wtNum(e.target.value); WT[id === 'wtfrom' ? 'from' : 'to'] = v === '' ? '' : Math.max(1, v); wtRefresh(300); }
   if (id === 'wttext') { WT.text = e.target.value.slice(0, 20000); wtRefresh(350); }
 });
 document.addEventListener('change', e => {
