@@ -12,12 +12,12 @@
    - Google Fonts: served from cache, refreshed in the background
    - the page's data (d/: each deck, the audio indexes…): named by a hash of what they hold, so a file never changes; saved
      at install, served from the cache, and a file the current page no longer names is dropped */
-const APP = 'kyokutan-app-1f16d393a3';
+const APP = 'kyokutan-app-3c1ccc5a4e';
 const AUDIO = 'kyokutan-audio';
 const AUDIO_OLD = 'kyokutan-audio-f026ca2bc4';   // the last name that changed with the audio set: the same files, so they move over
 const FONTS = 'kyokutan-fonts-v1';
 const DATA = 'kyokutan-data';
-const DATA_FILES = ["./d/deck_j1.6f3bcb01cd.js", "./d/deck_j2.64f8de879b.js", "./d/deck_j3.0d6f3d30d0.js", "./d/deck_idioms.48ae0fd647.js", "./d/deck_toeic.ee62a5ac76.js", "./d/deck_junior.b556b0c816.js", "./d/deck_tagi.e54ab562d5.js", "./d/deck_theme.0b9def073b.js", "./d/aud.ac5d17400e.js", "./d/exi.44c8b1f9bf.js", "./d/mekuru.80e52ef710.js", "./d/extra.dc919d4053.js"];
+const DATA_FILES = ["./d/deck_j1.d89f6e58b9.js", "./d/deck_j2.64f8de879b.js", "./d/deck_j3.0d6f3d30d0.js", "./d/deck_idioms.48ae0fd647.js", "./d/deck_toeic.ee62a5ac76.js", "./d/deck_junior.b556b0c816.js", "./d/deck_tagi.e54ab562d5.js", "./d/deck_theme.0b9def073b.js", "./d/aud.77113f25b5.js", "./d/exi.44c8b1f9bf.js", "./d/mekuru.80e52ef710.js", "./d/extra.dc919d4053.js"];
 const LIB = 'kyokutan-lib-10.12.2';
 const PAGE_WAIT = 3000;
 const PAGES = ["./", "./app/"];   // the pages saved at install (the site's home and the app at ./app/; build.py fills it in)
