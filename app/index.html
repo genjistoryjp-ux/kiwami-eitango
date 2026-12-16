@@ -193,7 +193,7 @@ p{margin:0}
 .tip-x .ico{width:14px;height:14px;stroke-width:2.2}
 /* the tab bar (new look): white 94% over a blur, a hairline on top; 58px + the home indicator (.ctadock sits at bottom:58px) */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--tabbar-bg);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--hair);padding:4px max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px))}
-.tabbar-in{max-width:560px;height:54px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabbar-in{max-width:560px;height:54px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:var(--fs-min);font-weight:700;line-height:1.2;color:var(--ink-tab);font-feature-settings:"palt"}
 .tab[aria-current="page"]{color:var(--blue)}
 .tab svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
@@ -867,7 +867,7 @@ input[type=range]{accent-color:var(--accent);width:130px}
 .ob-hd .ob-logo{width:40px;height:40px;border-radius:11px;font-size:22px}
 .ob-lead{text-align:center;font-size:13.5px;color:var(--muted);line-height:1.7}
 .ob-lead b{display:block;color:var(--ink)}
-.sheet:has(.ob){max-height:calc(100% - 28px - env(safe-area-inset-top,0px))}   /* the welcome takes nearly the whole screen, so both choices sit above the start buttons */
+.sheet:has(.ob){max-height:calc(100% - 28px - env(safe-area-inset-top,0px) - var(--kb,0px))}   /* the welcome takes nearly the whole screen, so both choices sit above the start buttons */
 .ob .fchart{max-height:110px}
 .ob .fchart text{font-size:13px}   /* held to 110px tall (scale ~0.92), so 13 viewBox units ~ 12px on screen */
 .ob-opt{min-height:46px;padding:8px 12px;flex-wrap:wrap;column-gap:10px;row-gap:0}
@@ -882,6 +882,14 @@ input[type=range]{accent-color:var(--accent);width:130px}
 .ob-go{position:sticky;bottom:0;z-index:1;margin:2px -18px -22px;padding:12px 18px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);box-shadow:0 -12px 16px -14px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:8px}
 .ob-go .btn-big{flex-direction:column;gap:0;line-height:1.3}   /* the label on one line, 最大50語 under it (side by side both broke: 始め／る) */
 .ob-go .btn-big small{margin-left:0}
+.ob-k,.ob-d,.ob:has([value="talk"]:checked,[value="dict"]:checked) .ob-w{display:none}   /* 何からやる？: each has its own start */
+.sheet:has(.ob){display:flex;flex-direction:column;min-height:min(var(--obh,0px),calc(100% - 28px - env(safe-area-inset-top,0px) - var(--kb,0px)))}
+.sheet:has(.ob) > .sheet-in{flex:1 0 auto;width:100%;display:flex;flex-direction:column} .sheet-in > .ob{flex:1 0 auto} .ob > .ob-go{margin-top:auto}
+.ob-pv{flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:var(--fill)}
+.ob-pv p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.ob-pv .pa-t{max-width:none;margin:0} .ob-pv .pa-t p{background:var(--surface);color:var(--ink)} .ob-pv .pa-t i{background:var(--fill);box-shadow:inset 0 0 0 1.5px var(--line-card)}
+.ob-pv .dr{display:block;font-size:15px;line-height:1.6} .ob-pv .dr > [lang]{display:block} .ob-pv .dr b{font-size:20px;line-height:1.3}
+.ob:has([value="talk"]:checked) .ob-k,.ob:has([value="dict"]:checked) .ob-d{display:flex}
 .ob-links{display:flex;justify-content:center;gap:20px}
 .ob-links .link{min-height:44px;padding:0 4px}
 /* deck page: search first, the chips in one row that scrolls sideways, a key for the dots */
@@ -1273,18 +1281,11 @@ html{touch-action:manipulation}
 .dst.learn{color:var(--accent)} .dst.master{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
 .dst.weak{background:var(--again-soft);border-color:transparent;color:var(--again-t)}
 /* 長文の写真から: the way in, the page (the passage's words coloured by where you are with them), the dock */
-.k-pc{position:relative;display:flex;align-items:center;gap:10px;width:calc(100% - max(var(--pad),env(safe-area-inset-left,0px)) - max(var(--pad),env(safe-area-inset-right,0px)));min-height:96px;margin:12px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));padding:14px 14px 14px 18px;border-radius:var(--r-hero);background:var(--fill);color:var(--ink);text-align:left;overflow:hidden;transition:transform .08s var(--ease-io)}
-.k-pc:active{transform:scale(.98)}
-.k-page-h + .k-pc{margin-top:14px}
-.k-pc .t{flex:1;min-width:0}
-.k-pc b{display:block;font-size:20px;font-weight:800;line-height:1.3;font-feature-settings:"palt"}
-.k-pc small{display:block;margin-top:3px;font-size:var(--fs-sub);line-height:1.45;color:var(--ink-2);font-feature-settings:"palt";word-break:auto-phrase}
-.k-pc .pk{flex:none;align-self:stretch;position:relative;width:104px;margin:-14px 0;overflow:hidden}
-.k-pc .pk>*{position:absolute;left:0;top:16px;width:186px;transform:scale(.56);transform-origin:0 0}
-.k-pc .pk b{font-size:inherit}
-.k-dh-cover .pa-t{width:100%;max-width:420px;margin:14px 0 8px}
-.k-dh-cover .pa-t p{background:#fff;color:#121216}
-.k-dh-cover .pa-t i{background:#E9EDF2;box-shadow:inset 0 0 0 1.5px var(--hero-bg)}
+.k-stw{margin:12px max(var(--pad),env(safe-area-inset-right,0px)) 14px max(var(--pad),env(safe-area-inset-left,0px))}
+.k-hero.k-kch{--hero-bg:var(--d-chu)}
+.k-kch .pa-t{max-width:420px;margin:2px auto 0}
+.k-kch .pa-t p{background:#fff;color:#121216}
+.k-kch .pa-t i{background:#E9EDF2;box-shadow:inset 0 0 0 1.5px var(--hero-bg)}
 .pa-t{display:grid;gap:8px}
 .pa-t p{margin:0;max-width:88%;padding:9px 13px;border-radius:17px 17px 17px 5px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:500;line-height:1.5;justify-self:start;overflow-wrap:anywhere}
 .pa-t p.me{justify-self:end;border-radius:17px 17px 5px 17px}
@@ -1778,11 +1779,11 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area
 .k-dh-row .k-hero-title{flex-wrap:nowrap}
 .k-dh-st{font-size:var(--fs-body);font-weight:500;color:rgba(255,255,255,.88);white-space:nowrap;font-feature-settings:"palt"}
 .k-dh-st svg{width:16px;height:16px;margin-right:4px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.k-dh .k-seg{margin-top:14px}
+:is(.k-dh,.k-kch) .k-seg{margin-top:14px}
 .k-seg-bar .mem{background:#fff} .k-seg-bar .lrn{background:rgba(255,255,255,.46)} .k-seg-bar .yet{background:rgba(255,255,255,.22)}
 .k-seg-lab .mem{color:#fff} .k-seg-lab .lrn{color:rgba(255,255,255,.86)} .k-seg-lab .yet{color:rgba(255,255,255,.76)}
 .k-dh-act{margin-top:16px}
-.k-dh .k-play{width:100%;min-height:68px;padding:9px 18px}
+:is(.k-dh,.k-kch) .k-play{width:100%;min-height:68px;padding:9px 18px}
 .k-dsub{width:100%;min-height:52px;margin-top:10px;border-radius:var(--r-pill);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px 6px 20px;text-align:left;transition:transform .08s var(--ease-io)}
 .k-dsub:active{transform:scale(.98)}
 .k-dsub .t{display:flex;flex-direction:column;min-width:0;line-height:1.3}
@@ -1885,7 +1886,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area
 .sheet.v2 .ch.weak:not([aria-checked="true"]):not([disabled]) > b{color:var(--ink)}
 .tab .t-f .cut{fill:none;stroke:var(--bg);stroke-width:1.5}   /* the 単語帳 tab chosen: its 帯 lines cut out of the fill */
 @media (max-width:360px){
-  .k-dh .k-play{padding:9px 14px}
+  :is(.k-dh,.k-kch) .k-play{padding:9px 14px}
   .k-mini-in{grid-template-columns:minmax(96px,1fr) minmax(0,max-content) minmax(96px,1fr)}
 }
 /* ===== 新デザイン2: 問題の画面（S/quiz/notes.md。値は 375px のもの）=====
@@ -2067,7 +2068,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area
    (もう一度 red, 難しい brown on cream, 正解 green, 簡単 blue); a press sinks it a little and deepens the tint */
 .study.v2 .g-q{font-feature-settings:"palt";margin-top:14px;text-align:center;font-size:var(--fs-body);font-weight:700;color:var(--ink-2)}
 .study.v2 .grades{margin-top:10px;gap:8px}
-.study.v2 .grade{--gt:var(--fill);--gi:var(--ink);min-height:76px;padding:8px 2px;justify-content:center;gap:1px;border:0;border-radius:var(--r-card);background:var(--gt);color:var(--gi);text-align:center;transition:transform var(--dur-1) var(--ease-io),background-color var(--dur-1) var(--ease-io)}
+.study.v2 .grade{--gt:var(--fill);--gi:var(--ink);min-height:68px;padding:8px 2px;justify-content:center;gap:1px;border:0;border-radius:var(--r-card);background:var(--gt);color:var(--gi);text-align:center;transition:transform var(--dur-1) var(--ease-io),background-color var(--dur-1) var(--ease-io)}
 .study.v2 .grade.g1{--gt:var(--ng-tint);--gi:var(--ng-ink)} .study.v2 .grade.g2{--gt:var(--hd-tint);--gi:var(--hd-ink)} .study.v2 .grade.g3{--gt:var(--ok-tint);--gi:var(--ok-ink)} .study.v2 .grade.g4{--gt:var(--blue-tint);--gi:var(--blue)}
 .study.v2 .grade:active{transform:scale(.97);background:color-mix(in srgb,var(--gi) 12%,var(--gt))}
 .study.v2 .grade b{font-size:var(--fs-name);font-weight:800;line-height:1.3;white-space:nowrap;letter-spacing:-.01em}
@@ -2308,9 +2309,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area
 .kc-li small{display:block;font-size:var(--fs-sub);line-height:1.5;color:var(--ink-2)}
 .kc-li .r{display:flex;align-items:center;gap:2px;font-size:var(--fs-sub);font-weight:700;color:var(--ink-2)}
 .kc-li .r svg{width:18px;height:18px}
-.kc-st{display:flex;gap:4px}
-.kc-st i{width:22px;height:6px;border-radius:3px;background:var(--step-todo)}
-.kc-st i.ok{background:var(--ok)}
+.kc-li small.st{font-size:var(--fs-min);color:var(--ok-ink)}
 .kc-done{padding:22px 0 14px;text-align:center}
 .kc-done b{display:block;font-family:var(--f-en);font-size:52px;font-weight:800;line-height:1.1}
 .kc-done p{margin:0;font-size:17px;font-weight:700}
@@ -2999,7 +2998,6 @@ button.k-uv{width:calc(100% - 2 * max(var(--pad),env(safe-area-inset-left,0px)))
 .sw-prog i{display:block;height:100%;border-radius:3px;background:var(--blue)}
 /* the clock sits under the card, as on a card question (.qclock.fl); its room is kept from the first card, so the card never moves */
 .sw.v2 .qtimer{flex:none;margin-top:14px}
-.sw.v2 .qtimer.off{visibility:hidden}
 .sw.v2 .swcard{background:var(--card-bg);border:1.5px solid var(--line-card);border-radius:var(--r-hero);box-shadow:none}
 .sw.v2 .swcard.next{border-color:var(--hair)}
 .sw.v2 .swcard.holed::before,.sw.v2 .swcard .ring{display:none}
@@ -3069,11 +3067,10 @@ a.k-pl-s b{color:var(--blue)}
 .scan-limit p{margin:0;font-size:14.5px;line-height:1.7;word-break:auto-phrase}
 </style>
 
-<div id="app" lang="ja"><main class="wrap" id="view"><section class="k-about" lang="ja"><style>.k-about{max-width:560px;margin:0 auto;padding:8px 0 24px;color:var(--ink,#121216);font-size:15px;line-height:1.7}.k-about h1{margin:0 0 8px;font-size:22px;line-height:1.4}.k-about h2{margin:24px 0 4px;font-size:18px;line-height:1.5}.k-about p{margin:0 0 8px}.k-about ul,.k-about ol{margin:0;padding-left:1.4em}.k-about li{margin:4px 0}.k-about .k-note{color:var(--ink-2,#5E5E68);font-size:13.5px}</style><h1>極（きわみ）英単語アプリ</h1><p>大学入試と共通テストに出る英単語を覚えるアプリです。ブラウザで開けば、すぐに使えます。登録しなくても始められます。</p><h2>入っている単語帳</h2><ul><li>中学基礎</li><li>受験英単語 基礎・標準・発展（高校の基本から難関大まで）</li><li>必修英熟語</li><li>必修多義語</li><li>テーマ別 長文頻出語</li><li>TOEIC頻出</li></ul><h2>使い方</h2><ol><li>単語帳を選んで、新しい単語をカードで覚えます。</li><li>カードをめくったら、4つのボタンから選びます。知らなかったら「もう一度」、だいたい思い出せたら「正解」です。</li><li>次の日からは復習です。忘れかけたころに、同じ単語が4択でまた出ます。</li><li>1日10問やると、連続の記録が1日のびます。</li></ol><h2>できること</h2><ul><li>4択とカードで出題します。英→日と日→英を切りかえられます。つづりを打つ問題も出せます。</li><li>復習では、ときどき音声だけを聞いて意味を選ぶ「聞き取り」が出ます。</li><li>単語の発音と例文を、音声で聞けます。</li><li>意味が多い単語は、意味を1つずつ覚えます。派生語も同じように出ます。</li><li>赤シートで答えを隠して、思い出せるか確かめられます。</li><li>辞書で単語を調べられます。</li><li>「記録」で、覚えた単語の数や、これからの復習の数を見られます。</li><li>ログインすると、スマホとPCで同じ記録を使えます。友達とグループを作って、毎週のランキングで競えます。</li></ul><p class="k-note">このページは JavaScript で動きます。画面が出ないときは、JavaScript をオンにしてください。</p></section></main></div>
+<div id="app" lang="ja"><main class="wrap" id="view"><section class="k-about" lang="ja"><style>.k-about{max-width:560px;margin:0 auto;padding:8px 0 24px;color:var(--ink,#121216);font-size:15px;line-height:1.7}.k-about h1{margin:0 0 8px;font-size:22px;line-height:1.4}.k-about h2{margin:24px 0 4px;font-size:18px;line-height:1.5}.k-about p{margin:0 0 8px}.k-about ul,.k-about ol{margin:0;padding-left:1.4em}.k-about li{margin:4px 0}.k-about .k-note{color:var(--ink-2,#5E5E68);font-size:13.5px}</style><h1>極（きわみ）英単語アプリ</h1><p>大学入試と共通テストに出る英単語を覚えるアプリです。ブラウザで開けば、すぐに使えます。登録しなくても始められます。</p><h2>入っている単語帳</h2><ul><li>中学基礎</li><li>受験英単語 基礎・標準・発展（高校の基本から難関大まで）</li><li>必修英熟語</li><li>必修多義語</li><li>テーマ別 長文頻出語</li><li>TOEIC頻出</li></ul><h2>使い方</h2><ol><li>単語帳を選んで、新しい単語をカードで覚えます。</li><li>カードをめくったら、4つのボタンから選びます。知らなかったら「まだムリ」、だいたい思い出せたら「覚えた」です。</li><li>次の日からは復習です。忘れかけたころに、同じ単語が4択でまた出ます。</li><li>1日10問やると、連続の記録が1日のびます。</li></ol><h2>できること</h2><ul><li>4択とカードで出題します。英→日と日→英を切りかえられます。つづりを打つ問題も出せます。</li><li>復習では、ときどき音声だけを聞いて意味を選ぶ「聞き取り」が出ます。</li><li>単語の発音と例文を、音声で聞けます。</li><li>意味が多い単語は、意味を1つずつ覚えます。派生語も同じように出ます。</li><li>赤シートで答えを隠して、思い出せるか確かめられます。</li><li>辞書で単語を調べられます。</li><li>「記録」で、覚えた単語の数や、これからの復習の数を見られます。</li><li>ログインすると、スマホとPCで同じ記録を使えます。友達とグループを作って、毎週のランキングで競えます。</li></ul><p class="k-note">このページは JavaScript で動きます。画面が出ないときは、JavaScript をオンにしてください。</p></section></main></div>
 <nav class="tabbar v2" aria-label="メニュー"><div class="tabbar-in">
   <button class="tab" data-act="tab" data-tab="home"><svg class="t-o" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7v9a1.4 1.4 0 0 1-1.4 1.4H15v-6.2H9V21H4.9a1.4 1.4 0 0 1-1.4-1.4z"/></svg><svg class="t-f" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7v9a1.4 1.4 0 0 1-1.4 1.4H15v-6.2H9V21H4.9a1.4 1.4 0 0 1-1.4-1.4z"/></svg>ホーム</button>
-  <button class="tab" data-act="tab" data-tab="decks"><svg class="t-o" viewBox="0 0 24 24" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="4.4" height="16" rx="1"/><rect x="8.9" y="6.5" width="4.4" height="13.5" rx="1"/><path d="M18.6 20l-4.17-1.04 3.63-14.55 4.17 1.04z"/><path d="M3 8.2h4.4M8.9 10h4.4"/></svg><svg class="t-f" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4.4" height="16" rx="1"/><rect x="8.9" y="6.5" width="4.4" height="13.5" rx="1"/><path d="M18.6 20l-4.17-1.04 3.63-14.55 4.17 1.04z"/><path class="cut" d="M3.4 8.2h3.6M9.3 10h3.6"/></svg>単語帳</button>
-  <button class="tab" data-act="tab" data-tab="prac"><svg class="t-o" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1-4.2L16.2 4.6a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7L8.2 19z"/><path d="M14 6.8l3.2 3.2"/></svg><svg class="t-f" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.2L16.2 4.6a1.9 1.9 0 0 1 2.7 0l.5.5a1.9 1.9 0 0 1 0 2.7L8.2 19z"/><path class="cut" d="M14 6.8l3.2 3.2"/></svg>練習</button>
+  <button class="tab" data-act="tab" data-tab="study"><svg class="t-o" viewBox="0 0 24 24" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="4.4" height="16" rx="1"/><rect x="8.9" y="6.5" width="4.4" height="13.5" rx="1"/><path d="M18.6 20l-4.17-1.04 3.63-14.55 4.17 1.04z"/><path d="M3 8.2h4.4M8.9 10h4.4"/></svg><svg class="t-f" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4.4" height="16" rx="1"/><rect x="8.9" y="6.5" width="4.4" height="13.5" rx="1"/><path d="M18.6 20l-4.17-1.04 3.63-14.55 4.17 1.04z"/><path class="cut" d="M3.4 8.2h3.6M9.3 10h3.6"/></svg>学習</button>
   <button class="tab" data-act="tab" data-tab="friends"><svg class="t-o" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.6c.5-3.4 3-5.4 6.2-5.4s5.7 2 6.2 5.4"/><path d="M15.6 4.9a3.3 3.3 0 0 1 0 6.3M17.6 14.6c2 .7 3.3 2.4 3.6 5"/></svg><svg class="t-f" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.9"/><path d="M2.3 19.4c.5-3.8 3.2-6 6.7-6s6.2 2.2 6.7 6a1 1 0 0 1-1 1.1H3.3a1 1 0 0 1-1-1.1z"/><path d="M15.4 4.3a3.9 3.9 0 0 1 0 7.4 5.6 5.6 0 0 0 0-7.4zM17.4 13.8c2.4.8 4 2.8 4.3 5.6a1 1 0 0 1-1 1.1h-3.1c.1-.4.1-.8 0-1.2-.2-2.1-1-3.9-2.3-5.2.7-.2 1.4-.3 2.1-.3z"/></svg>友達</button>
   <button class="tab" data-act="tab" data-tab="stats"><svg class="t-o" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M5.5 20v-7M12 20V5M18.5 20v-10M3 20.5h18"/></svg><svg class="t-f" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="3.2" height="8" rx="1"/><rect x="10.4" y="4" width="3.2" height="16" rx="1"/><rect x="16.8" y="9" width="3.2" height="11" rx="1"/><rect x="2.5" y="19.6" width="19" height="1.8" rx=".9"/></svg>記録</button>
 </div></nav>
@@ -3352,21 +3349,21 @@ const MK_LINES = {
  ],
  "guide_new": [
   "新しい単語はカード。めくって、覚えてたか自分で選ぶだけ",
-  "知らなかったら「もう一度」でOK。減点じゃなくて、おかわり",
+  "知らなかったら「まだムリ」でOK。減点じゃなくて、おかわり",
   "意味が多い単語も、まず1つ目から。覚えたら次の意味も出すよ",
   "1日1セット（10問）やったら、連続が1日のびるよ"
  ],
  "guide_done": [
   "今日はゴール済み！ 明日はまず復習から",
   "もっと覚えてもOK。そのぶん、明日の復習が少し増えるよ",
-  "単語帳のタブから、100語ずつの範囲も選べるよ",
+  "「学習」から、100語ずつの範囲も選べるよ",
   "アプリのしくみは、「記録」の右上の設定にあるよ"
  ],
  "tut_sw1": [
   "うろ覚えなら[知らない]でOK。[知ってる]も、あとで4択で確かめるよ"
  ],
  "tut_swt": [
-  "ここからは{s}秒で直感勝負。迷ったら[知らない]！"
+  "今日から1枚{s}秒。青い線がなくなると[知らない]に入るよ"
  ],
  "tut_f1": [
   "意味を思い出してから、めくってね。出てこなくてもOK！"
@@ -3375,10 +3372,10 @@ const MK_LINES = {
   "英単語を思い出してから、めくってね。出てこなくてもOK！"
  ],
  "tut_b1": [
-  "知らなかったら[もう一度]でOK。減点じゃなくて、おかわり。だいたい分かったら[正解]"
+  "知らなかったら[まだムリ]でOK。減点じゃなくて、おかわり。だいたい分かったら[覚えた]"
  ],
  "tut_g3": [
-  "[正解]の単語は、{ivl}にまた出すね。忘れかけたころが覚えどき！"
+  "[覚えた]の単語は、{ivl}にまた出すね。忘れかけたころが覚えどき！"
  ],
  "tut_g1": [
   "おかわり入りまーす。このセットのうちに4択でもう1回出すね"
@@ -3387,7 +3384,7 @@ const MK_LINES = {
   "おかわり入りまーす。このセットのうちに、もう1回出すね"
  ],
  "tut_g2": [
-  "[難しい]の単語は、あとで「今日のおさらい」でもう1回。明日も出すね"
+  "[あやしい]の単語は、あとで「今日のおさらい」でもう1回。明日も出すね"
  ],
  "tut_res1": [
   "{n}語、仲間入り！ {when}は復習{how}からね"
@@ -3558,7 +3555,7 @@ const mekuru = (mood, cls = '') => MEKURU[mood] ? `<img class="mekuru ${cls}" sr
    that turn up (a login, a backup); a few days' records (Safari → the home-screen app) keep it on from their first day, with
    the lines whose moment has passed counted as said (mv). f1 / d2: the first set finished / day 2 opened, kept for later */
 const TUT_KEY = 'kiwami.tut';
-let TUT = null, tutCur = null, tutHome = '', tutEat = 0, tutSwAt = null, tutIO = null;   // tutCur: the line up now {k, el, after, home}; tutHome: the home's, kept through a redraw (tutIO: waiting for it to come into view)
+let TUT = null, tutCur = null, tutHome = '', tutEat = 0, tutIO = null;   // tutCur: the line up now {k, el, after, home}; tutHome: the home's, kept through a redraw (tutIO: waiting for it to come into view)
 const tutPend = [];   // a grade's first line, said on the next card
 function tutInit(){
   try { TUT = JSON.parse(lsGet(TUT_KEY) || 'null'); } catch(e) { TUT = null; }
@@ -3576,7 +3573,7 @@ function tutOn(){
   if (!TUT.mv) {
     const ds = Object.values(S.daily), s = TUT.seen ||= {};
     if (ds.some(d => d?.n > 0)) { for (const k of ['f1', 'b1', 'res1', 'home1']) s[k] = 1; for (const p of ps) if (p?.lg) s['g' + p.lg] = 1; }
-    if (ds.some(d => d?.sw > 0)) s.sw1 = s.swt = 1;
+    const sw = ds.filter(d => d?.sw > 0).length; if (sw) s.sw1 = 1; if (sw > 1) s.swt = 1;   // the first day of sorting has no clock
     if (ds.some(d => d?.rn > 0)) s.home2 = s.rate1 = 1;
     TUT.mv = 1; TUT.d0 = Math.min(TUT.d0, e); tutSave();
   }
@@ -3597,7 +3594,7 @@ const tipHTML = (k, slim) => slim ? `<div class="nudge tip slim" role="note"><di
   <button class="tip-go" data-act="tipGo" data-k="${k}">${TIP[k].btn}${K_ICO.chev}</button><button class="tip-x" data-act="tipNo" data-k="${k}" aria-label="閉じる">${I.close}</button></div>`
   : `<div class="nudge tip" role="note"><div class="tip-l">${mekuru('normal')}<p>${tutLine('tip' + k)}</p></div>
   <div class="btn-row"><button class="btn btn-primary" data-act="tipGo" data-k="${k}">${TIP[k].btn}</button><button class="btn btn-ghost" data-act="tipNo" data-k="${k}">閉じる</button></div></div>`;
-const TK = {もう一度: 'g1', 難しい: 'g2', 正解: 'g3', 簡単: 'g4', 知らない: 'no', 知ってる: 'yes', 連続: 'st', Perfect: 'pf'};
+const TK = {まだムリ: 'g1', あやしい: 'g2', 覚えた: 'g3', 知ってた: 'g4', 知らない: 'no', 知ってる: 'yes', 連続: 'st', Perfect: 'pf'};
 /* a tut_* line: {x} filled in, [正解] drawn in that button's colour; each clause (up to 、。！) kept whole where it fits, 「…」 never split */
 const tutLine = (k, v = {}) => esc((MK_LINES['tut_' + k] || [''])[0]).replace(/\{(\w+)\}/g, (m, x) => esc(v[x] ?? m))
   .replace(/\[([^\]]+)\]/g, (m, t) => `<b class="tk ${TK[t] || ''}">${t}</b>`).replace(/「[^」]{1,12}」/g, m => `<span class="nw">${m}</span>`)
@@ -3611,31 +3608,30 @@ function tutSay(k, html, host, cls = '', after = null){
   tutCur = {k, el: top ? host.firstElementChild : host.lastElementChild, after}; tutMark(k);
   return true;
 }
-/* closed by a tap: what waited runs; a home line is done with. keep: its room stays until the tap has reached what was under it */
+/* closed by a tap: what waited runs; a home line is done with. keep: its room stays until the tap has reached what was under it
+   (over the study screen: until the finger is up) */
 function tutClose(keep = false){
   const c = tutCur; if (!c) return; tutCur = null;
   if (c.home) { tutHome = ''; tutMark(c.k); }
-  if (keep && c.el) { c.el.style.visibility = 'hidden'; setTimeout(() => c.el.remove()); } else c.el?.remove();
+  if (keep && c.el) { c.el.style.visibility = 'hidden'; const go = () => setTimeout(() => c.el.remove(), c.home ? 0 : 60);
+    if (c.home) go(); else for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, go, {capture: true, once: true}); } else c.el?.remove();
   c.after?.();
 }
 const tutDrop = () => { tutCur = null; };   // the screen under it was drawn again: nothing waits any more
-/* a tap on the line or anywhere closes it. A tap on an answer (a grade, a choice, わからない, a sort button, the card being
-   sorted, a card's front) only closes it, so closing can never answer; anything else (意味を見る, ×, めくる) also does what it
-   does. On the study screen it goes at the press (the click after an eaten press is eaten too, however long the press);
-   a home line, in the page's flow, goes at the click, so nothing moves under the finger and a scroll leaves it */
-const TUT_EAT = '.grade,.choices,.dunno,.veil,.sw-no,.sw-yes,#swcard,.lisbtn,.qcard[data-act="reveal"]';   // .choices: a choice, or where it waits hidden
-const tutHit = e => tutCur.el?.contains(e.target) || e.target.closest?.(TUT_EAT);
-/* one exception: the card being sorted, tapped without moving, still turns (タップで意味), as it says; a drag on it doesn't sort */
+/* a tap anywhere closes it, and does what it does: an answer (a grade, 知ってる, the card) is answered with the first tap (until
+   2026-12 that tap only closed the line, and it read as a broken button). Only two taps just close it: one on the line itself,
+   and one where the choices still wait hidden (the line about the bar), so nothing unseen is answered. On the study screen it
+   goes at the press, its room kept until the finger is up, so nothing moves under it; a home line goes at the click, so a
+   scroll leaves it */
+const tutHit = e => tutCur.el?.contains(e.target) || (!!$('#choices.wait') && e.target.closest?.('.choices,.dunno,.veil'));
 document.addEventListener('pointerdown', e => {
-  tutEat = 0; tutSwAt = null; if (!tutCur || tutCur.home) return;
-  if (tutHit(e)) { e.stopPropagation(); tutEat = 1; if (!tutCur.el?.contains(e.target) && e.target.closest?.('#swcard')) tutSwAt = [e.clientX, e.clientY]; }
-  tutClose();
+  tutEat = 0; if (!tutCur || tutCur.home) return;
+  if (tutHit(e)) { e.stopPropagation(); tutEat = 1; }
+  tutClose(true);
 }, true);
-document.addEventListener('pointercancel', () => { tutEat = 0; tutSwAt = null; }, true);   // a scroll: no click follows
+document.addEventListener('pointercancel', () => { tutEat = 0; }, true);   // a scroll: no click follows
 document.addEventListener('click', e => {
-  if (tutEat) { const a = tutSwAt; tutEat = 0; tutSwAt = null; e.stopPropagation(); e.preventDefault();
-    if (a && Math.abs(e.clientX - a[0]) <= 6 && Math.abs(e.clientY - a[1]) <= 6 && e.target.closest?.('#swcard')) swFlip();   // bindDrag's 6px
-    return; }
+  if (tutEat) { tutEat = 0; e.stopPropagation(); e.preventDefault(); return; }
   if (!tutCur) return;
   if (tutHit(e)) { tutClose(); e.stopPropagation(); e.preventDefault(); return; }
   tutClose(tutCur.home);
@@ -4042,7 +4038,7 @@ function retr(p, today=dayIdx()){ return isReview(p) ? fR(Math.max(0, today - da
 /* a new word's starting stability: もう一度 / 難しい tomorrow, 正解 2 days, 簡単 7 days (at 90%; FSRS-6 says 8): a word got
    right was first recalled again only after 4 days under FSRS-4.5, too late for many (initial-interval study, 2026-10) */
 const S0 = [W[0], W[1], W[2], 7.0];
-/** g: 1 もう一度 / 2 難しい / 3 正解 / 4 簡単 */
+/** g: 1 もう一度 / 2 難しい / 3 正解 / 4 簡単 (on the buttons: まだムリ / あやしい / 覚えた / 知ってた, GRADE_FEEL) */
 function nextState(p, g, now=Date.now(), fuzz=true){
   const today = dayIdx(now);
   let s, d, l = p?.l || 0;
@@ -4438,7 +4434,7 @@ const KEEP_KEY = 'tangoloop.keep.', SW_KEY = 'tangoloop.swap';
 let ACCT_ASK = null, ACCT_OK = null, acctT = 0, SW_AT = lsGet(SW_KEY);   // ASK: the account whose question waits; OK: the one that just answered 合わせる (until its pull)
 const hasRecords = () => hasProgress() || !!Object.keys(S.custom).length || !!Object.keys(S.kaiwa || {}).length;
 const acctDrop = () => { ACCT_ASK = null; clearTimeout(acctT); if ($('#acctask')) closeSheet(); };
-const acctMem = () => { clearTimeout(saveT); Sync.dirty.clear(); invalidateDecks(); deckSeenAll(); DICT_UNDO = SCAN_UNDO = KC_MID = KC_TST = null; route.deck = null; route.scan = false; route.prac = ''; applyZoom(); };   // S was replaced: nothing of the one before stays in memory or waits to be sent
+const acctMem = () => { clearTimeout(saveT); Sync.dirty.clear(); invalidateDecks(); deckSeenAll(); DICT_UNDO = SCAN_UNDO = KC_MID = KC_TST = null; route.deck = null; route.scan = false; route.pfrom = null; applyZoom(); };   // S was replaced: nothing of the one before stays in memory or waits to be sent
 function keepTake(uid){   // the records kept for this account: in place again, no longer kept
   let o = null; try { o = JSON.parse(lsGet(KEEP_KEY + uid) || 'null'); } catch(e) {}
   if (!o || typeof o !== 'object') return false;
@@ -6488,7 +6484,7 @@ const backLabel = () => route.tab === 'decks' && route.deck ? '単語帳へも�
 function closeScreen(){ raceStop(); clearTimeout(Q?.timer); stopCountdown(); tutDrop(); tutPend.length = 0; Q = null; SW = null; if (DJ) { clearInterval(DJ.iv); clearTimeout(DJ.next); DJ = null; } KC = null; const s = $('#screen'); s.hidden = true; s.innerHTML = ''; document.body.classList.remove('locked'); render(); flush(); reloadIfQuiet();
   if (Plus.late) { Plus.late = false; if (plusIap()) toast(PLUS_MSG); } }   // 極プラス came while the set was up: said now, with the page drawn for it
 /* a page under a tab (a deck, the photo page, a friend's record, 設定): the phone's back goes up to its tab */
-const subPage = () => route.tab === 'settings' || (route.tab === 'decks' && !!route.deck) || (route.tab === 'prac' && !!route.scan) || kcPaged() || (route.tab === 'friends' && !!route.fr);
+const subPage = () => route.tab === 'settings' || (route.tab === 'decks' && !!(route.deck || route.scan)) || (route.tab === 'prac' && !!route.pfrom) || (route.tab === 'friends' && !!route.fr);
 const layerOpen = () => sheetOpen() || !$('#screen').hidden || subPage();
 addEventListener('popstate', e => {
   if (!IS_WEB) return;
@@ -6498,8 +6494,8 @@ addEventListener('popstate', e => {
   else if (sheetOpen()) { if ($('#sheetroot .backdrop[data-act]')) ACT.closeSheet(); }   // the first-run welcome stays open
   else if (!$('#screen').hidden) { if (DJ && !DJ.done) djQuitAsk(); else if (KC) kcBack(); else closeScreen(); }   // 道場: quitting fails it, so it asks
   else if (route.tab === 'decks' && route.deck) ACT.backDecks();
-  else if (route.tab === 'prac' && route.scan) ACT.scanClose();
-  else if (kcPaged()) ACT.kcPageBack();
+  else if (route.tab === 'decks' && route.scan) ACT.scanClose();
+  else if (route.tab === 'prac' && route.pfrom) ACT.kcPageBack();   // 会話 opened from another tab: back there
   else if (route.tab === 'settings') ACT.setBack();
   else if (route.tab === 'friends' && route.fr) ACT.frBack();
   else { history.back(); return; }   // a marker left behind by ×: this back was meant for the page before
@@ -6542,25 +6538,26 @@ function topFit(v = $('#view')){
 let topW = 0;
 addEventListener('resize', () => { if (innerWidth !== topW) { topW = innerWidth; topFit(); } });   // turned on its side and back
 function render(){
-  const v = $('#view'), key = route.tab + (route.tab === 'decks' && route.deck ? '/' + route.deck : route.tab === 'prac' && route.scan ? '/scan' : kcPaged() ? '/kc' : '');
+  if (studyAt()) route.side = route.tab;   // 学習 in the tab bar comes back to this side
+  const v = $('#view'), key = route.tab + (route.tab !== 'decks' ? '' : route.deck ? '/' + route.deck : route.scan ? '/scan' : '');
   // drawing the same page again: the dock doesn't rise again, and VoiceOver / the keyboard stay on the control they were on
   const a = document.activeElement, still = key === viewKey && !!v.querySelector('.ctadock');
   const sx = key === viewKey ? [...v.querySelectorAll('.chips.filter')].map(e => e.scrollLeft) : [];   // the chip rows keep their sideways scroll
   const said = $('#mkbubble')?.hidden === false && $('#mkbubble').dataset.tap ? $('#mkbubble').textContent : '';   // めくる keeps talking through a redraw (what it was tapped to say)
   const sel = a && v.contains(a) && a.dataset?.act ? ['act','k','v','d','f','c','id','tab'].filter(n => a.dataset[n] != null).map(n => `[data-${n}="${CSS.escape(a.dataset[n])}"]`).join('') : '';
   const dq = a && /^(dq|df[wme])$/.test(a.id) ? [a.id, a.selectionStart, a.selectionEnd] : null;   // the search box (and the 辞書's form) keep the keyboard and the caret
-  const nw = true, dkp = (route.tab === 'decks' && !!route.deck && !!deckById(route.deck)) || kcPaged();
+  const nw = true, dkp = route.tab === 'decks' && !!route.deck && !!deckById(route.deck);
   v.classList.toggle('v2', nw); v.classList.toggle('home', route.tab === 'home'); v.classList.toggle('dk', route.tab === 'decks' || route.tab === 'prac'); v.classList.toggle('dkp', dkp); v.classList.toggle('kst', route.tab === 'stats'); v.classList.toggle('kcf', route.tab === 'settings'); v.classList.toggle('kfr', route.tab === 'friends'); document.body.classList.toggle('v2bg', nw);
   v.innerHTML = route.tab === 'home' ? viewHome()
-    : route.tab === 'decks' ? (route.deck && deckById(route.deck) ? viewDeck() : viewDecks())
-    : route.tab === 'prac' ? viewPrac() : route.tab === 'stats' ? viewStats() : route.tab === 'friends' ? (route.fr ? viewFrRec() : viewFriends()) : viewSettings();
+    : route.tab === 'decks' ? (route.deck && deckById(route.deck) ? viewDeck() : route.scan ? viewScan() : viewDecks())
+    : route.tab === 'prac' ? viewKc() : route.tab === 'stats' ? viewStats() : route.tab === 'friends' ? (route.fr ? viewFrRec() : viewFriends()) : viewSettings();
   topFit(v);
   v.querySelectorAll('.chips.filter').forEach((e, i) => { if (sx[i]) e.scrollLeft = sx[i]; });
   if (still) v.querySelectorAll('.ctadock').forEach(d => d.classList.add('still'));
   if (sel) v.querySelector(sel)?.focus({preventScroll:true});
   const di = dq && $('#' + dq[0]); if (di) { di.focus({preventScroll:true}); try { di.setSelectionRange(dq[1], dq[2]); } catch(e) {} if (di.id === 'dq') dictSug(); }   // 最近しらべた単語 stays up too
   viewKey = $('#screen').hidden ? key : '';   // drawn under the study screen: it rises when the screen closes
-  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-current', b.dataset.tab === (route.tab === 'settings' ? 'stats' : route.tab) ? 'page' : 'false')); grpDot();
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-current', b.dataset.tab === (route.tab === 'settings' ? 'stats' : studyAt() ? 'study' : route.tab) ? 'page' : 'false')); grpDot();
   renderSync(); shownDay = dayIdx();
   if (subPage()) guard();
   if (route.tab === 'friends' && !route.fr && $('#screen').hidden) raceAuto();   // 先週の結果発表, once a week by itself
@@ -6676,7 +6673,7 @@ const isCardMode = () => S.settings.mode === 'flash';
 const optRows = () => kGroup([kOpts('mode', [['auto', '4択'], ['flash', 'カード']], '復習のしかた', '', isCardMode() ? 'flash' : 'auto'),
   VEIL_PLUS && plusCan() && !isCardMode() ? kVeil('先に答えを思い出してから、タップで選択肢を見る') : '',   // in the app that sells only (設定 is folded): the browser's sheet stays as it was
   kOpts('dir', Object.entries(DIR_LABEL), '出題の向き', '自動は、覚え具合で切りかえる', S.settings.dir || 'auto'), kStepRow('setSize', '問', 5, '1セットの問題数'),
-  kOpts('timeLimit', [[0, 'なし'], [5, '5秒'], [10, '10秒'], [15, '15秒']], '1問の制限時間', `時間切れは「${isCardMode() ? 'もう一度' : 'わからない'}」と同じになる`)]);
+  kOpts('timeLimit', [[0, 'なし'], [5, '5秒'], [10, '10秒'], [15, '15秒']], '1問の制限時間', `時間切れは「${isCardMode() ? 'まだムリ' : 'わからない'}」と同じになる`)]);
 /* 復習の量 and its limit, from a tip or 使い方, with the 設定's parts */
 const retOf = () => { const r = S.settings.retention; return r < 0.875 ? 0.85 : r < 0.925 ? 0.9 : 0.95; };   // older saved values (80–97%) show as the nearest of the three
 const revRows = () => kGroup([kOpts('retention', [[0.85, '少なめ'], [0.9, 'ふつう'], [0.95, 'しっかり']], '復習の量', 'しっかりは約2倍、少なめは約6割', retOf()),
@@ -6865,8 +6862,8 @@ function viewHome(){
     !day1 && nRecent && jk('drill', 'recent', '直', '--c-miss', '前回のミス', nRecent, lk),   // day 1: a new card's もう一度 is おかわり, not a mistake
     nToday && jk('practiceToday', '', '今', '--c-today', '今日の単語', nToday)].filter(Boolean);
   const again = act.length && sets.length ? `<section class="k-sec" aria-label="もう一度やる"><div class="k-sec-h"><h2 class="k-sec-t">もう一度やる</h2></div><div class="k-shelf">${sets.join('')}</div></section>` : '';
-  // 練習: what the 練習 tab holds (the decks not in use are on the 単語帳 tab)
-  const shelf = `<section class="k-sec" aria-label="練習"><div class="k-sec-h"><h2 class="k-sec-t"><button data-act="tab" data-tab="prac">練習${K_ICO.chev}</button></h2></div><div class="k-shelf">${pracList().map(pracTile).join('')}</div></section>`;
+  // 練習: what there is besides the decks (会話問題, 長文の写真, 単語テスト)
+  const shelf = `<section class="k-sec" aria-label="練習"><div class="k-sec-h"><h2 class="k-sec-t">練習</h2></div><div class="k-shelf">${pracList().map(pracTile).join('')}</div></section>`;
   // めくるの一言 (only a day with something to say): a first-time line (チュートリアル), else today's goal, a day back after a break,
   // a heavy day, or what an お休みチケット does
   let say = '';
@@ -6937,8 +6934,11 @@ function libBook(d, going){
 }
 const plusRow = d => `<li><button class="k-row" data-act="openDeck" data-id="${esc(d.id)}">${bookCover(d, 'card')}<span class="k-row-t"><span class="k-row-name">${esc(d.name)}</span><span class="k-row-sub">${esc(DECK_WHAT[d.id] || d.tag || '')}、<span class="num">${nLoc(d.cards.length)}</span>語</span></span>${K_CHEV}</button></li>`;
 const myBook = d => `<button class="k-book" data-act="openDeck" data-id="${esc(d.id)}">${bookCover(d, 'shelf')}<span class="k-book-name">${esc(d.name)}</span><span class="k-book-sub num">${nLoc(d.cards.length)}語</span></button>`;
-/* 練習タブ (docs/features/prac.md): a card for each thing to do, with a peep of what it is; pressed, its page opens (会話問題: viewKc).
-   A new one is a line in pracList, which the home's 練習 shelf shows too */
+/* 学習タブ (docs/features/prac.md): 単語 (route.tab 'decks': the shelves) or 会話 (route.tab 'prac': 会話問題), chosen at the top.
+   pracList: what there is besides the decks, a tile each (the home's 練習 shelf; on the 単語 side those about words) */
+const studyAt = () => route.tab === 'decks' || route.tab === 'prac';
+const studyHead = () => { const k = route.tab === 'prac', b = (on, tab, t) => `<button role="tab" aria-selected="${on}" data-act="tab" data-tab="${tab}"><span>${t}</span></button>`;
+  return `${topbar()}<header class="k-page-h"><h1 class="k-page-t">学習</h1></header>${KAIWA.X?.length ? `<div class="k-stw"><div class="k-segc" role="tablist" aria-label="何を学習する？">${b(!k, 'decks', '単語')}${b(k, 'prac', '会話')}</div></div>` : ''}`; };
 const PA_SCAN = '<span class="pa-p" lang="en">The city has long <i>relied</i> on its river, but a <i>severe</i> drought may <i>threaten</i> the <i>supply</i> of clean water.</span>';
 const PA_TEST = `<span class="pa-p"><span class="r"><strong>単語テスト</strong><s class="e">／20</s></span>${['rely', 'severe', 'threaten'].map((w, i) => `<span class="r" lang="en"><s>${i + 1}</s>${w}</span>`).join('')}</span>`;
 const paTalk = q => `<span class="pa-t" lang="en">${q.talk.map((t, i) => `<p${i % 2 ? ' class="me"' : ''}>${esc(t[1]).replace('( )', '<i></i>')}</p>`).join('')}</span>`;
@@ -6952,37 +6952,25 @@ function pracList(){
   L.push({act: 'wtOpen', t: '単語テストを作る', st: '単語テスト', s: '範囲からランダムに出して、PDFで印刷', art: PA_TEST});
   return L;
 }
-const pracCard = x => `<button class="k-pc" data-act="${x.act}"><span class="t"><b>${x.t}</b><small>${x.s}</small></span><span class="pk" aria-hidden="true">${x.art}</span>${K_CHEV}</button>`;
-function viewPrac(){
-  if (route.scan) return viewScan();
-  if (kcPaged()) return viewKc();
-  return `${topbar()}<header class="k-page-h"><h1 class="k-page-t">練習</h1></header>${pracList().map(pracCard).join('')}`;
-}
-/* 会話問題's page, as a deck's: what comes next (the 復習 of the day, else the group to go on with), ランダムテスト, and 練習を選ぶ,
+/* the 会話 side: what comes next (the 復習 of the day, else the group to go on with), ランダムテスト, and 練習を選ぶ,
    which opens the list (kcHome). What is started here comes back here (KC.direct) */
-const kcPaged = () => route.tab === 'prac' && !route.scan && route.prac === 'kc' && !!KAIWA.X?.length;
 function viewKc(){
   const X = KAIWA.X, n = X.length, got = X.filter(x => kcGot(x.id)).length, lrn = X.filter(x => !kcGot(x.id) && kcE(x.id).n > 0).length, due = kcDue().length, g = kcNow(), need = KC_TX - kcSeen().length, tb = kcE('T').b;
-  const back = `<button class="k-hit44 k-back" data-act="kcPageBack" aria-label="もどる"><span class="k-circ">${K_BACK}</span></button>`;
   const segs = [['mem', got, `覚えた${got}`], ['lrn', lrn, `学習中${lrn}`], ['yet', n - got - lrn, `まだ${n - got - lrn}`]].filter(x => x[1] > 0);
   const prog = !got && !lrn ? '' : `<div class="k-dh-prog"><div class="k-dh-row"><p class="k-hero-title"><span class="pre">覚えた表現</span><span class="n">${got}</span><span class="unit">/ ${n}</span></p></div>
     <div class="k-seg" role="img" aria-label="${n}の表現のうち、${segs.map(x => x[2]).join('、')}"><div class="k-seg-bar" style="grid-template-columns:${segs.map(x => x[1] + 'fr').join(' ')}">${segs.map(x => `<i class="${x[0]}"></i>`).join('')}</div><div class="k-seg-lab" style="grid-template-columns:${segs.map(x => `minmax(max-content,${x[1]}fr)`).join(' ')}">${segs.map(x => `<span class="${x[0]}">${x[2]}</span>`).join('')}</div></div></div>`;
   const tst = need > 0 ? `あと${need}つの表現をとくと開く` : KC_TST ? kcGoing(KC_TST) : `やった表現をまぜて${KC_TN}問${tb == null ? '' : `、最高 ${tb} / ${KC_TN}`}`, left = g ? g.ids.filter(id => !kcGot(id)).length : 0;
   const go = due ? ['kcRevGo', '', '復習する', `覚えた表現、${due}問`] : g ? ['kcSetGo', g.id, got || lrn ? '続きから' : 'はじめる', `${esc(g.name)}、${left}問`] : ['kcTestGo', '', 'ランダムテスト', tst];
   const dsub = (act, t1, t2, ic) => `<button class="k-dsub" data-act="${act}"><span class="t"><span class="t1">${t1}</span><span class="t2">${t2}</span></span>${ic}</button>`;
-  return `<div class="k-dpage" style="--hero-bg:var(--d-chu)">
-  <section class="k-dh" aria-label="会話問題"><div class="k-dh-top">${back}</div>
-    <div class="k-dh-cover" aria-hidden="true">${paTalk(kcPeek(g))}</div><h1 class="k-dh-t">会話問題</h1><p class="k-dh-meta">会話の空所に入る表現をえらぶ</p>${prog}
+  return `${studyHead()}<article class="k-hero k-kch" aria-label="会話問題"><div aria-hidden="true">${paTalk(kcPeek(g))}</div><h2 class="k-dh-t">会話問題</h2><p class="k-dh-meta">会話の空所に入る表現をえらぶ</p>${prog}
     <div class="k-dh-act"><button class="k-play" data-act="${go[0]}"${go[1] ? ` data-id="${go[1]}"` : ''}>${K_ICO.play}<span class="k-play-t"><span class="k-play-main">${go[2]}</span><span class="k-play-sub">${go[3]}</span></span></button>
-      ${go[0] === 'kcTestGo' ? '' : dsub('kcTestGo', 'ランダムテスト', tst, need > 0 ? KC_LOCK : K_ICO.chev)}${dsub('kcOpen', '練習を選ぶ', '場面ごとの表現と、長い会話', K_ICO.chev)}</div></section>
-  <header class="k-mini" inert><div class="k-mini-in">${back}<p class="k-mini-t">会話問題</p></div></header></div>`;
+      ${go[0] === 'kcTestGo' ? '' : dsub('kcTestGo', 'ランダムテスト', tst, need > 0 ? KC_LOCK : K_ICO.chev)}${dsub('kcOpen', '練習を選ぶ', '場面ごとの表現と、長い会話', K_ICO.chev)}</div></article>`;
 }
 const pracTile = x => `<button class="k-pt" data-act="${x.act}"><span class="im" aria-hidden="true">${x.art}</span><b>${x.st || x.t}</b></button>`;
-/* the 単語帳 tab: the title, the 辞書's search box, then the shelves; while the box holds a word its results take their place */
+/* the 単語 side: the 辞書's search box, then the shelves; while the box holds a word its results take their place */
 function viewDecks(){
   const x = dictQuery(route.dq);
-  return `${topbar()}
-  <header class="k-page-h"><h1 class="k-page-t">単語帳</h1></header>
+  return `${studyHead()}
   ${dictBox(x)}
   <div id="dictres">${x ? dictResHTML() : ''}</div>
   <div id="shelves"${x ? ' hidden' : ''}>${shelvesHTML()}</div>`;
@@ -6997,8 +6985,9 @@ function shelvesHTML(){
   const order = [...SERIES, ...plus.map(d => d.id)], rank = d => { const i = order.indexOf(d.id); return i < 0 ? 99 : i; };
   const lib = act.map((d, i) => [d, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([d]) => d);
   const sec = (h, body, sub = '') => `<section class="k-sec" aria-label="${h}"><div class="k-sec-h${sub ? ' has-sub' : ''}"><h2 class="k-sec-t">${h}</h2>${sub ? `<p class="k-sec-s">${sub}</p>` : ''}</div>${body}</section>`;
-  return djCardHTML('kw') + sec('使っている単語帳', lib.length ? `<div class="k-lib">${lib.map(d => libBook(d, d === going)).join('')}</div>` : '<p class="k-empty">まだありません。下の本を押して、使う単語帳を選んでください。</p>')
-    + (rest.length ? sec('ほかの単語帳', `<ul class="k-rows">${rest.map(plusRow).join('')}</ul>`) : '')
+  const more = sec('長文とテスト', `<div class="k-shelf">${pracList().filter(x => x.st).map(pracTile).join('')}</div>`);
+  return djCardHTML('kw') + sec('使っている単語帳', lib.length ? `<div class="k-lib">${lib.map(d => libBook(d, d === going)).join('')}</div>` : '<p class="k-empty">まだありません。下の本を押して、使う単語帳を選んでください。</p>') + (lib.length ? more : '')
+    + (rest.length ? sec('ほかの単語帳', `<ul class="k-rows">${rest.map(plusRow).join('')}</ul>`) : '') + (lib.length ? '' : more)
     + sec('自分の単語帳', `<div class="k-shelf books"><button class="k-book" data-act="makeDeck"><span class="k-make-art" aria-hidden="true">${K_PLUS}</span><span class="k-book-name act">自分でつくる</span></button>${mine.map(myBook).join('')}</div>`, plusLocked() ? 'つくるのは極プラスの機能。いまある単語帳は、そのまま使える' : '英単語を貼るだけで、単語帳ができる');
 }
 /* 自分でつくる: the three ways (a name and the words pasted; a list or a file) */
@@ -7919,7 +7908,7 @@ function djFxDone(){
   setTimeout(() => document.querySelector(`#dj-${X.id} .k-dj-fx`)?.remove(), 2600);   // the bits, flown out past the page's edge, leave no box behind
 }
 /* the results of a set that made a deck all 学習済み: its dojo has come (shown on the page, once) */
-const djNoticeHTML = id => `<section class="rs-dj" role="status">${djSign(id, true)}<p class="t">${esc(djName(id))}があらわれた！<small>${id === 'kw' ? '単語帳タブのいちばん上にある' : '単語帳のページの、いちばん下にある'}</small></p><button data-act="djGo" data-id="${id}">見に行く</button></section>`;
+const djNoticeHTML = id => `<section class="rs-dj" role="status">${djSign(id, true)}<p class="t">${esc(djName(id))}があらわれた！<small>${id === 'kw' ? '「学習」の「単語」のいちばん上にある' : '単語帳のページの、いちばん下にある'}</small></p><button data-act="djGo" data-id="${id}">見に行く</button></section>`;
 /* before a test: the rules, plainly (quitting fails it, once a day) */
 function djStartSheet(id){
   const R = djRule(id);
@@ -8729,7 +8718,7 @@ function saveSheet(){
 /* 復習日の決まり方を見る: the old note under the setting, as its own sheet */
 function rulesSheet(){
   openSheet(`<div class="sheet-h"><h3>復習日の決まり方</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
-    <div class="k-grp"><div class="k-srow"><span class="txt"><span class="lab">新しい単語</span><span class="sub ml">カードを見て「もう一度」「難しい」「正解」「簡単」から選ぶ。「もう一度」は、そのセットのうちに4択でもう一度たしかめる</span></span></div>
+    <div class="k-grp"><div class="k-srow"><span class="txt"><span class="lab">新しい単語</span><span class="sub ml">カードを見て「まだムリ」「あやしい」「覚えた」「知ってた」から選ぶ。「まだムリ」は、そのセットのうちに4択でもう一度たしかめる</span></span></div>
       <div class="k-srow"><span class="txt"><span class="lab">復習</span><span class="sub ml">4択の正解と不正解、答えの速さで決まる。速く正解するほど、次の復習が先にのびる</span></span></div>
       <div class="k-srow"><span class="txt"><span class="lab">復習の量</span><span class="sub ml">ふつうがおすすめ。しっかりは忘れにくくなるかわりに復習が約2倍、少なめは約6割になる</span></span></div></div>
     <button class="btn btn-ghost btn-block" data-act="closeSheet">閉じる</button>`);
@@ -10092,8 +10081,8 @@ function reveal(noProg = false){
   $('.qclock.fl')?.remove();   // the card's bar: its clock has stopped, so it goes
   Q.lockUntil = performance.now() + 200;   // a double tap on 答えを見る doesn't grade the card
   const it = Q.cur, c = it.c, today = dayIdx(), isNew = !isReview(it.p0);
-  // under each grade, how it felt (まだムリ / あやしい / 覚えた / 知ってた), not the days: those pulled the choice (the days are on the results)
-  const prev = g => `<small class="jp">${GRADE_FEEL[g]}</small>`, gb = (g, t, sub) => `<button class="grade g${g}" data-act="grade" data-g="${g}"><b>${t}</b>${sub}</button>`;
+  // a button says one thing: how it felt (まだムリ / あやしい / 覚えた / 知ってた), the answer to どれくらい覚えてた？. Not the days: those pulled the choice (they are on the results)
+  const gb = (g, sub = '') => `<button class="grade g${g}" data-act="grade" data-g="${g}"><b>${GRADE_FEEL[g]}</b>${sub}</button>`;
   const front = it.flip ? `<div class="w-line">${wordHTML(c, c.s[it.si] || c.s[0])}<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc(c.p)}" aria-label="発音を聞く">${QI.say}</button></div><div class="back-pron">${ipaHTML(c)}</div>` : '';
   const back = c.isD || !S.settings.senseCards ? sensesHTML(c, -1, 'all') : c.isS ? `<div class="sback">${sensesGated(c.parent, c.si, false, noProg)}</div>` : sensesGated(c, 0, false, noProg);
   // a new word's back: 成り立ち・コア (a new meaning: how it links to the ones learned; a derivative: its affix)
@@ -10106,13 +10095,13 @@ function reveal(noProg = false){
   if (it.first !== null || it.sameDay) {
     // second look in this set (or today's check): the review date is already set, so only "again or got it" matters here
     $('#qbody').innerHTML = `<p class="g-q">どれくらい覚えてた？</p><div class="grades two">
-      ${gb(1, 'もう一度', '<small>このセットでまた出す</small>')}${gb(3, '覚えた', '<small>次へ進む</small>')}</div>
+      ${gb(1, '<small>このセットでまた出す</small>')}${gb(3, '<small>次へ進む</small>')}</div>
       <p class="grade-note">${it.sameDay ? `今日のうちの確認です。次の復習は${ivlText(it.p0.due - today)}` : `次の復習は${it.after ? ivlText(it.after.due - today) : '明日'}（1回目の答えで決まっています）`}</p>`;
     fitWord();   // the buttons made the card shorter (a desktop scrollbar can come): the word sized again in the card it ends up in
     return;
   }
   $('#qbody').innerHTML = `<p class="g-q">どれくらい覚えてた？</p><div class="grades">
-    ${gb(1, 'もう一度', prev(1))}${gb(2, '難しい', prev(2))}${gb(3, '正解', prev(3))}${gb(4, '簡単', prev(4))}</div>`;
+    ${[1, 2, 3, 4].map(g => gb(g)).join('')}</div>`;
   if (isNew && !Q.opts.practice && tutNew('b1')) tutSay('b1', tutLine('b1'), $('#screen .qstage'));   // the first new card's back: which one to press
   fitWord();   // as above, with the four buttons
 }
@@ -10358,7 +10347,7 @@ function startSwipe(deckIds=activeIds(), first=false){
   if (S.settings.order === 'rand') pool = shuffle(pool);
   if (!pool.length) { toast('仕分けできる未学習の単語がありません'); return; }
   SW = {cards:pool.slice(0, 50), i:0, hist:[], shown:false, deckIds, stop: first ? S.settings.setSize : 0};   // 続けて仕分ける stays in these decks
-  SW.calm = Object.values(S.daily).some(d => d?.sw) ? 0 : 3;   // sorting for the first time: three cards without the clock
+  SW.calm = !Object.entries(S.daily).some(([k, d]) => k < dayKey(dayIdx()) && d?.sw > 0);   // the first day of sorting has no clock at all (it used to start at the 4th card: it read as a surprise)
   audioCtx(); prefetchAudio(SW.cards);
   openScreen(); renderSwipe();
 }
@@ -10375,18 +10364,18 @@ function renderSwipe(){
   fitCheck();
   const c = SW.cards[SW.i], nx = SW.cards[SW.i+1];
   SW.shown = false; tutDrop();
-  const timed = S.settings.timeLimit > 0 && SW.i >= (SW.calm || 0);
-  // めくるの一言: the first card (what to do with a half-known word), the first card with the clock (the clock waits for it)
-  const tk = SW.i === 0 && tutNew('sw1') ? 'sw1' : timed && SW.calm && SW.i === SW.calm && tutNew('swt') ? 'swt' : '';
-  // the buttons stay at the bottom edge (.swfoot) with the counts inside; the how-to shows on the first three cards (three more for a first-time sorter, so the clock gets explained)
+  const timed = S.settings.timeLimit > 0 && !SW.calm;
+  // めくるの一言: the first card (what to do with a half-known word), the first day with the clock, on its first card (the clock waits for it)
+  const tk = SW.i === 0 && tutNew('sw1') ? 'sw1' : timed && SW.i === 0 && tutNew('swt') ? 'swt' : '';
+  // the buttons stay at the bottom edge (.swfoot) with the counts inside; the how-to shows on the first three cards
   $('#screen').innerHTML = `<div class="screen-in sw v2">
     <div class="qtop"><button class="iconbtn qx" data-act="quitSwipe" aria-label="やめる"><span>${QI.x}</span></button>
       <p class="qcount num" aria-label="${SW.cards.length}枚のうち${SW.i + 1}枚目"><b>${SW.i + 1}</b>/${SW.cards.length}</p>
       <div class="qend"><button class="qundo" data-act="swUndo" aria-label="1枚もどす（最後の仕分けを取り消す）" ${SW.hist.length ? '' : 'disabled'}><span>${QI.undo}<em>1枚もどす</em></span></button>${repBtn('repSw', c)}</div></div>
     <div class="sw-prog" role="progressbar" aria-label="仕分けの進み具合" aria-valuemin="0" aria-valuemax="${SW.cards.length}" aria-valuenow="${SW.i}"><i style="width:${SW.i/SW.cards.length*100}%"></i></div>
     <div class="swarea" id="swarea">${nx ? swCardHTML(nx, 'next') : ''}${swCardHTML(c, '')}</div>
-    ${S.settings.timeLimit > 0 ? timed ? TIMER_HTML : '<div class="qtimer off" aria-hidden="true"></div>' : ''}
-    <div class="swfoot">${!tk && SW.i < 3 + (S.settings.timeLimit > 0 ? SW.calm || 0 : 0) ? `<div class="swhelp">${timed ? '時間切れは「知らない」<br>' : ''}「知ってる」は後日、4択でたしかめる</div>` : ''}
+    ${timed ? TIMER_HTML : ''}
+    <div class="swfoot">${!tk && SW.i < 3 ? `<div class="swhelp">${timed ? '時間切れは「知らない」<br>' : ''}「知ってる」は後日、4択でたしかめる</div>` : ''}
       <div class="swbtns"><button class="btn sw-no" data-act="swNo">← 知らない<b class="num swn">${unk}</b></button>
       <button class="btn sw-yes" data-act="swYes">知ってる<b class="num swn">${known}</b> →</button></div></div></div>`;
   bindDrag($('#swcard'));
@@ -10505,20 +10494,20 @@ function kcAnswered(id, ok){
   const k1 = k + 1; kcPut(id, {n, k: k1, ...(k1 >= 2 ? {nx: t + KC_GAP[Math.min(k1, KC_GAP.length - 1)], g: e.g ?? t} : {})});
 }
 let KC = null;   // {v: 'home' | 'q' | 'end' | 'long', …}; LA: a long conversation's answers so far, kept while the screen is open
-const kcTop = (mid, flag = true) => `<div class="qtop"><button class="iconbtn qx" data-act="kcBack" aria-label="${KC.v === 'home' ? '閉じる' : KC.v === 'q' && KC.T === 2 ? '結果にもどる' : KC.direct ? 'もどる' : '練習の一覧へ'}"><span>${QI.x}</span></button>${mid}${flag ? `<button class="iconbtn qx qrep" data-act="kcRep" aria-label="この問題を報告"><span>${QI.flag}</span></button>` : '<span></span>'}</div>`;
+const kcTop = (mid, flag = true) => `<div class="qtop"><button class="iconbtn qx" data-act="kcBack" aria-label="${KC.v === 'home' ? '閉じる' : KC.v === 'q' && KC.see ? '結果にもどる' : KC.direct ? 'もどる' : '練習の一覧へ'}"><span>${QI.x}</span></button>${mid}${flag ? `<button class="iconbtn qx qrep" data-act="kcRep" aria-label="この問題を報告"><span>${QI.flag}</span></button>` : '<span></span>'}</div>`;
 const kcSegs = a => `<div class="segs" aria-hidden="true" style="--n:${a.length}">${a.map(c => c ? `<i class="${c}"></i>` : '<i></i>').join('')}</div>`;
 function kcDraw(html, cls = '', top = true){ const s = $('#screen'), y = s.scrollTop; s.innerHTML = `<div class="screen-in study v2 kc ${cls}">${html}</div>`; s.scrollTop = top ? 0 : y; }
 /* the second tap of a double tap does nothing on the screen that has just come up */
 const kcHold = () => { TAPHOLD = Date.now() + 300; };
 /* direct: a set started from 会話問題's page or the home, not from the list: × and the last button go back there */
 function kcOpen(direct = false){ closeSheet(); kcHold(); KC = {v: 'home', LA: {}}; openScreen(); kcHome(); KC.direct = direct; ga('kaiwa_open'); }
-const kcEndGo = () => !KC.direct ? ['kcHomeGo', '', '一覧へ'] : ['kcBack', '', kcPaged() ? '会話問題へもどる' : 'ホームへ'];
+const kcEndGo = () => !KC.direct ? ['kcHomeGo', '', '一覧へ'] : ['kcBack', '', route.tab === 'prac' ? '会話問題へもどる' : 'ホームへ'];
 const kcGoing = m => m.Q.every(a => a.p !== null) ? '答え合わせから' : `つづき ${m.Q.findIndex(a => a.p === null) + 1}問目から`;
 let KC_MID = null, KC_TST = null;   // 少し長い会話 / ランダムテスト left halfway: on from there, until the app is closed
 const kcNow = () => KAIWA.S.find(s => s.ids.some(id => !kcGot(id)));   // the group to go on with, if any
 /* for the 練習 tab's picture: the next conversation of two lines */
 const kcPeek = g => { const two = id => { const x = kcX(id), n = kcE(id).n || 0; return [0, 1, 2].map(i => x.talks[(n + i) % 3]).find(q => q.talk.length === 2 && q.talk.every(r => r[1].length < 76)); }; return [...(g ? g.ids.filter(id => !kcGot(id)) : []), ...KAIWA.X.map(x => x.id)].map(two).filter(Boolean).sort((a, b) => (a.talk[0][1].length > 40) - (b.talk[0][1].length > 40))[0]; };
-function kcBack(){ if (!KC || KC.v === 'home') closeScreen(); else if (KC.v === 'q' && KC.T === 2) { kcHold(); kcTestRes(); } else { if (KC.v === 'q' && KC.T === 1 && KC.Q.some(a => a.p !== null)) KC_TST = {Q: KC.Q, i: KC.i}; if (KC.v === 'q' && KC.mid && !KC.part && KC.Q[0].p !== null) KC_MID = {Q: KC.Q, i: KC.i}; kcHold(); if (KC.direct) closeScreen(); else { kcHome(); flush(); } } }
+function kcBack(){ if (!KC || KC.v === 'home') closeScreen(); else if (KC.v === 'q' && KC.see) kcSeeEnd(); else { if (KC.v === 'q' && KC.T === 1 && KC.Q.some(a => a.p !== null)) KC_TST = {Q: KC.Q, i: KC.i}; if (KC.v === 'q' && KC.mid && !KC.part && KC.Q[0].p !== null) KC_MID = {Q: KC.Q, i: KC.i}; kcHold(); if (KC.direct) closeScreen(); else { kcHome(); flush(); } } }
 function kcHome(){
   KC.v = 'home'; KC.direct = false;
   const set = s => { const n = s.ids.filter(kcGot).length, h = s.ids.filter(id => kcE(id).k === 1).length, left = kcLeft(s), l = kcL(s.long);
@@ -10534,7 +10523,7 @@ function kcHome(){
 }
 /* ids: the expressions asked, each in the conversation whose turn it is; s: their group (none in the 復習) */
 const kcStart = (ids, s = null) => kcRun(shuffle(ids).map(id => { const x = kcX(id); return {x, q: x.talks[(kcE(id).n || 0) % x.talks.length]}; }), {s});
-function kcRun(Q, o){ Object.assign(KC, {v: 'q', i: 0, s: null, mid: false, part: false, T: 0}, o, {Q: Q.map(q => ({...q, o: shuffle(q.q.opts), p: null}))}); kcQ(); }
+function kcRun(Q, o){ Object.assign(KC, {v: 'q', i: 0, s: null, mid: false, part: false, T: 0, see: false}, o, {Q: Q.map(q => ({...q, o: shuffle(q.q.opts), p: null}))}); kcQ(); }
 const kcWho = t => { const n = Math.max(...t.map(r => r[0].length)); return n < 2 ? '16px' : n > 5 ? '76px' : '48px'; };
 const kcMark = (h, cs) => { for (const c of cs) { const e = esc(c); if (h.includes(e)) h = h.replace(e, () => `<u>${e}</u>`); } return h; };
 const kcRows = (q, put, d, cls = '') => `<div class="kc-talk${cls}" style="--w:${kcWho(q.talk)}">${q.talk.map((r, i) => { const ja = d && q.ja[i] ? `<span class="ja" lang="ja">${esc(q.ja[i])}</span>` : '';
@@ -10554,7 +10543,7 @@ function kcQ(){
     : `<button class="choice${p === c ? ' sel' : ''}" data-act="kcPick" data-i="${i}"${ing ? ` aria-pressed="${p === c}"` : ''}><span class="key">${i + 1}</span><span class="ctext"><em lang="en">${esc(c)}</em></span></button>`).join('');
   kcDraw(`${kcTop(`<p class="qcount num" aria-label="${n}問のうち${KC.i + 1}問目"><b>${KC.i + 1}</b>/${n}</p>`)}${kcSegs(KC.Q.map((a, i) => ing ? (i === KC.i ? 'now' : a.p !== null ? 'an' : '') : a.p !== null ? (a.p === a.q.opts[0] ? 'ok' : 'ng') : i === KC.i ? 'now' : ''))}
     <div class="qhead"><span class="obi-tag" style="--bk:var(--c-chu)">${T ? 'テスト' : '会話'}</span><span class="qtype">${d ? (p === right ? '<b class="ok">正解</b>' : p ? '<b class="ng">ちがいます</b>' : '答え') : `${q.scene ? `${esc(q.scene)}。` : ''}空所に入るものは？`}</span></div>
-    ${kcRows(q, put, d)}<div class="choices">${opts}</div>${d ? `${why}<div class="kc-go gap"><button class="btn btn-primary btn-block" data-act="kcNext">${T ? (kcTestNext() < 0 ? '結果にもどる' : '次のまちがい') : KC.i + 1 < n ? '次へ' : '結果を見る'}</button></div>`
+    ${kcRows(q, put, d)}<div class="choices">${opts}</div>${d ? `${why}<div class="kc-go gap"><button class="btn btn-primary btn-block" data-act="kcNext">${KC.see ? (kcTestNext() < 0 ? '結果にもどる' : '次のまちがい') : KC.i + 1 < n ? '次へ' : '結果を見る'}</button></div>`
       : `<button class="dunno${ing && p === '' ? ' sel' : ''}" data-act="kcPick" data-i="-1"${ing ? ` aria-pressed="${p === ''}"` : ''}>わからない<span class="kbd">（0）</span></button>${ing && KC.i ? '<button class="kc-prev" data-act="kcPrev">前の問題</button>' : ''}${full ? '<div class="kc-go"><button class="btn btn-primary btn-block" data-act="kcGrade">答え合わせ</button></div>' : ''}`}`, '', !d);
   KC.lock = performance.now() + 250;
 }
@@ -10568,19 +10557,26 @@ function kcPick(i){   // -1: わからない
 function kcShow(){ const s = $('#screen'), e = $('.choice.ng', s) || $('.choice.ok', s), g = $('.kc-go', s); if (e && g && (e.getBoundingClientRect().bottom > g.getBoundingClientRect().top || e.getBoundingClientRect().top < 0)) s.scrollTop = 0; }
 function kcNext(){
   if (KC?.v !== 'q' || KC.T === 1 || KC.Q[KC.i].p === null || performance.now() < KC.lock) return;
-  if (KC.T) { const i = kcTestNext(); if (i < 0) return kcTestRes(); KC.i = i; return kcQ(); }
+  if (KC.see) { const i = kcTestNext(); if (i < 0) return kcSeeEnd(); KC.i = i; kcQ(); $('#screen').scrollTop = 0; return; }
   if (++KC.i < KC.Q.length) kcQ(); else kcEnd();
 }
 function kcEnd(){
-  kcHold(); KC.v = 'end'; const {Q, s, mid} = KC, ok = Q.filter(a => a.p === a.q.opts[0]).length;
+  const {Q, s, mid} = KC, ok = Q.filter(a => a.p === a.q.opts[0]).length;
   if (mid && !KC.part) kcPut('M', {b: Math.max(kcE('M').b || 0, ok), l: dayIdx()});
   sfx('done'); flush(); ga('kaiwa_set', {set: s ? s.id : mid ? 'mid' : 'review', n: Q.length, ok});
-  const ids = s ? s.ids : mid ? [] : Q.map(a => a.x.id), got = s ? s.ids.filter(kcGot).length : 0;
-  const row = id => { const x = kcX(id), e = kcE(id);
-    return `<div class="kc-li"><span><b lang="en">${esc(x.key)}</b><small>${esc(x.mean)}</small></span><span class="r">${kcGot(id) ? `次は${ivlText(e.nx - dayIdx())}` : `<span class="kc-st" role="img" aria-label="2回のうち${e.k || 0}回"><i${e.k ? ' class="ok"' : ''}></i><i></i></span>`}</span></div>`; };
-  const mids = !mid ? '' : Q.map(a => { const y = a.p === a.q.opts[0]; return `<div class="kc-li"><span><b>${esc(a.q.scene)}</b><small lang="en">${esc(a.q.opts[0])}</small></span><span class="r"><span class="${y ? 'ok' : 'ng'}" role="img" aria-label="${y ? '正解' : 'まちがい'}">${y ? QI.check : QI.cross}</span></span></div>`; }).join('');
+  kcRes();
+}
+const kcSeeEnd = () => { if (KC.T) kcTestRes(); else kcRes(); };
+/* a question on the results: ✓ / ✗, and pressed, its conversation with the explanation (kcTestSee). sub: what goes under the expression */
+const kcResRow = (a, i, head, sub, r = '') => { const y = a.p === a.q.opts[0]; return `<button class="kc-li" data-act="kcTestSee" data-i="${i}"><span>${head}${sub}</span><span class="r">${r}<span class="${y ? 'ok' : 'ng'}" role="img" aria-label="${y ? '正解' : 'まちがい'}">${y ? QI.check : QI.cross}</span>${QI.chev}</span></button>`; };
+function kcRes(){
+  kcHold(); KC.v = 'end'; const {Q, s, mid} = KC, ok = Q.filter(a => a.p === a.q.opts[0]).length, got = s ? s.ids.filter(kcGot).length : 0;
+  const when = id => kcGot(id) ? `覚えた、次は${ivlText(kcE(id).nx - dayIdx())}` : kcE(id).k ? 'あと1回正解で「覚えた」' : '';
+  const rows = Q.map((a, i) => mid ? kcResRow(a, i, `<b>${esc(a.q.scene)}</b>`, `<small lang="en">${esc(a.q.opts[0])}</small>`)
+    : kcResRow(a, i, `<b lang="en">${esc(a.x.key)}</b>`, `<small>${esc(a.x.mean)}</small>${when(a.x.id) ? `<small class="st">${when(a.x.id)}</small>` : ''}`)).join('');
+  const rest = s ? s.ids.filter(id => !Q.some(a => a.x.id === id)).map(id => `<div class="kc-li"><span><b lang="en">${esc(kcX(id).key)}</b><small>${esc(kcX(id).mean)}</small><small class="st">${when(id)}</small></span></div>`).join('') : '';   // learned before: not asked this time
   const go = !s ? kcEndGo() : got < 5 ? ['kcSet', s.id, 'ちがう会話でもう一度'] : ['kcLong', s.long, '長い会話に進む'];
-  kcDraw(`${kcTop('', false)}<div class="kc-done" role="status"><b>${got === 5 ? 5 : ok}</b><p>${got === 5 ? '/ 5 覚えた' : `/ ${Q.length} 正解`}</p></div>${ids.map(row).join('')}${mids}
+  kcDraw(`${kcTop('', false)}<div class="kc-done" role="status"><b>${got === 5 ? 5 : ok}</b><p>${got === 5 ? '/ 5 覚えた' : `/ ${Q.length} 正解`}</p></div>${rows}${rest}
     <div class="kc-go">${mid && ok < Q.length ? '<button class="btn btn-primary btn-block" data-act="kcMiss">まちがえた問題をもう一度</button>' : ''}<button class="btn ${mid && ok < Q.length ? 'btn-ghost' : 'btn-primary'} btn-block" data-act="${go[0]}" data-id="${go[1]}">${go[2]}</button></div>`);
   KC.lock = performance.now() + 250;
 }
@@ -10601,7 +10597,7 @@ function kcTest(){
   const xs = kcSeen(); if (xs.length < KC_TX) return toast(`あと${KC_TX - xs.length}つの表現をとくと開く`);
   kcHold();
   if (KC_TST) { const Q = KC_TST.Q; KC_TST = null; const seen = {}; for (const a of Q) if (a.x) { const j = seen[a.x.id] = (seen[a.x.id] ?? -1) + 1, n = kcE(a.x.id).n || 0; if (n !== a.n) { const i = (n + j) % a.x.talks.length, q = kcTestQ(a.x.talks[i]); Object.assign(a, {t: i, n, q, o: shuffle(q.opts), p: null}); } }
-    const i = Q.findIndex(a => a.p === null); Object.assign(KC, {v: 'q', Q, i: i < 0 ? Q.length - 1 : i, s: null, mid: false, part: false, T: 1}); return kcQ(); }
+    const i = Q.findIndex(a => a.p === null); Object.assign(KC, {v: 'q', Q, i: i < 0 ? Q.length - 1 : i, s: null, mid: false, part: false, T: 1, see: false}); return kcQ(); }
   const used = {};
   const bag = shuffle([...xs, ...xs, ...(kcE('M').b == null ? [] : KAIWA.M)]).slice(0, KC_TN);
   kcRun(bag.map(y => { if (!y.talks) return {x: null, q: kcTestQ(y)}; const j = used[y.id] = (used[y.id] ?? -1) + 1, n = kcE(y.id).n || 0, t = (n + j) % y.talks.length; return {x: y, t, n, q: kcTestQ(y.talks[t])}; }), {T: 1});
@@ -10625,11 +10621,11 @@ const kcTestNext = () => KC.Q.findIndex((a, i) => i > KC.i && a.p !== a.q.opts[0
 function kcTestRes(){
   kcHold(); KC.v = 'end'; const ok = KC.Q.filter(a => a.p === a.q.opts[0]).length, n = KC.Q.length;
   kcDraw(`${kcTop('', false)}<div class="kc-done" role="status"><b>${ok}</b><p>/ ${n} 正解</p></div>${KC.Q.map((a, i) => { const y = a.p === a.q.opts[0], w = y ? '' : a.p ? `<span class="sr-only" lang="ja">えらんだ答え</span><s>${esc(a.p)}</s>` : 'わからない';
-    return `<button class="kc-li" data-act="kcTestSee" data-i="${i}"><span><b lang="en">${esc(a.q.opts[0])}</b>${w ? `<small${a.p ? ' lang="en"' : ''}>${w}</small>` : ''}</span><span class="r"><span class="${y ? 'ok' : 'ng'}" role="img" aria-label="${y ? '正解' : 'まちがい'}">${y ? QI.check : QI.cross}</span>${QI.chev}</span></button>`; }).join('')}
+    return kcResRow(a, i, `<b lang="en">${esc(a.q.opts[0])}</b>`, w ? `<small${a.p ? ' lang="en"' : ''}>${w}</small>` : ''); }).join('')}
     <div class="kc-go">${ok < n ? '<button class="btn btn-primary btn-block" data-act="kcTestSee" data-i="-1">まちがえた問題の解説を見る</button>' : ''}<button class="btn ${ok < n ? 'btn-ghost' : 'btn-primary'} btn-block" data-act="${kcEndGo()[0]}">${kcEndGo()[2]}</button></div>`);
   KC.lock = performance.now() + 250;
 }
-function kcTestSee(i){ if (KC?.v !== 'end' || KC.T !== 2 || performance.now() < KC.lock) return; if (i < 0) { KC.i = -1; i = kcTestNext(); } if (!KC.Q[i]) return; KC.i = i; KC.v = 'q'; kcHold(); kcQ(); }
+function kcTestSee(i){ if (KC?.v !== 'end' || performance.now() < KC.lock) return; if (i < 0) { KC.i = -1; i = kcTestNext(); } if (!KC.Q[i]) return; KC.i = i; KC.v = 'q'; KC.see = true; kcHold(); kcQ(); $('#screen').scrollTop = 0; }
 /* a long conversation: a blank pressed shows its 4 options at the bottom, and the next empty one comes by itself */
 function kcLong(id){
   const L = kcL(id), s = KAIWA.S.find(x => x.long === id), left = s ? kcLeft(s) : 0; if (!L || !KC || performance.now() < (KC.lock || 0)) return;
@@ -10682,7 +10678,7 @@ const kcHomeRow = () => { const n = kcDue().length;
   return n ? `<div class="k-fr-homew"><button class="k-fr-home" data-act="kcRevGo"><span class="rk">${n}<small>つ</small></span><span class="t"><span class="m">会話問題</span><span class="s">覚えた表現を復習する</span></span>${K_ICO.chev}</button></div>` : ''; };
 function kcMid(){
   if (!KC_MID) return kcRun(KAIWA.M.map(q => ({x: null, q})), {mid: true});
-  const m = KC_MID, at = m.Q.findIndex(a => a.p === null); KC_MID = null; Object.assign(KC, {v: 'q', Q: m.Q, i: at < 0 ? m.Q.length - 1 : at, s: null, mid: true, part: false, T: 0}); if (at < 0) kcEnd(); else kcQ();
+  const m = KC_MID, at = m.Q.findIndex(a => a.p === null); KC_MID = null; Object.assign(KC, {v: 'q', Q: m.Q, i: at < 0 ? m.Q.length - 1 : at, s: null, mid: true, part: false, T: 0, see: false}); if (at < 0) kcEnd(); else kcQ();
 }
 function kcMiss(){ const w = KC?.v === 'end' && performance.now() >= KC.lock ? KC.Q.filter(a => a.p !== a.q.opts[0]) : []; if (w.length) kcRun(w.map(a => ({x: null, q: a.q})), {mid: true, part: true}); }
 function kcRev(){ const d = kcDue(); if (d.length) kcStart(d.map(x => x.id)); }
@@ -10691,8 +10687,8 @@ const KC_ACT = {
   kcSet: t => kcSet(t.dataset.id), kcLong: t => kcLong(t.dataset.id), kcPick: t => kcPick(+t.dataset.i), kcNext: () => kcNext(),
   kcMid: () => kcMid(), kcMiss: () => kcMiss(), kcRevGo: () => { kcOpen(true); kcRev(); }, kcSetGo: t => { kcOpen(true); kcSet(t.dataset.id); }, kcTestGo: () => { if (kcSeen().length < KC_TX) return toast(`あと${KC_TX - kcSeen().length}つの表現をとくと開く`); kcOpen(true); kcTest(); },
   kcTest: () => kcTest(), kcPrev: () => kcPrev(), kcGrade: () => kcGrade(), kcTestSee: t => kcTestSee(+t.dataset.i),
-  kcPage: () => { closeSheet(); SCROLL[route.tab] = scrollY; route.pfrom = route.tab; route.tab = 'prac'; route.deck = null; route.scan = false; route.prac = 'kc'; render(); scrollTo(0, 0); guard(); ga('kaiwa_page'); },
-  kcPageBack: () => { route.prac = ''; route.tab = route.pfrom || 'prac'; route.pfrom = null; render(); scrollTo(0, SCROLL[route.tab] || 0); },
+  kcPage: () => { closeSheet(); SCROLL[route.tab] = scrollY; route.pfrom = studyAt() ? null : route.tab; route.tab = route.side = 'prac'; render(); scrollTo(0, 0); guard(); ga('kaiwa_page'); },
+  kcPageBack: () => { route.tab = route.pfrom || 'prac'; route.pfrom = null; render(); scrollTo(0, SCROLL[route.tab] || 0); },
   kcBlank: t => kcBlank(+t.dataset.i), kcFill: t => kcFill(+t.dataset.i), kcCheck: () => kcCheck(), kcJump: () => kcJump(), kcRep: () => kcRep(),
 };
 function kcKeyDown(e){   // 1–4, 0, Enter, Esc
@@ -11509,7 +11505,7 @@ async function scanPhoto(files, more = false){
     if (!x.err && at < files.length) toast(`${at + 1}枚目は読み取れませんでした`);
   }
   x.busy = null; if (x.err) x.home = true;
-  if (route.tab === 'prac' && route.scan) { render(); scrollTo(0, 0); }
+  if (route.tab === 'decks' && !route.deck && route.scan) { render(); scrollTo(0, 0); }
   reloadIfQuiet();
 }
 /* the first sentence of the passage with the word in it (any form; an idiom: its words) */
@@ -11591,11 +11587,11 @@ function scanAddOwn(){
   toast(`「${S.custom[id].name}」に${n}語入れました`, {label: '元に戻す', act: 'scanUndo'}, 6000);
 }
 const SCAN_ACT = {
-  scanOpen: () => { closeSheet(); SCROLL[route.tab] = scrollY; route.sfrom = route.tab === 'decks' && route.deck ? 'prac' : route.tab; route.tab = 'prac'; route.deck = null; route.scan = true; render(); scrollTo(0, 0); guard(); },
+  scanOpen: () => { closeSheet(); SCROLL[route.tab] = scrollY; if (route.tab === 'decks' && route.deck) SCROLL.decks = 0; route.sfrom = route.tab; route.tab = 'decks'; route.deck = null; route.scan = true; render(); scrollTo(0, 0); guard(); },
   scanClose: () => { const x = scanState();
     if (x.edit) x.draft = $('#scantext')?.value;   // what was fixed stays for 英文を直す
     if (x.busy == null && (x.home || x.edit) && x.text) { x.home = false; x.edit = false; render(); scrollTo(0, 0); return; }
-    x.stop?.(); route.scan = false; route.tab = route.sfrom || 'prac'; render(); scrollTo(0, SCROLL[route.tab] || 0); },
+    x.stop?.(); route.scan = false; route.tab = route.sfrom || 'decks'; render(); scrollTo(0, SCROLL[route.tab] || 0); },
   scanStop: () => scanState().stop?.(),
   scanMean: t => { const x = scanState(), k = t.dataset.k, i = +t.dataset.i; if (x.mean[k] === i) delete x.mean[k]; else x.mean[k] = i;
     scanSave(); const d = $('#scdock'); if (d) { d.innerHTML = scanDockHTML(); scanDockH(); } },
@@ -12070,7 +12066,7 @@ function wtNews(){
     <div class="wtn-pv" id="wtnpv"></div>
     <p class="wtn-t">範囲や自分の単語から、ランダムに出題。<br>解答つきで、コンビニでも印刷できます。</p>
     <button class="btn btn-primary btn-block" data-act="wtNewsGo">単語テストを作る</button>
-    <p class="bs-note wt-note">練習タブからいつでも作れます</p>`);
+    <p class="bs-note wt-note">「学習」からいつでも作れます</p>`);
   wtNewsPic();
 }
 /* its picture: the top of a real page (受験英単語 1〜600, 100問 英→和) drawn by wtDraw and made small; left out when it cannot be drawn */
@@ -12134,12 +12130,14 @@ const ACT = {
   raceOpen: () => raceOpen(grpCur()), raceClose: () => raceClose(), raceK: t => raceSet(t.dataset.k), raceAgain: () => raceRun(), raceSkip: () => { if (RC && !RC.end) raceRun(true); }, grpRetry: () => { Grp.failed = false; render(); grpLoad(true); }, grpGm: t => { route.gm = t.dataset.k; render(); },
   // a tab comes back as it was left (the deck page with its filter, search and scroll); the tab you are on, tapped again, goes to the top
   // (for 単語帳: back to the list, as does すべて見る)
-  tab: t => { const to = t.dataset.tab, same = to === route.tab; if (to === 'friends') grpLoad().then(grpPend); if (same) route.fr = null; if (to === 'prac' && (same || !t.classList.contains('tab'))) { scanState().stop?.(); route.scan = false; route.prac = ''; SCROLL.prac = 0; } SCROLL[route.tab] = same ? 0 : scrollY; route.from = null;
-    if (to === 'decks' && (same || !t.classList.contains('tab'))) { PEEK.clear(); route.deck = null; SCROLL.decks = 0; if (!same) route.dq = ''; }   // the home's 単語帳を選ぶ / 切りかえ: the shelves, not a search left there
+  tab: t => { const bar = !!t.classList?.contains('tab'), to = t.dataset.tab !== 'study' ? t.dataset.tab : studyAt() ? route.tab : route.side || 'decks', same = to === route.tab; if (to === 'friends') grpLoad().then(grpPend); if (same) route.fr = null;
+    SCROLL[route.tab] = same ? 0 : scrollY; route.from = route.pfrom = null; if (to === 'decks' || to === 'prac') route.side = to;   // 学習: the side it was left on
+    if (to === 'prac') SCROLL.prac = 0;
+    if (to === 'decks' && (same || !bar)) { if (route.scan) { scanState().stop?.(); route.scan = false; } PEEK.clear(); route.deck = null; SCROLL.decks = 0; if (!same) route.dq = ''; }   // the home's 単語帳を選ぶ / 切りかえ: the shelves, not a search left there
     route.tab = to; render(); scrollTo(0, SCROLL[to] || 0); },
-  openDeck: t => { if (route.tab !== 'decks') SCROLL[route.tab] = scrollY; PEEK.clear(); route.tab = 'decks'; route.deck = t.dataset.id; route.from = null; route.filter = 'all'; route.cat = ''; route.q = ''; route.limit = 150; route.sec = null; route.dtab = 'path'; render(); scrollTo(0,0); },
+  openDeck: t => { if (route.tab !== 'decks') SCROLL[route.tab] = scrollY; PEEK.clear(); route.tab = route.side = 'decks'; route.deck = t.dataset.id; route.scan = false; route.from = null; route.filter = 'all'; route.cat = ''; route.q = ''; route.limit = 150; route.sec = null; route.dtab = 'path'; render(); scrollTo(0,0); },
   backDecks: () => { PEEK.clear(); route.deck = null; route.sec = null;
-    if (route.from === 'entry') { route.from = null; if (route.scan && route.efrom === 'prac') route.tab = 'prac'; render(); scrollTo(0, SCROLL.dres || 0); if (DICT_CUR && dictIndex().map.has(DICT_CUR)) dictSheet(DICT_CUR); return; }   // opened from an entry: back to the results and the entry
+    if (route.from === 'entry') { route.from = null; render(); scrollTo(0, SCROLL.dres || 0); if (DICT_CUR && dictIndex().map.has(DICT_CUR)) dictSheet(DICT_CUR); return; }   // opened from an entry: back to the results and the entry
     render(); },
   sec: t => { const i = +t.dataset.i; route.sec = route.sec === i ? null : i; route.limit = 150; render(); },
   studySec: () => { const d = deckById(route.deck), x = d && deckSections(d)[route.sec]; if (x) studySection(d, x); },
@@ -12317,7 +12315,7 @@ const ACT = {
     if (!t.closest('#sheetroot')) DICT_HIST = []; else if (DICT_CUR && DICT_CUR !== k) DICT_HIST.push(DICT_CUR);
     dictRecent(e); dictSheet(k); },
   dictBack: () => { const k = DICT_HIST.pop(); if (k && dictIndex().map.has(k)) dictSheet(k); },
-  dictDeck: t => { const w = t.dataset.w; route.efrom = route.tab; SCROLL.dres = scrollY; closeSheet(); ACT.openDeck(t); route.from = 'entry'; route.dtab = 'list'; route.q = w; render();   // back: the results and this entry
+  dictDeck: t => { const w = t.dataset.w; const sc = route.tab === 'decks' && !route.deck && route.scan; SCROLL.dres = scrollY; closeSheet(); ACT.openDeck(t); route.scan = sc; route.from = 'entry'; route.dtab = 'list'; route.q = w; render();   // back: the results and this entry
     const l = $('.dk-list'); if (l) scrollTo(0, l.getBoundingClientRect().top + scrollY - 8); },
   // the two buttons are drawn again in place: a quick second tap (within 0.5 s) would undo the first
   dictAdd: t => { if (Date.now() - dictTapAt < 500) return; dictTapAt = Date.now(); const e = dictIndex().map.get(t.dataset.k); if (!e) return; const c = dictInMine(e); if (c) dictRemove(c); else dictPut(e); dictAfter(); },
@@ -12365,7 +12363,7 @@ const ACT = {
     let id;
     if (target === '__new') id = createDeck(($('#impname').value || '取り込んだ単語帳').slice(0,40), items);
     else { id = target; S.custom[id].cards.push(...items.map(storeCard)); touchDeck(id); }
-    closeSheet(); route.tab = 'decks'; route.deck = id; render(); toast(`${items.length}語を取り込みました`);
+    closeSheet(); route.tab = 'decks'; route.deck = id; route.scan = false; render(); toast(`${items.length}語を取り込みました`);
   },
   unref: t => { const d = S.custom[t.dataset.id]; if (!d) return; d.cards = d.cards.filter(x => x.ref !== t.dataset.ref); touchDeck(d.id); closeSheet(); render(); toast('外しました（学習記録は残ります）'); },
   exportDeck: t => { const d = deckById(t.dataset.id); offerFile(`${d.name}.txt`, [...d.cards, ...(d.todo || [])].map(c => [c.w,c.p,senseText(c),c.e,c.j].map(x => String(x||'').replace(/[\t\n]/g,' ')).join('\t')).join('\n')); },
@@ -12430,6 +12428,8 @@ const ACT = {
     if (t.dataset.mode === 'swipe') startSwipe([deck], true); else startQuiz({});
   },
   showOnboard: () => howSheet(),
+  obTalk: () => { obNick(); setSetting('onboarded', true); closeSheet(); route.tab = route.side = 'prac'; route.pfrom = null; render(); scrollTo(0, 0); ACT.kcSetGo({dataset: {id: KAIWA.S[0].id}}); },   // the first five expressions; × goes back to 学習's 会話
+  obDict: () => { obNick(); setSetting('onboarded', true); route.side = 'decks'; ACT.goDict(); },
   obSkip: () => { obNick(); setSetting('onboarded', true); closeSheet(); render(); },
   // プロフィールと実績
   profSheet: t => profSheet(t?.dataset?.f),
@@ -12449,7 +12449,7 @@ const ACT = {
   djWord: t => { const q = DJ?.qs[+t.dataset.i]; if (q) cardSheet(q.c.isS ? q.c.parent : q.c); },
   djList: () => djListSheet(),
   djGo: t => { const id = t.dataset.id; closeSheet(); if (!$('#screen').hidden) closeScreen();
-    if (id === 'kw') { route.tab = 'decks'; route.deck = null; route.dq = ''; render(); scrollTo(0, 0); } else ACT.openDeck({dataset: {id}});
+    if (id === 'kw') { route.tab = 'decks'; route.deck = null; route.scan = false; route.dq = ''; render(); scrollTo(0, 0); } else ACT.openDeck({dataset: {id}});
     const el = $('#dj-' + id); if (el && !el.dataset.new) el.scrollIntoView({block: 'center'}); },
   backup: () => offerFile(`kiwami-backup-${dayKey(dayIdx())}.json`, backupJSON()),
   restoreSheet: () => openSheet(`<div class="sheet-h"><h3>バックアップから戻す</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
@@ -12496,8 +12496,8 @@ document.addEventListener('keydown', e => {
     e.preventDefault(); const n = e.target.id === 'dname' ? $('#imptext') : e.target.closest('.impx-row')?.nextElementSibling?.querySelector('.impx-m'); n ? n.focus() : e.target.blur(); return; }
   if (DJX) { if (/^(Escape|Enter| |Arrow(Up|Down)|Page(Up|Down)|Home|End)$/.test(e.key)) { e.preventDefault(); if (/^(Escape|Enter| )$/.test(e.key)) djFxEnd(); } return; }   // 道場's reveal: these end it, nothing scrolls the page under it
   if (e.target.matches?.('[role="button"]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.target.click(); return; }
-  if (tutCur && e.target.tagName !== 'INPUT') {   // a key closes めくるの一言; an answer key (1–4, 0, ← →) only closes it
-    tutClose(); if (/^[0-4]$/.test(e.key) || ['ArrowLeft', 'ArrowRight', 'Escape'].includes(e.key)) { e.preventDefault(); return; } }
+  if (tutCur && e.target.tagName !== 'INPUT') {   // a key closes めくるの一言 and does what it does, as a tap; only while the choices still wait hidden it just closes it
+    const w = !!$('#choices.wait'); tutClose(); if (w && /^([0-4]|Arrow(Left|Right))$/.test(e.key)) { e.preventDefault(); return; } }
   if (sheetOpen()) { if (e.key === 'Escape') closeSheet(); return; }
   if ($('#screen').hidden) return;
   if (KC) return kcKeyDown(e);
@@ -12568,7 +12568,7 @@ document.addEventListener('submit', e => {
   if (f.id === 'devform') { devMake(); return; }
   if (f.id === 'dictform') { dictAddNew(); return; }
   if (f.id === 'newdeckform') { const items = importItems(analyzeImport($('#imptext')?.value || '', null));
-    const id = createDeck($('#dname').value.trim().slice(0,40) || '新しい単語帳', items); closeSheet(); route.tab = 'decks'; route.deck = id; render(); toast(items.length ? `${items.length}語の単語帳をつくりました` : '単語帳をつくりました'); }
+    const id = createDeck($('#dname').value.trim().slice(0,40) || '新しい単語帳', items); closeSheet(); route.tab = 'decks'; route.deck = id; route.scan = false; render(); toast(items.length ? `${items.length}語の単語帳をつくりました` : '単語帳をつくりました'); }
   if (f.id === 'renameform') { const d = S.custom[f.dataset.id]; d.name = $('#rname').value.trim().slice(0,40) || d.name; touchDeck(d.id); closeSheet(); render(); }
   if (f.id === 'cardform') {
     const d = S.custom[f.dataset.deck]; const w = $('#cw').value.trim();
@@ -12624,6 +12624,7 @@ const hasProgress = () => Object.values(S.prog).some(d => d && Object.keys(d).le
 /* the welcome's なんて呼べばいい？: kept when anything is typed (it can be left empty) */
 function obNick(){ const n = cleanNick($('#obnick')?.value); if (n && n !== S.settings.nick) setSetting('nick', n); }
 function onboard(swapped){
+  const kw = !!KAIWA.S?.length;   // 会話 and 辞書 have their own start: nothing about decks is asked then
   const opts = [['junior','中学基礎','中学〜高校基礎'], ['j1','受験英単語 基礎','高校の基本〜共通テスト'], ['j2','受験英単語 標準','共通テスト〜中堅大'], ['j3','受験英単語 発展','難関大・英検2級〜準1級の入口'], ['tagi','必修多義語','知っている基本語の、入試で問われる意味'], ['theme','テーマ別 長文頻出語','環境・医療・経済などの専門語']]
     .filter(([id]) => deckById(id));
   const main = opts.filter(([id]) => /^(j\d|junior)$/.test(id)), more = opts.filter(([id]) => !/^(j\d|junior)$/.test(id));
@@ -12636,26 +12637,32 @@ function onboard(swapped){
     <div class="ob-hd"><span class="ob-logo" aria-hidden="true">${BRAND ? `<i style="--brand:url(${BRAND})"></i>` : '極'}</span><h3>極（きわみ）へようこそ</h3></div>${iabNote()}${swapped === true ? '<div class="iab" role="note"><span>切りかえました。前の記録はこの端末にとってあります</span></div>' : ''}
     ${back ? `<div class="ob-back">${mekuru('normal')}<div><b>Safariで使ってた？</b><span>ホーム画面の極は、Safariとは記録が別。ログインすると続きから使えるよ</span></div><button class="btn btn-primary btn-big btn-block" data-act="signIn">ログインで続きから</button></div>` : ''}
     <p class="ob-lead"><b>${plusCan() ? '単語の学習と復習は無料で、広告もなし。登録しなくても使えます。' : 'ぜんぶ無料で、広告もなし。登録しなくても使えます。'}</b></p>
-    <fieldset class="ob-f"><legend>どこから始める？</legend>
+    <fieldset class="ob-f"><legend>何からやる？</legend><div class="ob-row">
+      ${[['word', '単語', '覚える'], ...(kw ? [['talk', '会話', '問題をとく']] : []), ['dict', '辞書', '調べる']].map(([v, t, sub], i) => `<label class="ob-chip"><input type="radio" name="obwhat" value="${v}" ${i ? '' : 'checked'}><span>${t}<small>${sub}</small></span></label>`).join('')}
+    </div></fieldset>
+    ${kw ? `<div class="ob-pv ob-k" aria-hidden="true">${paTalk(kcPeek(null))}<p>会話の空所に入る表現をえらぶ</p></div>` : ''}<div class="ob-pv ob-d" aria-hidden="true"><span class="dr"><b lang="en">borrow</b>〜を借りる</span><span class="dr"><span lang="en">Can I borrow your pen?</span>ペンを借りてもいい？</span><p>英語でも日本語でも調べられる</p></div>
+    <fieldset class="ob-f ob-w"><legend>どの単語帳から？</legend>
       ${main.map(opt).join('')}
       ${more.length ? `<details class="ob-more"><summary>ほかの単語帳${moreLab ? `（${moreLab}）` : ''}</summary>${more.map((o, i) => opt(o, main.length + i)).join('')}</details>` : ''}
     </fieldset>
-    <fieldset class="ob-f"><legend>1日の目標（新しい単語）</legend><div class="ob-row">
+    <fieldset class="ob-f ob-w"><legend>1日の目標（新しい単語）</legend><div class="ob-row">
       ${[10, 20, 30].map(n => `<label class="ob-chip"><input type="radio" name="obnew" value="${n}" ${n === 20 ? 'checked' : ''}><span>${n}語<small>${{10: 'ゆったり', 20: 'ふつう', 30: 'がっつり'}[n]}</small></span></label>`).join('')}
     </div></fieldset>
     <div class="ob-f"><label class="ob-lab" for="obnick">なんて呼べばいい？</label><input id="obnick" class="k-input ob-nick" type="text" maxlength="${NICK_MAX}" placeholder="ニックネームでOK（本名じゃなくていい）" autocomplete="nickname" enterkeyhint="done" spellcheck="false">
       <p class="ob-note">友達にだけ見える。飛ばしてもOK</p></div>
-    ${forgetChart()}
-    <div class="ob-go"><button class="btn ${back ? 'btn-soft' : 'btn-primary'} btn-big btn-block" data-act="obStart" data-mode="swipe">知ってる単語を仕分けて始める<small>最大50語</small></button>
-      <button class="btn btn-ghost btn-block" data-act="obStart" data-mode="study">仕分けずに、すぐ覚えはじめる</button>
+    <div class="ob-w">${forgetChart()}</div>
+    <div class="ob-go"><button class="btn ${back ? 'btn-soft' : 'btn-primary'} btn-big btn-block ob-w" data-act="obStart" data-mode="swipe">知ってる単語を仕分けて始める<small>最大50語</small></button>
+      <button class="btn btn-ghost btn-block ob-w" data-act="obStart" data-mode="study">仕分けずに、すぐ覚えはじめる</button>
+      ${kw ? `<button class="btn ${back ? 'btn-soft' : 'btn-primary'} btn-big btn-block ob-k" data-act="obTalk">会話問題を始める</button>` : ''}<button class="btn ${back ? 'btn-soft' : 'btn-primary'} btn-big btn-block ob-d" data-act="obDict">辞書で調べる</button>
       <div class="ob-links">${FIREBASE && !back ? '<button class="link" data-act="signIn">前に使っていた人はログイン</button>' : ''}<button class="link" data-act="obSkip">あとで決める</button></div></div>
   </div>`, true);
+  const sh = $('#sheetroot .sheet'); sh.style.setProperty('--obh', sh.offsetHeight + 'px');   // 会話 and 辞書 ask less: the sheet keeps its height, so the choices don't move under the finger
 }
 /* 設定 →「アプリのしくみ」: what めくる would say in three slides, kept here instead of before the first card (no slides):
    ① 忘れかけたころに、また出す (and 意味は1つずつ) ② めくったら、4つから選ぶ ③ 毎日の流れ (and what 制限時間 does: the four
    grades and a time-out, moved here from 設定 so its note is one line). It sets nothing */
 function howSheet(){
-  const gb = g => `<span class="grade g${g}">${['', 'もう一度', '難しい', '正解', '簡単'][g]}<small>${GRADE_FEEL[g]}</small></span>`;
+  const gb = g => `<span class="grade g${g}">${GRADE_FEEL[g]}</span>`;
   const say = (mood, t) => `<div class="tut still">${mekuru(mood)}<p class="tb">${t}</p></div>`;
   openSheet(`<div class="sheet-h"><h3>極のしくみ</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
     ${say('normal', 'ぼく、めくる。きみの単語カード係だよ')}
@@ -12665,7 +12672,7 @@ function howSheet(){
       <div class="hw-sense"><b lang="en">appear</b><span class="mp on"><i>1</i>現れる</span><span class="arr" aria-hidden="true">→</span><span class="mp"><i>2</i>〜のようだ</span></div>
       <p>意味が多い単語も、まず1つ。<b>覚えたら次の意味</b>が出てくる。派生語（conclude → conclusion）も同じように1つずつ。</p></section>
     <section class="hw"><h4><span class="inum">2</span>めくったら、4つから選ぶ</h4>
-      ${say('happy', '知らなかったら<b class="tk g1">もう一度</b>でOK。減点じゃなくて、おかわり。だいたい分かったら<b class="tk g3">正解</b>')}
+      ${say('happy', '知らなかったら<b class="tk g1">まだムリ</b>でOK。減点じゃなくて、おかわり。だいたい分かったら<b class="tk g3">覚えた</b>')}
       <ul class="hw-g4"><li>${gb(1)}<span><b>このあとすぐ、もう1回</b>同じセットの中で、4択でたしかめる</span></li>
         <li>${gb(2)}<span><b>明日また出る</b>今日のおさらいでも、もう1回</span></li>
         <li class="pick">${gb(3)}<span><b>数日あけて出る</b>だいたい思い出せたらこれ</span></li>
@@ -12681,7 +12688,7 @@ function howSheet(){
           <span class="gsub">1日10問やると、連続が1日のびる</span></div></li></ol>
       <h5>制限時間をオンにすると</h5>
       <p class="hw-rate">${[1, 2, 3, 4].map(t => `<span class="rate t${t}">${RATE_NAME[t]}</span>`).join('<span aria-hidden="true">→</span>')}</p>
-      <p>4択の復習は、<b>速く正解するほど評価が上がって</b>、次に出るのが先にのびるよ。時間切れは「わからない」と同じ（カードは「もう一度」、仕分けは「知らない」）。新しい単語のカードには、バーは出ないよ。</p></section>
+      <p>4択の復習は、<b>速く正解するほど評価が上がって</b>、次に出るのが先にのびるよ。時間切れは「わからない」と同じ（カードは「まだムリ」、仕分けは「知らない」）。新しい単語のカードには、バーは出ないよ。</p></section>
     <p class="small muted kbd">キーボードでは、1問もどすは Backspace、4択は 1〜4、わからないは 0、次へは Enter、仕分けは ← →、めくるのは ↑</p>
     <button class="btn btn-ghost btn-block" data-act="closeSheet">閉じる</button>`);
 }
@@ -12710,6 +12717,7 @@ function start(data){
   if (de) { DICT_HIST = []; dictRecent(de); dictSheet(de.k); }
   else if (!S.settings.onboarded && !dq) onboard();
   else if (!dq && !lsGet(WTN_KEY)) setTimeout(() => { if (wtNewsOk()) wtNews(); }, 500);   // 単語テスト's news: the conditions are checked again then
+  if (!S.settings.onboarded && !hasProgress() && !lsGet(WTN_KEY)) lsSet(WTN_KEY, JSON.stringify({t: Date.now(), new: 1}));   // nothing on record yet: nothing is new to them
   const mv = !lsGet(SETMV_KEY), up = lsGet('kiwami.updated'); if (up) lsSet('kiwami.updated', '');
   if (mv && !hasProgress()) lsSet(SETMV_KEY, '1');   // a new learner never saw 設定 in the tab bar
   else if (mv) setTimeout(() => { if (route.tab !== 'home' || !$('#screen').hidden || sheetOpen()) return; lsSet(SETMV_KEY, '1'); toast('設定は「記録」の右上に移りました', {label: '設定を開く', act: 'setOpen'}, 7000); }, 900);
