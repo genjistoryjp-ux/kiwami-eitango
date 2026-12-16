@@ -68,15 +68,39 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .hd-r .srlink{display:grid;place-items:center;width:44px;height:44px;margin:-8px -6px -8px 0;color:var(--ink)}
 .hd-r .srlink svg{width:22px;height:22px}
 @media (min-width:900px){.hd-r .srlink{display:none}}
-body:has(.hero) .hd-r .srlink{display:none}
 .hd-r .rklink{display:none}
 
-/* hero: the search */
+/* the home's first screen: the app (words, one button, two real screens cut at the bottom edge), then .find: the search and the tiles */
 .hero{background:var(--hero-bg);color:#fff}
 .hero a:focus-visible,.hero button:focus-visible{outline-color:#fff}
 .hero .wrap{padding-top:20px;padding-bottom:20px}
-.hero-in{max-width:760px}
-.hero h1{margin:0 0 12px;font-size:21px;line-height:1.4;font-weight:700;letter-spacing:.01em}
+.hero{overflow:hidden}
+.hero .wrap.hero-g{padding-bottom:0}
+.hero h1{margin:0 0 10px;font-size:27px;line-height:1.4;font-weight:700;letter-spacing:.01em}
+.hero-p{margin:0 0 18px;font-size:15px;line-height:1.75;color:rgba(255,255,255,.92)}
+.hero-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:var(--r);background:#fff;color:#0530B8;font-size:16px;font-weight:700}
+.hero-cta:hover{background:#EEF2FF}
+.hero-alt{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.55)}
+.hero-alt:hover{text-decoration-color:#fff}
+.hero-s{display:flex;justify-content:center;gap:14px;height:min(270px,calc(84vw - 43px));margin:24px 0 0}
+.hero-s figure{flex:0 0 auto;width:min(46%,200px);margin:0;align-self:flex-start;border:5px solid #15161a;border-bottom:0;border-radius:24px 24px 0 0;background:#fff;overflow:hidden}
+.hero-s figure:first-child{margin-top:26px}
+.hero-s img{display:block;width:100%;height:auto}
+@media (min-width:960px){
+  .hero .wrap.hero-g{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:48px;align-items:center;padding-top:0}
+  .hero-in{padding:48px 0}
+  .hero h1{font-size:38px;margin-bottom:16px}
+  .hero-p{font-size:16px;margin-bottom:26px}
+  .hero-p .ln{display:block}
+  .hero-s{height:400px;margin:0;gap:20px;align-self:end}
+  .hero-s figure{width:215px;margin-top:40px}
+  .hero-s figure:first-child{margin-top:76px}
+}
+.find .wrap{padding-top:20px;padding-bottom:4px}
+.find .sbox{border:1px solid var(--field-line)}
+.find{--field-line:#c9c9cf}
+.find .sbox:focus-within,.find .hq-f:focus-within{outline:2px solid var(--blue);outline-offset:1px}
 .sbox{display:flex;align-items:center;background:var(--field-bg);border-radius:var(--r);height:52px;padding:4px 4px 4px 14px;gap:8px;margin:0}
 .sbox:focus-within{outline:3px solid #fff;outline-offset:2px}
 .sbox svg{width:20px;height:20px;color:var(--field-ico);flex-shrink:0}
@@ -88,46 +112,42 @@ body:has(.hero) .hd-r .srlink{display:none}
 .sbox button:active{transform:translateY(1px)}
 @media (max-width:379px){.sbox button{padding:0 14px}}
 @media (prefers-color-scheme:dark){
-  .hero .sbox{--field-bg:#23356F;--field-ink:var(--ink);--field-ico:var(--sub);--field-ph:var(--sub);--btn-bg:var(--blue);--btn-ink:var(--bg)}
-  .hero .sbox button:hover{background:var(--blue-ink)}
+  .find{--field-line:#44444d}
+  .find .sbox,.find .hq-f{--field-bg:var(--card);--field-ink:var(--ink);--field-ico:var(--sub);--field-ph:var(--sub);--btn-bg:var(--blue);--btn-ink:var(--bg)}
+  .find .sbox button:hover{background:var(--blue-ink)}
 }
 /* the four tiles under the search: 共通テストまで◯日, 志望校 (a GET form to /univ/), 診断, アプリ. 2×2 on a phone, one row from 720px */
 .hq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
-.hq-t{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:64px;margin:0;padding:10px 12px;border:1px solid rgba(255,255,255,.28);border-radius:var(--r);background:rgba(255,255,255,.1);color:#fff;line-height:1.4}
-a.hq-t:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)}
-.hero a.hq-t:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:var(--r)}
+.hq-t{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:64px;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);line-height:1.4}
+a.hq-t:hover{background:var(--soft);border-color:var(--field-line)}
+.find a.hq-t:focus-visible{border-radius:var(--r)}
 .hq-t b,.hq-u label{font-size:15px;font-weight:700;word-break:auto-phrase}
-.hq-n{font:700 19px/1 var(--en);margin:0 2px}
-.hq-t small{margin-top:2px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.86)}
+.hq-n{font:700 19px/1 var(--en);margin:0 2px;color:var(--blue)}
+.hq-t small{margin-top:2px;font-size:12px;line-height:1.45;color:var(--sub)}
 .hq-u{justify-content:flex-start}
-.hq-f{display:flex;align-items:center;height:44px;margin-top:6px;padding-left:10px;border-radius:6px;background:var(--field-bg)}
-.hq-f:focus-within{outline:2px solid #fff;outline-offset:2px}
+.hq-f{display:flex;align-items:center;height:44px;margin-top:6px;padding-left:10px;border:1px solid var(--field-line);border-radius:6px;background:var(--field-bg)}
 .hq-f input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;font:400 16px var(--jp);color:var(--field-ink);-webkit-appearance:none;appearance:none}
 .hq-f input::placeholder{color:var(--field-ph)}
 .hq-f input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .hq-f button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--btn-ink,#fff);cursor:pointer}
 .hq-f button svg{width:32px;height:32px;padding:7px;border-radius:5px;background:var(--btn-bg)}
 .hq-f button:hover svg{background:#000}
-.hero .hq-f button:focus-visible{outline:0}
-.hero .hq-f button:focus-visible svg{outline:2px solid var(--btn-bg);outline-offset:1px}
+.find .hq-f button:focus-visible{outline:0}
+.find .hq-f button:focus-visible svg{outline:2px solid var(--btn-bg);outline-offset:1px}
 @media (max-width:359px){.hq{gap:6px}.hq-t{padding:9px 10px}.hq-f{padding-left:6px}}
 /* very narrow (a 320px phone with large text): one column, so no word is split and the name box stays usable */
 @media (max-width:299px){.hq{grid-template-columns:1fr}}
 @media (min-width:720px){.hq{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (prefers-color-scheme:dark){
-  .hq-f{--field-bg:#23356F;--field-ink:var(--ink);--field-ph:var(--sub);--btn-bg:var(--blue);--btn-ink:var(--bg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-  .hq-f button:hover svg{background:var(--blue-ink)}
-}
+@media (prefers-color-scheme:dark){.hq-f button:hover svg{background:var(--blue-ink)}}
 .qw{margin-top:16px;font-size:13px;line-height:1.6;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
-.qw span{color:rgba(255,255,255,.82);flex-basis:100%}
-.qw a{padding:10px 2px;margin:-7px 0;font-family:var(--en);font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
-.hint{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.88)}
+.qw span{color:var(--sub);flex-basis:100%}
+.qw a{padding:10px 2px;margin:-7px 0;font-family:var(--en);font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:3px}
 
 /* layout: one column on a phone (ranking first), main + side from 900px */
 .page{display:flex;flex-direction:column}
 .col-m,.col-s{display:contents}
 .a-art{order:1}.a-cg{order:2}.a-miss{order:3}.a-rank{order:4}
-.a-feat{order:5}.a-afx{order:6}.a-intro{order:7}.a-about{order:8}.a-app{order:9}
+.a-afx{order:6}.a-intro{order:7}.a-about{order:8}
 .a-about{margin-top:32px}
 .a-app{margin-top:12px}
 .intro p{margin:0 0 10px;font-size:15px;line-height:1.85}
@@ -135,11 +155,6 @@ a.hq-t:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)
 .intro a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .alist.cgh b span{display:inline;margin:0;font-size:inherit;color:inherit;line-height:inherit}
 .cgh span[lang]{font-family:var(--en)}
-.appsm{border-top:1px solid var(--line);padding:14px 0 0;font-size:13px;color:var(--sub);line-height:1.6}
-.appsm p{margin:0}
-.appsm b{color:var(--ink);margin-right:8px}
-.appsm .aplinks{margin-top:4px}
-.appsm a{color:var(--blue);font-weight:500;display:inline-block;padding:6px 0}
 .sec{padding:32px 0 0}
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .sh h2{margin:0;font-size:20px;line-height:1.4;font-weight:700}
@@ -264,8 +279,7 @@ a.hq-t:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)
 @media (min-width:900px){
   .logo small{display:block}
   .hd-r .rklink{display:inline}
-  .hero .wrap{padding-top:36px;padding-bottom:32px}
-  .hero h1{font-size:26px;margin-bottom:16px}
+  .find .wrap{padding-top:32px}
   .sbox{height:60px}
   .sbox input{font-size:18px}
   .sbox button{height:52px;padding:0 28px;font-size:16px}
@@ -601,8 +615,9 @@ ol.ms.one > li::before{display:none}
   .hsrch svg{width:16px;height:16px;color:var(--mute);flex:none}
   .hsrch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 14px var(--jp);color:var(--ink);-webkit-appearance:none;appearance:none}
   .hsrch input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
-  body:has(.hero) .hsrch{visibility:hidden}
+  body:has(.find) .hsrch{display:none}
 }
+@media (min-width:900px) and (max-width:959px){.hsrch{width:210px}}
 .wh .kana{font-size:15px;color:var(--sub);letter-spacing:.02em}
 .wh .kana b{color:var(--ink);font-weight:700}
 .art .ktn{margin:28px 0 0;font-size:12px;line-height:1.6;color:var(--mute)}
@@ -990,6 +1005,7 @@ ol.ms.one > li::before{display:none}
 .ume-none p{margin:0;font-size:15px;line-height:1.7}
 .ume-none .ume-sub{margin-top:6px}
 .ume-note{margin-top:12px!important;font-size:12px!important;color:var(--mute)}
+.ume-note a{display:inline-block;padding:6px 0;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .ume-go{display:inline-block;margin-top:14px;font-weight:700;color:var(--blue)}
 /* 違い (/chigai/): the two words (cg-vs: stacked on a phone, side by side from 600px), the points (cg-pt), the sentences (cg-ex), the quiz score (cg-sc), how often each came out with its top meaning (cg-bar, cg-tm) */
 .cg-vs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:16px 0 4px}
@@ -1153,16 +1169,16 @@ ol.ms.one > li::before{display:none}
     <a class="logo" href="/" aria-label="極（きわみ）英単語 トップ">
       <span class="tile"><img src="/assets/brand.png" alt="" width="24" height="24"></span>
       <b>極（きわみ）<span class="lg-x">英単語</span></b>
-      <small>英単語の意味と<br>入試データ</small>
+      <small>大学受験の<br>英単語アプリ</small>
     </a>
     <nav class="hd-r" aria-label="検索とアプリ"><a class="srlink" href="/search/" aria-label="英単語を調べる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a><a class="applink" href="/app/">無料アプリ</a></nav>
   </div>
   <div class="snav-w"><div class="wrap snav-in">
-    <nav class="snav" aria-label="メイン"><a href="/articles/">記事</a><a href="/chigai/">違い</a><a href="/gogen/">語源</a><a href="/words/">単語一覧</a><a href="/kyotsu/">共通テスト</a><a href="/univ/">志望校別</a><a href="/ranking/nyushi/" aria-current=page>ランキング</a><a href="/shindan/">単語力診断</a><a href="/search/">単語を調べる</a><script>(function(){var a=document.querySelector('.snav [aria-current]'),n=document.querySelector('.snav');if(!n)return;if(a&&n.scrollWidth>n.clientWidth){var p=a.previousElementSibling||a;n.scrollLeft+=p.getBoundingClientRect().left-n.getBoundingClientRect().left-12}var e=function(){var c=n.parentNode.classList;c.toggle('end',n.scrollLeft+n.clientWidth>=n.scrollWidth-4);c.toggle('st',n.scrollLeft>4)};e();n.addEventListener('scroll',e,{passive:true})})()</script></nav>
+    <nav class="snav" aria-label="メイン"><a href="/univ/">志望校別</a><a href="/kyotsu/">共通テスト</a><a href="/shindan/">単語力診断</a><a href="/chigai/">違い</a><a href="/articles/">記事</a><a href="/gogen/">語源</a><a href="/ranking/nyushi/" aria-current=page>ランキング</a><a href="/search/">単語を調べる</a><script>(function(){var a=document.querySelector('.snav [aria-current]'),n=document.querySelector('.snav');if(!n)return;if(a&&n.scrollWidth>n.clientWidth){var p=a.previousElementSibling||a;n.scrollLeft+=p.getBoundingClientRect().left-n.getBoundingClientRect().left-12}var e=function(){var c=n.parentNode.classList;c.toggle('end',n.scrollLeft+n.clientWidth>=n.scrollWidth-4);c.toggle('st',n.scrollLeft>4)};e();n.addEventListener('scroll',e,{passive:true})})()</script></nav>
     <form class="hsrch" action="/search/" method="get" role="search" aria-label="英単語を調べる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" name="q" placeholder="英単語を調べる" aria-label="英単語か日本語で調べる" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" required></form>
   </div></div>
 </header>
-<script>(function(){var S='https://apps.apple.com/app/apple-store/id6830993229?pt=129746076&ct=',P=[['.hd .applink','site_header'],['.apl a','site_card'],['.appbox a','site_ranking'],['.sd-app','site_shindan']],io=false;try{var n=navigator,u=n.userAgent;io=(/iP(hone|ad|od)/.test(u)||/Macintosh/.test(u)&&n.maxTouchPoints>1)&&n.standalone!==true&&!matchMedia('(display-mode: standalone)').matches&&localStorage.getItem('tangoloop.v1')==null}catch(e){io=false}function fx(a){var h=a.getAttribute('href')||'',i;if(/^https:\/\/apps\.apple\.com\//.test(h)){if(!/[?&]pt=/.test(h))a.href=S+(a.closest('.ft')?'site_footer':a.closest('.appsm')?'site_home':'site_link')+'&mt=8';return}if(!io||!/^\/app\/(\?|$)/.test(h)||a.closest('.ab'))return;for(i=0;i<P.length;i++)if(a.matches(P[i][0])){a.href=S+P[i][1]+'&mt=8';return}}window.kwApp=function(r){var l=r.querySelectorAll('a[href]'),i;for(i=0;i<l.length;i++)fx(l[i])};kwApp(document);document.addEventListener('DOMContentLoaded',function(){kwApp(document)});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]'),m;if(!a)return;fx(a);m=/^https:\/\/apps\.apple\.com\/.*[?&]ct=(\w+)/.exec(a.href);if(m&&typeof gtag==='function')try{gtag('event','app_store_click',{place:m[1]})}catch(x){}},true)})()</script>
+<script>(function(){var S='https://apps.apple.com/app/apple-store/id6830993229?pt=129746076&ct=',P=[['.hd .applink','site_header'],['.apl a','site_card'],['.appbox a','site_ranking'],['.sd-app','site_shindan'],['.ume-go','site_univ'],['.hero-cta','site_home_top']],io=false;try{var n=navigator,u=n.userAgent;io=(/iP(hone|ad|od)/.test(u)||/Macintosh/.test(u)&&n.maxTouchPoints>1)&&n.standalone!==true&&!matchMedia('(display-mode: standalone)').matches&&localStorage.getItem('tangoloop.v1')==null}catch(e){io=false}function fx(a){var h=a.getAttribute('href')||'',i;if(/^https:\/\/apps\.apple\.com\//.test(h)){if(!/[?&]pt=/.test(h))a.href=S+(a.closest('.ft')?'site_footer':a.closest('.hero-b')?'site_home_top':'site_link')+'&mt=8';return}if(!io||!/^\/app\/(\?|$)/.test(h)||a.closest('.ab'))return;for(i=0;i<P.length;i++)if(a.matches(P[i][0])){a.href=S+(P[i][1]==='site_univ'&&location.pathname.indexOf('/kyotsu/')===0?'site_kyotsu':P[i][1])+'&mt=8';return}}window.kwApp=function(r){var l=r.querySelectorAll('a[href]'),i;for(i=0;i<l.length;i++)fx(l[i])};kwApp(document);document.addEventListener('DOMContentLoaded',function(){kwApp(document)});document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]'),m;if(!a)return;fx(a);m=/^https:\/\/apps\.apple\.com\/.*[?&]ct=(\w+)/.exec(a.href);if(m&&typeof gtag==='function')try{gtag('event','app_store_click',{place:m[1]})}catch(x){}},true)})()</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://kiwami-eitango.com/"}, {"@type": "ListItem", "position": 2, "name": "ランキング", "item": "https://kiwami-eitango.com/ranking/kyotsu/"}]}</script><main class="wrap">
 <nav class="crumb" aria-label="現在地"><a href="/">トップ</a> › ランキング</nav>
 <article class="art">
@@ -1188,15 +1204,13 @@ ol.ms.one > li::before{display:none}
 <footer class="ft">
   <div class="wrap">
     <div class="ft-logo"><span class="tile"><img src="/assets/brand.png" alt="" width="19" height="19"></span><b>極（きわみ）英単語</b></div>
-    <p class="ft-d">受験英単語の意味と、入試での使われ方のデータ</p>
+    <p class="ft-d">大学受験の英単語アプリと、入試を数えたデータ</p>
     <div class="ft-g">
       <div><h2>調べる・覚える</h2><ul class="ft-l">
         <li><a href="/search/">英単語を調べる</a></li>
         <li><a href="/words/">受験英単語一覧</a></li>
-        <li><a href="/fields/">分野別の英単語</a></li>
         <li><a href="/rare/">受験以外の英単語</a></li>
         <li><a href="/body/">体の英単語</a></li>
-        <li><a href="/words/dict/">そのほかの英単語</a></li>
         <li><a href="/gogen/">接頭語・接尾語（語源）</a></li>
         <li><a href="/chigai/">まぎらわしい英単語の違い</a></li>
         <li><a href="/app/">アプリを開く</a></li>
