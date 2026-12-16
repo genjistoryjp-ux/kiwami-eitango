@@ -3083,7 +3083,7 @@ a.k-pl-s b{color:var(--blue)}
 <div id="toastroot" lang="ja"></div>
 <div id="sr" class="sr-only" aria-live="polite" lang="ja"></div>
 
-<script src="../d/deck_j1.d89f6e58b9.js"></script><script src="../d/deck_j2.64f8de879b.js"></script><script src="../d/deck_j3.0d6f3d30d0.js"></script><script src="../d/deck_idioms.48ae0fd647.js"></script><script src="../d/deck_toeic.ee62a5ac76.js"></script><script src="../d/deck_junior.b556b0c816.js"></script><script src="../d/deck_tagi.e54ab562d5.js"></script><script src="../d/deck_theme.0b9def073b.js"></script><script src="../d/aud.77113f25b5.js"></script><script src="../d/exi.44c8b1f9bf.js"></script><script src="../d/mekuru.80e52ef710.js"></script><script src="../d/extra.dc919d4053.js"></script><script src="../d/kaiwa.f8fecbb315.js"></script>
+<script src="../d/deck_j1.d89f6e58b9.js"></script><script src="../d/deck_j2.64f8de879b.js"></script><script src="../d/deck_j3.0d6f3d30d0.js"></script><script src="../d/deck_idioms.48ae0fd647.js"></script><script src="../d/deck_toeic.ee62a5ac76.js"></script><script src="../d/deck_junior.b556b0c816.js"></script><script src="../d/deck_tagi.e54ab562d5.js"></script><script src="../d/deck_theme.0b9def073b.js"></script><script src="../d/aud.77113f25b5.js"></script><script src="../d/exi.44c8b1f9bf.js"></script><script src="../d/mekuru.80e52ef710.js"></script><script src="../d/extra.dc919d4053.js"></script><script src="../d/kaiwa.66b8601993.js"></script>
 <script>
 'use strict';
 /* the web build keeps the data (each deck, the audio indexes…) in files of their own (d/), read into self.__KD by the <script>
@@ -10526,10 +10526,11 @@ function kcHome(){
       <button class="dn" data-act="kcLong" data-id="${l.id}"><span><small>この5つが出る長い会話</small><b>${esc(l.title)}</b></span><span class="r">${left ? `${KC_LOCK}あと${left}つ` : best(l.id, l.blanks.length) + QI.chev}</span></button></div>`; };
   const best = (id, n) => kcE(id).b == null ? '' : `<span class="num">${kcE(id).b} / ${n}</span>`;
   const long = l => `<button class="kc-li" data-act="kcLong" data-id="${l.id}"><span><b>${esc(l.title)}</b><small>${esc(l.scene)}</small></span><span class="r">${best(l.id, l.blanks.length)}${QI.chev}</span></button>`;
+  const read = KAIWA.L.filter(l => !KAIWA.S.some(s => s.long === l.id));
   kcDraw(`${kcTop('', false)}<h1 class="k-page-t">練習を選ぶ</h1>
     <p class="kc-nt">${kPhrases('ちがう会話で2回つづけて正解すると、覚えた表現になる')}</p>
     <h2 class="kc-h2">表現を覚えて、長い会話へ</h2>${KAIWA.S.map(set).join('')}
-    <h2 class="kc-h2">流れを読む会話</h2><button class="kc-li" data-act="kcMid"><span><b>4〜6行の会話</b><small>空所は1つ、${KAIWA.M.length}問</small></span><span class="r">${KC_MID ? KC_MID.Q.every(a => a.p !== null) ? '結果を見る' : kcGoing(KC_MID) : best('M', KAIWA.M.length)}${QI.chev}</span></button>${KAIWA.L.filter(l => !KAIWA.S.some(s => s.long === l.id)).map(long).join('')}`, 'kc-home');
+    <h2 class="kc-h2">流れを読む会話</h2><button class="kc-li" data-act="kcMid"><span><b>4〜6行の会話</b><small>空所は1つ、${KAIWA.M.length}問</small></span><span class="r">${KC_MID ? KC_MID.Q.every(a => a.p !== null) ? '結果を見る' : kcGoing(KC_MID) : best('M', KAIWA.M.length)}${QI.chev}</span></button>${read.filter(l => !l.big).map(long).join('')}${read.some(l => l.big) ? `<h2 class="kc-h2">もっと長い会話</h2>${read.filter(l => l.big).map(long).join('')}` : ''}`, 'kc-home');
 }
 /* ids: the expressions asked, each in the conversation whose turn it is; s: their group (none in the 復習) */
 const kcStart = (ids, s = null) => kcRun(shuffle(ids).map(id => { const x = kcX(id); return {x, q: x.talks[(kcE(id).n || 0) % x.talks.length]}; }), {s});
