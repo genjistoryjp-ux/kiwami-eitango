@@ -12,12 +12,12 @@
    - Google Fonts: served from cache, refreshed in the background
    - the page's data (d/: each deck, the audio indexes…): named by a hash of what they hold, so a file never changes; saved
      at install, served from the cache, and a file the current page no longer names is dropped */
-const APP = 'kyokutan-app-627fe3b15f';
+const APP = 'kyokutan-app-d824fb1b09';
 const AUDIO = 'kyokutan-audio';
 const AUDIO_OLD = 'kyokutan-audio-f026ca2bc4';   // the last name that changed with the audio set: the same files, so they move over
 const FONTS = 'kyokutan-fonts-v1';
 const DATA = 'kyokutan-data';
-const DATA_FILES = ["./d/deck_j1.d89f6e58b9.js", "./d/deck_j2.64f8de879b.js", "./d/deck_j3.0d6f3d30d0.js", "./d/deck_idioms.48ae0fd647.js", "./d/deck_toeic.ee62a5ac76.js", "./d/deck_junior.b556b0c816.js", "./d/deck_tagi.e54ab562d5.js", "./d/deck_theme.0b9def073b.js", "./d/aud.77113f25b5.js", "./d/exi.44c8b1f9bf.js", "./d/mekuru.80e52ef710.js", "./d/extra.dc919d4053.js", "./d/kaiwa.6d7b4527a8.js"];
+const DATA_FILES = ["./d/deck_j1.d89f6e58b9.js", "./d/deck_j2.64f8de879b.js", "./d/deck_j3.0d6f3d30d0.js", "./d/deck_idioms.48ae0fd647.js", "./d/deck_toeic.ee62a5ac76.js", "./d/deck_junior.b556b0c816.js", "./d/deck_tagi.e54ab562d5.js", "./d/deck_theme.0b9def073b.js", "./d/gram_g01.a45b54808a.js", "./d/gram_g04.011903d12a.js", "./d/gram_g19.05b10d4e64.js", "./d/gram_g02.f579a86b00.js", "./d/gram_g03.304a296445.js", "./d/gram_g05.1c0f5690fa.js", "./d/gram_g06.4e1fe7a6b4.js", "./d/gram_g07.35d649a3ce.js", "./d/gram_g08.889b7beffb.js", "./d/gram_g09.f93282532a.js", "./d/gram_g10.b05f739be0.js", "./d/gram_g11.ec74d258c5.js", "./d/gram_g12.464c4bc39e.js", "./d/gram_g13.4367794f61.js", "./d/gram_g14.908dd6656a.js", "./d/gram_g20.813832bc0b.js", "./d/gram_g15.744ca9e3a7.js", "./d/gram_g16.4bb6fe4042.js", "./d/gram_g17.90d527f88e.js", "./d/gram_g18.2d1b64e15d.js", "./d/gram_g21.2a5b55114f.js", "./d/gram_g22.1ded25a7eb.js", "./d/gram_g23.f968c0b922.js", "./d/gram_g24.58e4b01733.js", "./d/gram_g25.d883977d0b.js", "./d/gram_g26.23bb9481c8.js", "./d/gram_g27.09f27b3b00.js", "./d/gram_g28.606745a07a.js", "./d/gram_g29.f1984cd000.js", "./d/gram_g30.0a432e3760.js", "./d/aud.77113f25b5.js", "./d/exi.44c8b1f9bf.js", "./d/mekuru.80e52ef710.js", "./d/extra.dc919d4053.js", "./d/kaiwa.6d7b4527a8.js", "./d/gram.35e474e482.js"];
 const LIB = 'kyokutan-lib-10.12.2';
 const PAGE_WAIT = 3000;
 const PAGES = ["./", "./app/"];   // the pages saved at install (the site's home and the app at ./app/; build.py fills it in)
@@ -60,7 +60,7 @@ async function cacheFirst(req, name) {
 }
 
 /* the data files (d/) a page names (build.py's <script src="d/…"> tags), and whether they are all saved */
-const dataOf = html => [...html.matchAll(/<script src="(?:\.\.\/)?d\/([^"]+)"/g)].map(m => m[1]);
+const dataOf = html => [/<script src="(?:\.\.\/)?d\/([^"]+)"/g, /"(?:\.\.\/)?d\/(gram_g\d+\.\w+\.js)"/g].flatMap(r => [...html.matchAll(r)].map(m => m[1]));   // the second: 文法's units, read when needed (GRAM_B)
 async function hasData(res) {
   const have = new Set((await (await caches.open(DATA)).keys()).map(r => new URL(r.url).pathname.split('/').pop()));
   return dataOf(await res.clone().text()).every(f => have.has(f));

@@ -1321,6 +1321,7 @@ html{touch-action:manipulation}
 .pa-t i{display:inline-block;width:84px;height:21px;margin:0 4px 0 0;vertical-align:-4px;border-radius:6px;background:var(--blue-tint);box-shadow:inset 0 0 0 1.5px var(--blue)}
 .pa-p{display:block;padding:13px 16px;border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:500;line-height:28px;font-style:normal}
 .pa-p i{font-style:normal;padding:2px 3px;border-radius:4px;background:var(--blue-tint)}
+.pa-p>s{display:inline-block;width:72px;height:22px;margin:0 2px;vertical-align:-5px;border-radius:5px;background:var(--fill);box-shadow:inset 0 0 0 1.5px var(--line-card)}
 .pa-p .r{display:flex;gap:8px;line-height:29px;border-bottom:1px solid var(--hair)} .pa-p .r:last-child{border-bottom:0} .pa-p .r s{text-decoration:none;color:var(--ink-2)} .pa-p .r s.e{margin-left:auto} .pa-p .r strong{font-weight:800}
 .k-pt{width:148px;text-align:left;color:var(--ink)}
 .k-pt .im{display:block;position:relative;height:98px;border-radius:var(--r-card);overflow:hidden;background:var(--fill)}
@@ -2326,6 +2327,137 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area
 .kc-done{padding:22px 0 14px;text-align:center}
 .kc-done b{display:block;font-family:var(--f-en);font-size:52px;font-weight:800;line-height:1.1}
 .kc-done p{margin:0;font-size:17px;font-weight:700}
+/* ===== 文法（docs/features/bunpo.md）: 学習's third side. Its pages are the decks' (.k-dpage .k-lib .k-blk), its questions 会話問題's (.kc);
+   here only what they don't have: the order and error questions, the lecture's cards, the unit's sheet ===== */
+.k-segc.n3{grid-template-columns:repeat(3,1fr)}
+.k-lib.n3{grid-template-columns:repeat(3,minmax(0,124px));justify-content:start;column-gap:14px}
+.k-lib.n3 .k-lib-name{margin-top:10px;font-size:var(--fs-body)} .k-lib.n3 .k-lib-now{display:block;font-size:var(--fs-min);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .k-lib.n3 .k-bar-row{margin-top:8px}
+.gr-first{margin-top:4px}
+.gr-cap{display:inline-block;margin-bottom:5px;font-size:var(--fs-sub);font-weight:700;color:rgba(255,255,255,.88)}
+.gr-sr{margin:0 0 18px}.gr-sr .dsearch{margin-bottom:0}
+.gr-res{padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 20px max(var(--pad),env(safe-area-inset-left,0px))}
+.gr-none{margin:18px 0;font-size:var(--fs-body);line-height:1.7;color:var(--ink-2)}
+.kc-xr b.j{font-family:var(--f-ui);font-feature-settings:"palt"}
+.kc-xr .c{align-self:center;flex:none;width:18px;height:18px;color:var(--ink-3)} .kc-xr .c svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* a unit's sheet: each 節 with its lecture and its questions */
+.gr-l{padding:16px 0}.gr-l + .gr-l{border-top:1px solid var(--hair)}
+.gr-l:first-of-type{padding-top:4px}
+.gr-l h4{display:flex;align-items:baseline;gap:8px;margin:0;font-size:var(--fs-name);font-weight:800;line-height:1.4;font-feature-settings:"palt"}
+.gr-l h4 small{font-size:var(--fs-sub);font-weight:700;color:var(--ink-2)}.gr-l>p b{font-weight:700;color:var(--ng-ink)}
+.gr-l h4 i{margin-left:auto;flex:none;font-style:normal;font-size:var(--fs-sub);font-weight:700;color:var(--ink-2)} .gr-l h4 i.ok{color:var(--ok-ink)}
+.gr-l>p{margin:2px 0 0;font-size:var(--fs-sub);line-height:1.55;color:var(--ink-2);font-feature-settings:"palt"}
+.gr-lb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.gr-lb button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 10px;border-radius:var(--r-pill);background:var(--fill);color:var(--ink);font-size:15px;font-weight:700;font-feature-settings:"palt";transition:transform .08s var(--ease-io)}
+.gr-lb button:active{transform:scale(.98)}
+.gr-lb button.on{background:var(--blue-hero);color:var(--on-blue)}
+.gr-lb svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gr-lb svg.f{width:14px;height:14px;fill:currentColor;stroke:none}
+.gr-lb .ok{color:var(--ok)} .gr-lb .on .ok{color:inherit}
+/* choosing まぜてとく */
+.gr-mh{align-items:flex-start}.gr-mh>div{flex:1;min-width:0}.gr-mh .iconbtn{flex:none}.gr-kept{margin:14px 0 2px}.gr-opt{margin:14px 0 0}#grmixgo{margin-top:18px}
+.k-segc button[aria-checked="true"]{color:var(--ink)}.k-segc button[aria-checked="true"]::before{content:"";position:absolute;inset:4px;z-index:-1;border-radius:var(--r-pill);background:var(--seg-on);border:1px solid var(--hair)}
+.gr-opt.gr-opt h4{margin:0 0 8px;font-size:var(--fs-body);font-weight:700;color:var(--ink-2)}
+.gr-opt .k-segc button{font-size:var(--fs-body)}
+/* the question */
+.gr-st{margin:18px 0 22px;font-size:18px;line-height:1.7;font-weight:500;overflow-wrap:anywhere}.gr-st.lg{font-size:17px;line-height:1.75}
+.gr-st .ja{display:block;margin-top:8px;font-family:var(--f-ui);font-size:14px;line-height:1.65;font-weight:400;color:var(--ink-2);font-feature-settings:"palt"}
+.gr-pre{display:block;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--hair);color:var(--ink-2)}
+.gr-hint{margin:16px 0 0;font-size:16px;line-height:1.65;font-weight:700;font-feature-settings:"palt"}
+.gr-slot{margin:16px 0 18px;font-family:var(--f-en);font-size:18px;font-weight:500;line-height:1.5}
+.gr-slot>span{display:block}.gr-slot>span:empty{display:none}
+.gr-box{display:flex;flex-wrap:wrap;gap:6px;min-height:106px;margin:8px 0;padding:9px;border-radius:var(--r-card);background:var(--fill);align-content:flex-start}
+.gr-bank{display:flex;flex-wrap:wrap;gap:8px}
+.gr-w{min-height:44px;padding:0 14px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line-card);font-family:var(--f-en);font-size:17px;font-weight:600;line-height:1.25;color:var(--ink);text-align:left}
+.gr-w.off{color:transparent;background:var(--fill);box-shadow:none;pointer-events:none}
+.gr-tools{display:flex;justify-content:center;gap:4px;margin:12px 0 4px}.gr-tools:empty{display:none}.kc-go .gr-tools{margin:-6px 0 4px}
+html.vshort .gr-hint{font-size:15px;line-height:1.5;margin-top:8px}html.vshort .gr-slot{font-size:16px;line-height:1.4;margin:8px 0 10px}html.vshort .gr-box{min-height:58px;margin:5px 0;padding:7px}html.vshort .gr-bank{gap:6px}html.vshort .gr-w{font-size:16px;padding:0 11px}
+.gr-tools button{min-height:44px;padding:0 14px;font-size:var(--fs-body);font-weight:700;color:var(--ink-2)}.gr-tools button[disabled]{opacity:.4}.gr-tools [data-act=grNo]{color:var(--blue)}
+.gr-st.er{line-height:2.45;text-wrap:wrap}
+.gr-er{display:inline;margin:0 0 0 1px;padding:4px 1px 5px;border-radius:4px 4px 0 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;font:inherit;font-weight:600;color:inherit;text-align:left;border-bottom:2px solid var(--ink-2)}
+.gr-er[role=button]{position:relative;cursor:pointer}.gr-er[role=button]::after{content:"";position:absolute;inset:-6px -2px}.gr-er.pick{border-bottom-style:dashed}
+.gr-er sup{margin-right:3px;font-family:var(--f-ui);font-size:12px;font-weight:700;line-height:0;color:var(--ink-2)}
+.gr-er[role=button]:active,.gr-er.sel{background:var(--blue-tint);border-color:var(--blue)}
+.gr-er.bad{background:var(--ok-tint);border-color:var(--ok);color:var(--ok-ink)}.gr-er.pick{background:var(--ng-tint);border-color:var(--ng);color:var(--ng-ink)}
+.gr-fix{display:block;font-size:17px;line-height:1.6;font-weight:700;color:var(--ok-ink)}.gr-fix s{font-weight:500;color:var(--ink-2);text-decoration-thickness:1.5px}
+.gr-mine{margin:0 0 4px!important;font-size:14px!important;color:var(--ink-2)}.gr-mine b{display:block;font-size:16px;line-height:1.55;font-weight:500;color:var(--ng-ink)}
+.gr-ol{margin:4px 0 0;padding-left:1.45em;font-size:15px;line-height:1.75;font-feature-settings:"palt"}.gr-ol li + li{margin-top:4px}.gr-ol li::marker{font-weight:700;color:var(--ink-2)}
+.gr-main{margin-top:22px}.gr-main .kc-x{margin-top:0}.gr-key{margin-top:22px;padding-top:18px;border-top:1px solid var(--hair)}.gr-first .k-hero-act{display:grid;gap:0}.gr-key h2{margin:0;font-size:21px;line-height:1.4}.gr-key p{margin:0;font-size:15px;font-weight:700;line-height:1.5;color:var(--ink-2)}
+.kc .gr-more{margin-top:16px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}.kc .gr-more summary{min-height:50px}.kc details.gr-more .kc-x{margin:14px 0 18px}.kc details.gr-more .kc-x>h3{display:block}
+.gr-pn{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.gr-pn h2{font-family:var(--f-ui);font-weight:800;font-feature-settings:"palt"}
+.gr-from{margin:0 0 2px!important;font-size:var(--fs-sub)!important}
+.gr-star{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-4px -10px 0 0;color:var(--ink-3)}.gr-star svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}.gr-star[aria-pressed=true]{color:#E0A400}.gr-star[aria-pressed=true] svg{fill:currentColor}
+.kc-w button{font:inherit;color:var(--blue);font-weight:700;text-align:left}
+.gr-lnk{margin-top:22px}.gr-pgo{position:sticky;bottom:0;z-index:2;margin-top:8px;padding:10px 0 12px;background:var(--bg)}.kc-xh{align-items:flex-start}.kc-xh .iconbtn,.kc-xh .gr-star{margin-top:0}.gr-star+.iconbtn{margin-left:10px}
+.gr-all{margin:0 0 12px;font-size:15px;font-weight:700;text-align:center;font-feature-settings:"palt"}.gr-out{margin-top:18px}
+.qx.gr-bk0 svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gr-st .ja,.gr-ts small{word-break:auto-phrase}.gr-ts small,.kc-s span{font-feature-settings:"palt"}.kc-li small[lang=en]{word-break:keep-all}
+.gr-weak{margin:6px 0 0}.gr-h3{margin:26px 0 2px;font-size:var(--fs-name);font-weight:800}.gr-weak h3{margin:0 0 2px;font-size:var(--fs-name);font-weight:800}
+.gr-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;min-height:52px;padding:8px 0;color:var(--ink);text-align:left}.gr-bar + .gr-bar{border-top:1px solid var(--hair)}
+.gr-bar b{font-size:var(--fs-name);line-height:1.4}.gr-bar .n{font-size:var(--fs-sub);font-weight:700;color:var(--ink-2)}.gr-bar i{grid-column:1/-1;height:5px;border-radius:3px;background:var(--ring-track);overflow:hidden}.gr-bar i::before{content:"";display:block;height:100%;width:var(--p);border-radius:3px;background:var(--blue)}
+/* the lecture */
+.screen-in.gr-lecw{display:flex;flex-direction:column}
+.gr-lec{flex:1;padding:24px 0 20px}
+.gr-lec .gr-from{font-weight:700;color:var(--ink-2)}
+.gr-lec h2{margin:0;font-size:23px;font-weight:800;line-height:1.4;font-feature-settings:"palt";word-break:auto-phrase}
+.gr-lt{margin:2px 0 0;font-size:23px;font-weight:800;line-height:1.4;font-feature-settings:"palt";word-break:auto-phrase}.gr-lec.first h2{margin-top:22px;font-size:var(--fs-name);color:var(--blue)}.gr-lec.first .p{margin-top:4px}
+.gr-lec .p{margin:10px 0 0;font-size:16px;line-height:1.75;font-feature-settings:"palt"}
+.gr-lec .choices{margin-top:20px}
+.gr-e{display:grid;gap:10px;margin-top:20px}.gr-e>div{padding:14px 16px;border-radius:var(--r-card);background:var(--fill)}
+.gr-e p{margin:0;font-family:var(--f-en);font-size:18px;line-height:1.5;font-weight:500;overflow-wrap:anywhere}.gr-lec b.h,.gr-e p b{font-weight:800;color:var(--blue)}
+.gr-e small,.gr-cj{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:var(--ink-2);font-feature-settings:"palt"}
+.gr-say{margin:16px 0 0;font-size:15px;line-height:1.75;font-feature-settings:"palt"}.gr-say b{display:block;font-size:16px}.gr-say .ok{color:var(--ok-ink)}.gr-say .ng{color:var(--ng-ink)}
+.gr-lec .gr-tabs{margin-top:20px}.gr-tabs + .gr-pic{margin-top:12px!important}
+.gr-pic{margin-top:20px;padding:16px 14px;border-radius:18px;background:var(--fill)}
+.gr-row + .gr-row{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}.gr-row>b{font-size:14px;color:var(--ink-2)}
+.gr-tr{position:relative;height:58px;margin-top:6px}.gr-tr::before{content:"";position:absolute;left:0;right:0;top:44px;height:2px;background:var(--ring-track)}
+.gr-tr i{position:absolute;top:39px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--ring-track)}
+.gr-mv{position:absolute;top:0;width:33.33%;text-align:center;white-space:nowrap;transition:left .35s cubic-bezier(.2,.8,.3,1);font-family:var(--f-en);font-size:18px;font-weight:800;line-height:34px}.gr-mv::after{content:"";position:absolute;left:50%;top:38px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:currentColor}.gr-mv.if{color:var(--blue)}
+.gr-mv .sm{font-size:.74em}.gr-mv .sr-only{left:0}.gr-all2{margin-top:12px;border-top:1px solid var(--hair)}.kc .gr-all2 details{margin:0;border-bottom:1px solid var(--hair)}.kc .gr-all2 summary{justify-content:space-between;gap:12px;min-height:56px;padding:10px 0;color:var(--ink);list-style:none}.gr-all2 summary::-webkit-details-marker{display:none}.gr-all2 summary b{display:block;font-size:16px;line-height:1.45}.gr-all2 summary small{display:block;margin-top:1px;font-size:13px;font-weight:500;line-height:1.5;color:var(--ink-2)}.gr-all2 summary svg{flex:none;width:18px;height:18px;color:var(--ink-3);transform:rotate(90deg);transition:transform .2s}.gr-all2 [open]>summary svg{transform:rotate(-90deg)}.gr-all2 details>p{margin:0 0 10px;font-feature-settings:"palt";font-size:15px;line-height:1.75}.gr-all2 .kc-s{margin-bottom:16px}
+.gr-mv.l{text-align:left}.gr-mv.l::after{left:calc(50% )}
+.gr-ax{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;font-size:13px;font-weight:700;line-height:1.4;text-align:center;color:var(--ink-2)}
+.gr-tm{position:relative;height:64px;margin:4px 6px 0}.gr-tm .l{position:absolute;left:0;right:0;top:30px;height:2px;background:var(--ring-track)}.gr-tm .l::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--ring-track);border-right:0}
+.gr-tm .now{position:absolute;left:60%;top:16px;width:2px;height:30px;margin-left:-1px;background:var(--ink-2)}.gr-tm .now::after{content:"今";position:absolute;left:50%;top:31px;transform:translateX(-50%);font-size:12px;font-weight:700;line-height:1.3;color:var(--ink-2)}
+.gr-tm .old,.gr-tm .fut{position:absolute;top:47px;font-size:12px;font-weight:700;line-height:1.3;color:var(--ink-2)}.gr-tm .old{left:0}.gr-tm .fut{right:0}
+.gr-tm .d{position:absolute;top:24px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--blue);z-index:1}.gr-tm .b{position:absolute;top:26px;height:10px;border-radius:5px;background:var(--blue)}
+.gr-ts{margin:0;font-family:var(--f-en);font-size:18px;line-height:1.5;font-weight:600;min-height:54px}.gr-ts small{display:block;margin-top:2px;font-family:var(--f-ui);font-size:14px;font-weight:400;color:var(--ink-2)}
+.gr-row .gr-cj{margin-top:10px}
+.gr-bk{display:flex;flex-wrap:wrap;gap:8px 5px}.gr-bk span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;line-height:1.3;color:var(--ink-2)}
+.gr-bk em{display:block;min-height:40px;padding:8px 10px;border-radius:10px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line-card);font-family:var(--f-en);font-style:normal;font-size:16px;font-weight:600;line-height:24px;color:var(--ink)}
+.gr-bk .h em{background:var(--blue-hero);box-shadow:none;color:var(--on-blue)}.gr-bk .h{color:var(--blue)}.gr-bk .v em{min-width:52px;background:none;box-shadow:none;outline:2px dashed var(--ink-3);outline-offset:-2px}
+.gr-tb{width:100%;margin-top:20px;border-collapse:collapse;font-size:15px;line-height:1.55}.gr-tb th{padding:0 10px 7px 0;font-size:13px;font-weight:700;text-align:left;color:var(--ink-2)}.gr-tb td{padding:11px 10px 11px 0;border-top:1px solid var(--hair);vertical-align:top;font-feature-settings:"palt"}.gr-tb td:first-child{font-weight:700}.gr-tb td:last-child,.gr-tb th:last-child{padding-right:0}
+.gr-tapw{display:flex;flex-wrap:wrap;gap:8px 6px;margin-top:20px;font-family:var(--f-en);font-size:18px;font-weight:500}.gr-tapw button{min-height:44px;padding:0 10px;border-radius:12px;background:var(--fill);font:inherit;line-height:1.25;color:inherit}.gr-tapw button.y{background:var(--ok-tint);color:var(--ok-ink);font-weight:700}.gr-tapw button.n{background:var(--ng-tint);color:var(--ng-ink)}.gr-tapw+.gr-cj{margin-top:12px}
+.gr-keep{margin:20px 0 0;padding:18px 16px;border-radius:18px;background:var(--fill);font-family:var(--f-en);font-size:20px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+.gr-nm{margin:20px 0 0;border-top:1px solid var(--hair);font-size:14px;line-height:1.5}.gr-nm div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair)}.gr-nm dt{color:var(--ink-2)}.gr-nm dd{margin:0;font-weight:700;text-align:right}
+.gr-two{display:grid;grid-template-columns:auto 1fr;gap:8px}.gr-two.one{grid-template-columns:1fr}.gr-two .btn{min-height:56px}.kc-go .gr-two .btn + .btn{margin-top:0}
+.gr-pic{--trk:color-mix(in srgb,var(--ink-2) 38%,transparent)}.gr-tr::before,.gr-tm .l{background:var(--trk)}.gr-tr i{background:var(--fill);box-shadow:inset 0 0 0 2px var(--trk)}.gr-tm .l::after{border-left-color:var(--trk)}
+@media(max-width:340px){.gr-mv{font-size:14px}.gr-lec h2{font-size:21px}.k-lib.n3{column-gap:10px}}
+@media(prefers-reduced-motion:reduce){.gr-mv{transition:none}}
+.gr-pic:has(.gr-bk){padding:14px 12px}.gr-bk{gap:8px 4px}.gr-bk em{padding:8px 6px;font-size:14px}
+.kc-li b.en{font-family:var(--f-en);font-size:15px;font-weight:600;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.gr-all small{display:block;margin-top:2px;font-size:var(--fs-sub);font-weight:700;color:var(--ok-ink)}
+.gr-bar.w{gap:1px 10px;padding:9px 0}.gr-bar small{grid-column:1/-1;font-size:var(--fs-sub);line-height:1.5;color:var(--ng-ink);font-feature-settings:"palt"}
+.gr-form{margin:4px 0 0;font-size:15px;font-weight:700;line-height:1.5;color:var(--ink-2);font-feature-settings:"palt"}
+.k-mini-in:has(>.k-dh-r:empty){grid-template-columns:44px minmax(0,1fr) 44px}.k-mini-in:has(>.k-dh-r:empty) .k-mini-t{text-align:center}
+/* where lines break: Japanese between phrases, English without one word alone on its last line */
+.gr-lec,.gr-lec .choice,.grq .kc-x{word-break:auto-phrase;overflow-wrap:anywhere}.gr-e p,.gr-ts,.gr-keep,.gr-lec .ctext,.gr-tb td,.gr-e small,.gr-cj,.gr-lec .p,.gr-say,.gr-l p{text-wrap:pretty}.gr-tb td,.gr-tb th{overflow-wrap:break-word}.gr-tb th,.gr-row>b{font-feature-settings:"palt"}.gr-l p{word-break:auto-phrase}
+.kc .gr-form,.sheet .gr-form,.kc .gr-key .gr-pn+p,.kc .gr-all2 summary small,.kc-xr small[lang=ja],.kc-li small[lang=ja],.gr-lec em[lang=ja]{word-break:auto-phrase;overflow-wrap:anywhere;text-wrap:pretty;font-feature-settings:"palt"}.gr-lec em[lang=ja]{font-family:var(--f-ui)}.gr-all2 summary small,.gr-all2 summary b,.gr-nm{font-feature-settings:"palt"}
+.gr-nm dt{flex:1}.gr-nm dd{flex:none;max-width:58%;text-wrap:balance}
+.gr-bk{gap:8px 5px}.gr-bk em{min-width:34px;text-align:center}
+.gr-tb .nw{white-space:nowrap}
+
+/* 得意・苦手 */
+.gr-fitn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 8px}
+.gr-fitn>*{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:10px 12px 9px;border-radius:var(--r-card);background:var(--fill);color:var(--ink);text-align:left}
+.gr-fitn .num{font-size:var(--fs-stat);font-weight:800;line-height:1.1}
+.gr-fitn small{margin-top:2px;font-size:var(--fs-sub);font-weight:700;color:var(--ink-2);line-height:1.3;white-space:nowrap;font-feature-settings:"palt"}
+.gr-fitn small .u{margin-left:2px;font-weight:500}
+.gr-fitn .f-ng .num{color:var(--again-t)}.gr-fitn .f-ok .num{color:var(--good-t)}
+.k-dh .gr-fitn{margin:0}.k-dh .gr-fitn>*{background:rgba(255,255,255,.12);color:#fff}.k-dh .gr-fitn small{color:rgba(255,255,255,.86)}.k-dh .gr-fitn .num{color:#fff}
+.gr-bar.f-ng i::before{background:var(--again)}.gr-bar.f-ok i::before{background:var(--good)}
+.gr-bar[class*=f-] .n{font-size:var(--fs-sub);font-weight:700;color:var(--ink-2)}.gr-bar[class*=f-] .n .num{margin-right:1px;font-size:var(--fs-name);font-weight:800;color:var(--ink)}
+.gr-bar.f-ng .n .num{color:var(--again-t)}
+.gr-fh{display:flex;align-items:baseline;gap:6px}.gr-fh .num{font-size:var(--fs-sub);font-weight:700;color:var(--ink-2)}
+.gr-fnote{margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 10px max(var(--pad),env(safe-area-inset-left,0px));font-size:var(--fs-sub);color:var(--ink-2);line-height:1.4}
+.gr-fchips{display:flex;flex-wrap:wrap;gap:8px;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 4px max(var(--pad),env(safe-area-inset-left,0px))}
+.gr-fchips small{font-weight:500;color:var(--ink-2)}
 /* ===== 結果画面（S/result/notes.md）: .screen-in.res.v2. The top bar is the study screen's (without 9/12); the hero is the home's,
    always blue (the score is its star: a book's red or green would read as × or ○); the rest is rows of small grey names over bold
    figures, no boxes. Its own parts start with rs- ===== */
@@ -3092,7 +3224,7 @@ a.k-pl-s b{color:var(--blue)}
 <div id="toastroot" lang="ja"></div>
 <div id="sr" class="sr-only" aria-live="polite" lang="ja"></div>
 
-<script src="../d/deck_j1.d89f6e58b9.js"></script><script src="../d/deck_j2.64f8de879b.js"></script><script src="../d/deck_j3.0d6f3d30d0.js"></script><script src="../d/deck_idioms.48ae0fd647.js"></script><script src="../d/deck_toeic.ee62a5ac76.js"></script><script src="../d/deck_junior.b556b0c816.js"></script><script src="../d/deck_tagi.e54ab562d5.js"></script><script src="../d/deck_theme.0b9def073b.js"></script><script src="../d/aud.77113f25b5.js"></script><script src="../d/exi.44c8b1f9bf.js"></script><script src="../d/mekuru.80e52ef710.js"></script><script src="../d/extra.dc919d4053.js"></script><script src="../d/kaiwa.6d7b4527a8.js"></script>
+<script src="../d/deck_j1.d89f6e58b9.js"></script><script src="../d/deck_j2.64f8de879b.js"></script><script src="../d/deck_j3.0d6f3d30d0.js"></script><script src="../d/deck_idioms.48ae0fd647.js"></script><script src="../d/deck_toeic.ee62a5ac76.js"></script><script src="../d/deck_junior.b556b0c816.js"></script><script src="../d/deck_tagi.e54ab562d5.js"></script><script src="../d/deck_theme.0b9def073b.js"></script><script src="../d/aud.77113f25b5.js"></script><script src="../d/exi.44c8b1f9bf.js"></script><script src="../d/mekuru.80e52ef710.js"></script><script src="../d/extra.dc919d4053.js"></script><script src="../d/kaiwa.6d7b4527a8.js"></script><script src="../d/gram.35e474e482.js"></script>
 <script>
 'use strict';
 /* the web build keeps the data (each deck, the audio indexes…) in files of their own (d/), read into self.__KD by the <script>
@@ -3135,6 +3267,9 @@ const AUD_A = AUD.a || {}, AUD_I = AUD.i || {}, AUD_H = AUD.h || {}, AUD_K = AUD
 /* 接辞 aff = [[affix, 'pre' | 'suf', what it does, part of speech it makes]], 紛らわしい語 conf = [[word, word, how to tell them apart]] */
 const EXTRA = self.__KD["extra"];
 const KAIWA = self.__KD["kaiwa"];
+/* 文法: the index, and each unit's lectures and questions (build.py; the site: the address of its file) */
+const GRAM = self.__KD["gram"];
+const GRAM_B = {"g01": "../d/gram_g01.a45b54808a.js", "g04": "../d/gram_g04.011903d12a.js", "g19": "../d/gram_g19.05b10d4e64.js", "g02": "../d/gram_g02.f579a86b00.js", "g03": "../d/gram_g03.304a296445.js", "g05": "../d/gram_g05.1c0f5690fa.js", "g06": "../d/gram_g06.4e1fe7a6b4.js", "g07": "../d/gram_g07.35d649a3ce.js", "g08": "../d/gram_g08.889b7beffb.js", "g09": "../d/gram_g09.f93282532a.js", "g10": "../d/gram_g10.b05f739be0.js", "g11": "../d/gram_g11.ec74d258c5.js", "g12": "../d/gram_g12.464c4bc39e.js", "g13": "../d/gram_g13.4367794f61.js", "g14": "../d/gram_g14.908dd6656a.js", "g20": "../d/gram_g20.813832bc0b.js", "g15": "../d/gram_g15.744ca9e3a7.js", "g16": "../d/gram_g16.4bb6fe4042.js", "g17": "../d/gram_g17.90d527f88e.js", "g18": "../d/gram_g18.2d1b64e15d.js", "g21": "../d/gram_g21.2a5b55114f.js", "g22": "../d/gram_g22.1ded25a7eb.js", "g23": "../d/gram_g23.f968c0b922.js", "g24": "../d/gram_g24.58e4b01733.js", "g25": "../d/gram_g25.d883977d0b.js", "g26": "../d/gram_g26.23bb9481c8.js", "g27": "../d/gram_g27.09f27b3b00.js", "g28": "../d/gram_g28.606745a07a.js", "g29": "../d/gram_g29.f1984cd000.js", "g30": "../d/gram_g30.0a432e3760.js"};
 /* Kokoro example sentences (tools/pack_examples.py): g = gap ms, s[i] = the 8-hex keys of sprite eNNN joined, d[i] = their lengths in ms, x = keys never played */
 const EXI = self.__KD["exi"];
 /* true in the standalone web build (own site, installable, offline); false in the old single-file copy */
@@ -3837,6 +3972,7 @@ function tabMerge(L, R){
   if (R.ach && typeof R.ach === 'object') { if (!L.ach || typeof L.ach !== 'object') L.ach = {}; achMerge(L.ach, R.ach); }
   if (R.dojo && typeof R.dojo === 'object') { if (!L.dojo || typeof L.dojo !== 'object') L.dojo = {}; djMerge(L.dojo, R.dojo); }
   if (R.kaiwa && typeof R.kaiwa === 'object') { if (!L.kaiwa || typeof L.kaiwa !== 'object') L.kaiwa = {}; kcMerge(L.kaiwa, R.kaiwa); }
+  if (R.gram && typeof R.gram === 'object') { if (!L.gram || typeof L.gram !== 'object') L.gram = {}; kcMerge(L.gram, R.gram); }
 }
 /* back in this tab (before the pull and the day check below look at S), and the other tab's save seen while this one is in view;
    a tab out of view takes it when it is looked at again or just before it writes. The records' own key: a little later, as
@@ -4444,9 +4580,9 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
    reads the records again (acctStale) instead of mixing or saving the ones it still holds */
 const KEEP_KEY = 'tangoloop.keep.', SW_KEY = 'tangoloop.swap';
 let ACCT_ASK = null, ACCT_OK = null, acctT = 0, SW_AT = lsGet(SW_KEY);   // ASK: the account whose question waits; OK: the one that just answered 合わせる (until its pull)
-const hasRecords = () => hasProgress() || !!Object.keys(S.custom).length || !!Object.keys(S.kaiwa || {}).length;
+const hasRecords = () => hasProgress() || !!Object.keys(S.custom).length || !!Object.keys(S.kaiwa || {}).length || !!Object.keys(S.gram || {}).length;
 const acctDrop = () => { ACCT_ASK = null; clearTimeout(acctT); if ($('#acctask')) closeSheet(); };
-const acctMem = () => { clearTimeout(saveT); Sync.dirty.clear(); invalidateDecks(); deckSeenAll(); DICT_UNDO = SCAN_UNDO = KC_MID = KC_TST = null; KC_LA = {}; route.deck = null; route.scan = false; route.pfrom = null; applyZoom(); };   // S was replaced: nothing of the one before stays in memory or waits to be sent
+const acctMem = () => { clearTimeout(saveT); Sync.dirty.clear(); invalidateDecks(); deckSeenAll(); DICT_UNDO = SCAN_UNDO = KC_MID = KC_TST = null; grKeep(null); KC_LA = {}; route.deck = route.gbook = null; route.scan = false; route.pfrom = null; applyZoom(); };   // S was replaced: nothing of the one before stays in memory or waits to be sent
 function keepTake(uid){   // the records kept for this account: in place again, no longer kept
   let o = null; try { o = JSON.parse(lsGet(KEEP_KEY + uid) || 'null'); } catch(e) {}
   if (!o || typeof o !== 'object') return false;
@@ -4465,6 +4601,7 @@ function keepJoin(uid){   // the records kept for this account come into S besid
   if (K.ach) achMerge(S.ach && typeof S.ach === 'object' ? S.ach : (S.ach = {}), K.ach);
   if (K.dojo) djMerge(S.dojo && typeof S.dojo === 'object' ? S.dojo : (S.dojo = {}), K.dojo);
   if (K.kaiwa) kcMerge(S.kaiwa && typeof S.kaiwa === 'object' ? S.kaiwa : (S.kaiwa = {}), K.kaiwa);
+  if (K.gram) kcMerge(S.gram && typeof S.gram === 'object' ? S.gram : (S.gram = {}), K.gram);
   if (b > r.b) runSet({n: r.n, b});
   try { localStorage.removeItem(KEEP_KEY + uid); } catch(e) {}
   invalidateDecks(); deckSeenAll(); saveNow();
@@ -4573,6 +4710,7 @@ function docBodies(name){
   if (name === 'meta') return [[name, {settings:S.settings, dj:JSON.stringify(S.daily), upd}]];
   if (name === 'ach') return [[name, {aj:JSON.stringify(S.ach || {}), upd}]];
   if (name === 'kaiwa') return [[name, {kj:JSON.stringify(S.kaiwa || {}), upd}]];   // 会話問題: its own too
+  if (name === 'gram') return [[name, {gj:JSON.stringify(S.gram || {}), upd}]];   // 文法: its own too
   if (name === 'dojo') return [[name, {oj:JSON.stringify(S.dojo || {}), upd}]];   // 極み道場: its own document too   // 実績: its own document, so an older version (which reads only meta's settings and dj) leaves it alone
   if (name.startsWith('deck_')) {   // a big deck is cut into parts as well (deck_u…~1 …); the head is written last and says how many (np)
     const d0 = S.custom[name.slice(5)]; if (!d0) return []; const d = {...d0, gu: d0.upd};   // gu goes into the cloud's copy only: S stays as it was saved (otherTab)
@@ -4706,6 +4844,10 @@ async function pull(){
       let R = {}; try { R = JSON.parse(typeof data.kj === 'string' ? data.kj : '{}') || {}; } catch(e) {}
       if (!S.kaiwa || typeof S.kaiwa !== 'object') S.kaiwa = {};
       const m = kcMerge(S.kaiwa, R); if (m.inL) changed = true; if (m.inR) Sync.dirty.add('kaiwa');
+    } else if (id === 'gram') {   // 文法 (kcMerge)
+      let R = {}; try { R = JSON.parse(typeof data.gj === 'string' ? data.gj : '{}') || {}; } catch(e) {}
+      if (!S.gram || typeof S.gram !== 'object') S.gram = {};
+      const m = kcMerge(S.gram, R); if (m.inL) changed = true; if (m.inR) Sync.dirty.add('gram');
     } else if (id.startsWith('deck_')) {
       const did = id.slice(5), L = S.custom[did], np = data.np || 1;
       let cards = data.cards || [];
@@ -4739,6 +4881,7 @@ async function pull(){
   if (!seen.has('ach') && S.ach && Object.keys(S.ach).length) Sync.dirty.add('ach');
   if (!seen.has('dojo') && S.dojo && Object.keys(S.dojo).length) Sync.dirty.add('dojo');
   if (!seen.has('kaiwa') && S.kaiwa && Object.keys(S.kaiwa).length) Sync.dirty.add('kaiwa');
+  if (!seen.has('gram') && S.gram && Object.keys(S.gram).length) Sync.dirty.add('gram');
   if (changed && !(Q && !Q.done) && !SW) achGrant(true);   // records from another device (an older version's too): what they reach is put in quietly
   for (const deck of Object.keys(S.prog)) if (!seen.has('prog_'+deck) && Object.keys(S.prog[deck]).length) Sync.dirty.add('prog_'+deck);
   for (const did of Object.keys(S.custom)) if (!seen.has('deck_'+did)) Sync.dirty.add('deck_'+did);
@@ -6493,10 +6636,10 @@ const sheetOpen = () => !!$('#sheetroot').firstChild;
 function openScreen(){ const s = $('#screen'); if ($('#toastroot .toast-btn')) { clearTimeout(toastT); $('#toastroot').innerHTML = ''; } s.hidden = false; s.scrollTop = 0; document.body.classList.add('locked'); viewKey = ''; tutDrop(); guard(); }   // viewKey: the home dock rises again when this closes
 /* closing a set's results goes back to where it started: a deck page (route stays on it), else the home */
 const backLabel = () => route.tab === 'decks' && route.deck ? '単語帳へもどる' : 'ホームへ';
-function closeScreen(){ raceStop(); clearTimeout(Q?.timer); stopCountdown(); tutDrop(); tutPend.length = 0; Q = null; SW = null; if (DJ) { clearInterval(DJ.iv); clearTimeout(DJ.next); DJ = null; } KC = null; const s = $('#screen'); s.hidden = true; s.innerHTML = ''; document.body.classList.remove('locked'); render(); flush(); reloadIfQuiet();
+function closeScreen(){ raceStop(); clearTimeout(Q?.timer); stopCountdown(); tutDrop(); tutPend.length = 0; Q = null; SW = null; if (DJ) { clearInterval(DJ.iv); clearTimeout(DJ.next); DJ = null; } KC = GR = null; const s = $('#screen'); s.hidden = true; s.innerHTML = ''; document.body.classList.remove('locked'); render(); flush(); reloadIfQuiet();
   if (Plus.late) { Plus.late = false; if (plusIap()) toast(PLUS_MSG); } }   // 極プラス came while the set was up: said now, with the page drawn for it
 /* a page under a tab (a deck, the photo page, a friend's record, 設定): the phone's back goes up to its tab */
-const subPage = () => route.tab === 'settings' || (route.tab === 'decks' && !!(route.deck || route.scan)) || (route.tab === 'prac' && !!route.pfrom) || (route.tab === 'friends' && !!route.fr);
+const subPage = () => route.tab === 'settings' || (route.tab === 'decks' && !!(route.deck || route.scan)) || ((route.tab === 'prac' || route.tab === 'gram') && !!route.pfrom) || (route.tab === 'gram' && !!route.gbook) || (route.tab === 'friends' && !!route.fr);
 const layerOpen = () => sheetOpen() || !$('#screen').hidden || subPage();
 addEventListener('popstate', e => {
   if (!IS_WEB) return;
@@ -6504,10 +6647,11 @@ addEventListener('popstate', e => {
   HG = false;
   if (DJX) djFxEnd();   // 道場's reveal: back ends it, the page stays
   else if (sheetOpen()) { if ($('#sheetroot .backdrop[data-act]')) ACT.closeSheet(); }   // the first-run welcome stays open
-  else if (!$('#screen').hidden) { if (DJ && !DJ.done) djQuitAsk(); else if (KC) kcBack(); else closeScreen(); }   // 道場: quitting fails it, so it asks
+  else if (!$('#screen').hidden) { if (DJ && !DJ.done) djQuitAsk(); else if (KC) kcBack(); else if (GR) grX(); else closeScreen(); }   // 道場: quitting fails it, so it asks
   else if (route.tab === 'decks' && route.deck) ACT.backDecks();
   else if (route.tab === 'decks' && route.scan) ACT.scanClose();
-  else if (route.tab === 'prac' && route.pfrom) ACT.kcPageBack();   // 会話 opened from another tab: back there
+  else if (route.tab === 'gram' && route.gbook) ACT.grBack();
+  else if ((route.tab === 'prac' || route.tab === 'gram') && route.pfrom) ACT.kcPageBack();   // 会話 opened from another tab: back there
   else if (route.tab === 'settings') ACT.setBack();
   else if (route.tab === 'friends' && route.fr) ACT.frBack();
   else { history.back(); return; }   // a marker left behind by ×: this back was meant for the page before
@@ -6551,18 +6695,18 @@ let topW = 0;
 addEventListener('resize', () => { if (innerWidth !== topW) { topW = innerWidth; topFit(); } });   // turned on its side and back
 function render(){
   if (studyAt()) route.side = route.tab;   // 学習 in the tab bar comes back to this side
-  const v = $('#view'), key = route.tab + (route.tab !== 'decks' ? '' : route.deck ? '/' + route.deck : route.scan ? '/scan' : '');
+  const v = $('#view'), key = route.tab + (route.tab === 'gram' ? '/' + (route.gbook || '') : route.tab !== 'decks' ? '' : route.deck ? '/' + route.deck : route.scan ? '/scan' : '');
   // drawing the same page again: the dock doesn't rise again, and VoiceOver / the keyboard stay on the control they were on
   const a = document.activeElement, still = key === viewKey && !!v.querySelector('.ctadock');
   const sx = key === viewKey ? [...v.querySelectorAll('.chips.filter')].map(e => e.scrollLeft) : [];   // the chip rows keep their sideways scroll
   const said = $('#mkbubble')?.hidden === false && $('#mkbubble').dataset.tap ? $('#mkbubble').textContent : '';   // めくる keeps talking through a redraw (what it was tapped to say)
   const sel = a && v.contains(a) && a.dataset?.act ? ['act','k','v','d','f','c','id','tab'].filter(n => a.dataset[n] != null).map(n => `[data-${n}="${CSS.escape(a.dataset[n])}"]`).join('') : '';
-  const dq = a && /^(dq|df[wme])$/.test(a.id) ? [a.id, a.selectionStart, a.selectionEnd] : null;   // the search box (and the 辞書's form) keep the keyboard and the caret
-  const nw = true, dkp = route.tab === 'decks' && !!route.deck && !!deckById(route.deck);
-  v.classList.toggle('v2', nw); v.classList.toggle('home', route.tab === 'home'); v.classList.toggle('dk', route.tab === 'decks' || route.tab === 'prac'); v.classList.toggle('dkp', dkp); v.classList.toggle('kst', route.tab === 'stats'); v.classList.toggle('kcf', route.tab === 'settings'); v.classList.toggle('kfr', route.tab === 'friends'); document.body.classList.toggle('v2bg', nw);
+  const dq = a && /^(dq|gq|df[wme])$/.test(a.id) ? [a.id, a.selectionStart, a.selectionEnd] : null;   // the search box (and the 辞書's form) keep the keyboard and the caret
+  const nw = true, dkp = (route.tab === 'decks' && !!route.deck && !!deckById(route.deck)) || (route.tab === 'gram' && !!route.gbook);
+  v.classList.toggle('v2', nw); v.classList.toggle('home', route.tab === 'home'); v.classList.toggle('dk', studyAt()); v.classList.toggle('dkp', dkp); v.classList.toggle('kst', route.tab === 'stats'); v.classList.toggle('kcf', route.tab === 'settings'); v.classList.toggle('kfr', route.tab === 'friends'); document.body.classList.toggle('v2bg', nw);
   v.innerHTML = route.tab === 'home' ? viewHome()
     : route.tab === 'decks' ? (route.deck && deckById(route.deck) ? viewDeck() : route.scan ? viewScan() : viewDecks())
-    : route.tab === 'prac' ? viewKc() : route.tab === 'stats' ? viewStats() : route.tab === 'friends' ? (route.fr ? viewFrRec() : viewFriends()) : viewSettings();
+    : route.tab === 'prac' ? viewKc() : route.tab === 'gram' ? viewGram() : route.tab === 'stats' ? viewStats() : route.tab === 'friends' ? (route.fr ? viewFrRec() : viewFriends()) : viewSettings();
   topFit(v);
   v.querySelectorAll('.chips.filter').forEach((e, i) => { if (sx[i]) e.scrollLeft = sx[i]; });
   if (still) v.querySelectorAll('.ctadock').forEach(d => d.classList.add('still'));
@@ -6896,7 +7040,7 @@ function viewHome(){
   // ひとこと: one card at a time, tipGap apart. 復習の量 on a heavy day, then 範囲 and 長文の写真 for those who stayed: the home has no way to either
   const dB = daysBefore(today), tipK = tk || !tipGap() ? '' : (heavy || c.due >= 30) && tipNew('ret') ? 'ret' : dB >= 3 && tipNew('blk') ? 'blk' : dB >= 5 && tipNew('scan') && learnedN() >= 100 ? 'scan' : '';
   const note = act.length ? nudgeHTML() || (tipK ? (TUT.tipH = today, tipHTML(tipK, tipK === 'ret')) : '') || (tk ? '' : appCardHTML()) || (appHeld() || (appStoreOK() && FIREBASE && !Auth.ready && !Auth.failed) ? '' : instHTML('home')) : '';   // tipH: tipD moves only on a tap, and a card up holds the results' card too
-  return `${topbar()}${hero}${plusxHTML()}${plusNewsHTML()}${kcHomeRow()}${grpHome()}${note ? `<div class="k-note">${note}</div>` : ''}${inUse}${act.length ? homeUniv() : ''}${again}${shelf}${say}`;
+  return `${topbar()}${hero}${plusxHTML()}${plusNewsHTML()}${kcHomeRow()}${grHomeRow()}${grpHome()}${note ? `<div class="k-note">${note}</div>` : ''}${inUse}${act.length ? homeUniv() : ''}${again}${shelf}${say}`;
 }
 /* the hero's ⋯: the other ways to go on (each only when it starts something), how questions are asked, the day's new words,
    and 高速仕分け */
@@ -6946,13 +7090,14 @@ function libBook(d, going){
 }
 const plusRow = d => `<li><button class="k-row" data-act="openDeck" data-id="${esc(d.id)}">${bookCover(d, 'card')}<span class="k-row-t"><span class="k-row-name">${esc(d.name)}</span><span class="k-row-sub">${esc(DECK_WHAT[d.id] || d.tag || '')}、<span class="num">${nLoc(d.cards.length)}</span>語</span></span>${K_CHEV}</button></li>`;
 const myBook = d => `<button class="k-book" data-act="openDeck" data-id="${esc(d.id)}">${bookCover(d, 'shelf')}<span class="k-book-name">${esc(d.name)}</span><span class="k-book-sub num">${nLoc(d.cards.length)}語</span></button>`;
-/* 学習タブ (docs/features/prac.md): 単語 (route.tab 'decks': the shelves) or 会話 (route.tab 'prac': 会話問題), chosen at the top.
+/* 学習タブ (docs/features/prac.md): 単語 (route.tab 'decks': the shelves), 会話 (route.tab 'prac': 会話問題) or 文法 (route.tab 'gram'), chosen at the top.
    pracList: what there is besides the decks, a tile each (the home's 練習 shelf; on the 単語 side those about words) */
-const studyAt = () => route.tab === 'decks' || route.tab === 'prac';
-const studyHead = () => { const k = route.tab === 'prac', b = (on, tab, t) => `<button role="tab" aria-selected="${on}" data-act="tab" data-tab="${tab}"><span>${t}</span></button>`;
-  return `${topbar()}<header class="k-page-h"><h1 class="k-page-t">学習</h1></header>${KAIWA.X?.length ? `<div class="k-stw"><div class="k-segc" role="tablist" aria-label="何を学習する？">${b(!k, 'decks', '単語')}${b(k, 'prac', '会話')}</div></div>` : ''}`; };
+const studyAt = () => route.tab === 'decks' || route.tab === 'prac' || route.tab === 'gram';
+const studyHead = () => { const b = (tab, t) => `<button role="tab" aria-selected="${route.tab === tab}" data-act="tab" data-tab="${tab}"><span>${t}</span></button>`, bs = [b('decks', '単語'), KAIWA.X?.length ? b('prac', '会話') : '', GR_ALL.length ? b('gram', '文法') : ''].filter(Boolean);
+  return `${topbar()}<header class="k-page-h"><h1 class="k-page-t">学習</h1></header>${bs.length > 1 ? `<div class="k-stw"><div class="k-segc${bs.length > 2 ? ' n3' : ''}" role="tablist" aria-label="何を学習する？">${bs.join('')}</div></div>` : ''}`; };
 const PA_SCAN = '<span class="pa-p" lang="en">The city has long <i>relied</i> on its river, but a <i>severe</i> drought may <i>threaten</i> the <i>supply</i> of clean water.</span>';
 const PA_TEST = `<span class="pa-p"><span class="r"><strong>単語テスト</strong><s class="e">／20</s></span>${['rely', 'severe', 'threaten'].map((w, i) => `<span class="r" lang="en"><s>${i + 1}</s>${w}</span>`).join('')}</span>`;
+const PA_GRAM = '<span class="pa-p" lang="en">If I <s></s> you were coming, I would have waited for you.</span>';
 const paTalk = q => `<span class="pa-t" lang="en">${q.talk.map((t, i) => `<p${i % 2 ? ' class="me"' : ''}>${esc(t[1]).replace('( )', '<i></i>')}</p>`).join('')}</span>`;
 function pracList(){
   const L = [];
@@ -6960,6 +7105,7 @@ function pracList(){
     const got = KAIWA.X.filter(x => kcGot(x.id)).length, due = kcDue().length;
     L.push({act: 'kcPage', t: '会話問題', s: got || due ? `覚えた表現 ${got} / ${KAIWA.X.length}${due ? `、復習 ${due}つ` : ''}` : '会話の空所に入る表現をえらぶ', art: paTalk(kcPeek(kcNow()))});
   }
+  if (GR_ALL.length) L.push({act: 'grPage', t: '文法', s: '講義と問題で、入試の文法と語法', art: PA_GRAM});
   L.push({act: 'scanOpen', t: '長文の写真から調べる', st: '長文の写真', s: '解いた長文の単語を色分け', art: PA_SCAN});
   L.push({act: 'wtOpen', t: '単語テストを作る', st: '単語テスト', s: '範囲からランダムに出して、PDFで印刷', art: PA_TEST});
   return L;
@@ -8196,7 +8342,7 @@ function viewStats(){
   // これからの復習: today (what is left) to 4 weeks on, one bar a day; tomorrow's bar in the app blue, the average dotted
   const fc = fcDays(), fcs = fcBlock(fc, revPlan(fc));
   const say = MEKURU.happy ? `<section class="k-sec k-say" aria-label="めくるから">${mekuru('happy')}<p class="k-bubble">${kPhrases('覚えた単語も、忘れかけたころに、また出すよ')}</p></section>` : '';
-  return `${topbar()}${top}${streak}${ach}${sofar}${words}${books}${rev30}${fcs}${say}`;
+  return `${topbar()}${top}${streak}${ach}${sofar}${words}${books}${typeof grStatsSec === 'function' ? grStatsSec() : ''}${rev30}${fcs}${say}`;
 }
 function niceStep(max){ const raw = max/4; const p = Math.pow(10, Math.floor(Math.log10(raw))); for (const m of [1,2,5,10]) if (m*p >= raw) return m*p; return 10*p; }
 /* ---------- 新デザイン5: 設定タブ（S/settings/notes.md） ---------- */
@@ -10520,12 +10666,13 @@ const kcLeft = s => s.ids.filter(id => kcE(id).g == null).length;   // to its lo
 function kcPut(id, o){ if (!S.kaiwa || typeof S.kaiwa !== 'object') S.kaiwa = {}; const e = kcE(id); S.kaiwa[id] = {...e, ...o, u: Math.max(Date.now(), (e.u || 0) + 1)}; save(); markDirty('kaiwa'); }
 /* two devices: per key, what was written later (n, k, nx), but never less than either side reached: the earlier g (a long one
    once open stays open), the best b, the later l. z: the day's reset or restore; what the other side wrote before it is let go */
-const KC_F = ['n', 'k', 'nx', 'g', 'b', 'l', 'u', 'z'];
+const KC_F = ['n', 'k', 'nx', 'g', 'b', 'l', 'u', 'z', 'r', 'x', 's', 'q', 'su', 'a'];   // from r on: 文法's (S.gram)
 const kcClean = x => { const o = {}; if (x && typeof x === 'object') for (const f of KC_F) if (typeof x[f] === 'number' && isFinite(x[f])) o[f] = x[f]; return o.u ? o : null; };
 function kcJoin(a, b){   // a wins a tie
   if (!a || !b) return a || b;
   const z = Math.max(a.z || 0, b.z || 0), o = {...(b.u > a.u ? b : a)}, xs = [a, b].filter(x => x.u >= z), of = f => xs.map(x => x[f]).filter(v => v != null);
-  for (const [f, m] of [['g', Math.min], ['b', Math.max], ['l', Math.max]]) { const v = of(f); if (v.length) o[f] = m(...v); else delete o[f]; }
+  for (const [f, m] of [['g', Math.min], ['b', Math.max], ['l', Math.max], ['a', Math.max]]) { const v = of(f); if (v.length) o[f] = m(...v); else delete o[f]; }
+  const st = (b.su || 0) > (a.su || 0) ? b : a; if (st.su && st.su >= z) { o.s = st.s; o.su = st.su; } else { delete o.s; delete o.su; }   // 文法's mark goes by its own time
   if (z) o.z = z;
   return o;
 }
@@ -10552,7 +10699,7 @@ function kcDraw(html, cls = '', top = true){ const s = $('#screen'), y = s.scrol
 /* the second tap of a double tap does nothing on the screen that has just come up */
 const kcHold = () => { TAPHOLD = Date.now() + 300; };
 /* what is started goes back to where it was started: 会話問題's page or the home */
-function kcOpen(){ closeSheet(); kcHold(); KC = {v: 'home'}; openScreen(); ga('kaiwa_open'); }
+function kcOpen(){ kcHold(); KC = {v: 'home'}; openScreen(); fitCheck(); closeSheet(); ga('kaiwa_open'); }   // the screen first: closing a sheet may load a new version
 const kcEndGo = () => ['kcBack', '', route.tab === 'prac' ? '会話問題へもどる' : 'ホームへ'];
 const kcGoing = m => m.Q.every(a => a.p !== null) ? '答え合わせから' : `つづき ${m.Q.findIndex(a => a.p === null) + 1}問目から`;
 let KC_MID = null, KC_TST = null, KC_LA = {};   // 少し長い会話 / ランダムテスト / the long ones' answers so far, left halfway: on from there, until the app is closed
@@ -10577,7 +10724,8 @@ const kcSec = (h, t) => `<section class="kc-x"><h3>${h}</h3>${t}</section>`;
 const kcOthers = (q, p) => kcSec('ほかの3つが入らない理由', q.opts.slice(1).map((o, i) => `<div class="kc-o"><b lang="en"${o === p ? ' class="bad"' : ''}>${esc(o)}</b><p>${esc(q.ng[i])}</p>${kcEx(o)}</div>`).join(''));
 const kcSim = a => `<div class="kc-s">${a.map(s => `<div><b lang="en">${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`;
 /* an option once answered: the right one ✓, the one picked ✗, each with what it means */
-const kcOpt = (o, right, p, mean) => `<div class="choice${o === right ? ' ok' : o === p ? ' ng' : ''}">${o === right ? `<span class="key" role="img" aria-label="正解">${QI.check}</span>` : o === p ? `<span class="key" role="img" aria-label="えらんだ答え">${QI.cross}</span>` : ''}<span class="ctext"><em lang="en">${esc(o)}</em>${mean ? `<small>${esc(mean)}</small>` : ''}</span></div>`;
+const jaEn = s => JA.test(s) ? 'ja' : 'en';   // a text's lang: Japanese breaks between phrases only when marked as Japanese
+const kcOpt = (o, right, p, mean) => `<div class="choice${o === right ? ' ok' : o === p ? ' ng' : ''}">${o === right ? `<span class="key" role="img" aria-label="正解">${QI.check}</span>` : o === p ? `<span class="key" role="img" aria-label="えらんだ答え">${QI.cross}</span>` : ''}<span class="ctext"><em lang="${jaEn(o)}">${esc(o)}</em>${mean ? `<small>${esc(mean)}</small>` : ''}</span></div>`;
 function kcQ(){
   const it = KC.Q[KC.i], {q, x, o, p} = it, T = KC.T, ing = T === 1, d = p !== null && !ing, n = KC.Q.length, right = q.opts[0], full = ing && KC.Q.every(a => a.p !== null);
   const put = t => { let h = esc(t); if (d) h = kcMark(h, q.clue); return h.replace('( )', () => d ? `<span class="kc-fill">${esc(right)}</span>` : '<span class="kc-gap" role="img" aria-label="空所"></span>'); };
@@ -10719,7 +10867,7 @@ function kcRep(){
 }
 /* on the home, only on a day with some to review */
 const kcHomeRow = () => { const n = kcDue().length;
-  return n ? `<div class="k-fr-homew"><button class="k-fr-home" data-act="kcRevGo"><span class="rk">${n}<small>つ</small></span><span class="t"><span class="m">会話問題</span><span class="s">覚えた表現を復習する</span></span>${K_ICO.chev}</button></div>` : ''; };
+  return n ? `<div class="k-fr-homew"><button class="k-fr-home" data-act="kcRevGo"><span class="rk">${n}<small>個</small></span><span class="t"><span class="m">会話問題</span><span class="s">覚えた表現を復習する</span></span>${K_ICO.chev}</button></div>` : ''; };
 function kcMid(){
   if (!KC_MID) return kcRun(KAIWA.M.map(q => ({x: null, q})), {mid: true});
   const m = KC_MID, at = m.Q.findIndex(a => a.p === null); KC_MID = null; Object.assign(KC, {v: 'q', Q: m.Q, i: at < 0 ? m.Q.length - 1 : at, s: null, mid: true, part: false, T: 0, see: false}); if (at < 0) kcEnd(); else kcQ();
@@ -10744,6 +10892,397 @@ function kcKeyDown(e){   // 1–4, 0, Enter, Esc
   if (KC.v === 'q' && KC.T === 1) { if (e.repeat) return; if (/^[0-4]$/.test(e.key)) kcPick(+e.key - 1); else if (e.key === 'Enter' && KC.Q.every(a => a.p !== null)) { e.preventDefault(); kcGrade(); } }
   else if (KC.v === 'q') { const d = KC.Q[KC.i].p !== null; if (!d && /^[0-4]$/.test(e.key)) kcPick(+e.key - 1); else if (d && e.key === 'Enter') { e.preventDefault(); kcNext(); } }
   else if (KC.v === 'long' && !KC.d) { if (KC.cur >= 0 && /^[1-4]$/.test(e.key)) kcFill(+e.key - 1); else if (KC.cur < 0 && e.key === 'Enter') kcCheck(); }
+}
+
+/* ---------- 文法（docs/features/bunpo.md） ---------- */
+/* 学習's third side. GRAM: the index (units U, each with its 節 L {id, lv k|h|t, name, t: the lecture's title, p: its points} and its
+   points P {id: [name, form, words to search by, its questions' forms, a letter each (f o e)]}); GRAM_B: a unit's lectures and questions, read when they are
+   needed (the site: a file each; else inline). A point has 3 or more questions, asked in turn, so what is remembered is the point:
+   right in 2 different ones in a row = 覚えた, then it comes back (KC_GAP days).
+   S.gram {point: 会話問題's fields and r: right answers, x: the questions missed last time (bits), q: the one
+   asked last, s: 1 marked, su: when; 節: {l: the day its lecture was read to the end, a: when it was begun or gone on with last}; 'T': まぜてとく {b: best %, l}}. Its own synced document 'gram' (kcMerge) */
+const GRB = {k: ['基礎', '基', 'kiso', '教科書から、中堅私大の土台まで'], h: ['標準', '標', 'hyojun', '中堅から上位の私大、地方国公立'], t: ['発展', '発', 'hatten', '最難関の私大、難関国立']};
+const GR_U = new Map((GRAM.U || []).map(u => [u.id, u])), GR_L = new Map((GRAM.U || []).flatMap(u => u.L.map(l => [l.id, {...l, u}]))), GR_PL = new Map([...GR_L.values()].flatMap(l => l.p.map(p => [p, l])));
+const GR_ALL = [...GR_PL.keys()], $a = s => [...document.querySelectorAll(s)];
+const grE = id => S.gram?.[id] || {}, grGot = id => (grE(id).k || 0) >= 2, grP = id => GR_PL.get(id).u.P[id], grB = id => GRAM_B[id.slice(0, 3)].P[id];
+const grN = id => grP(id)[3].length;
+const grIds = b => b ? GR_ALL.filter(p => GR_PL.get(p).lv === b) : GR_ALL, grLs = b => [...GR_L.values()].filter(l => !b || l.lv === b);
+const grDue = () => GR_ALL.filter(p => grGot(p) && grE(p).nx <= dayIdx());
+const grBits = x => { const o = []; for (let i = 0; i < 12; i++) if (x >> i & 1) o.push(i); return o; };
+const grMiss = () => GR_ALL.flatMap(p => grBits(grE(p).x || 0).filter(i => i < grN(p)).map(i => [p, i]));
+const grStars = () => GR_ALL.filter(p => grE(p).s);
+const grLDone = l => l.p.every(grGot);
+function grPut(id, o){ if (!S.gram || typeof S.gram !== 'object') S.gram = {}; const e = grE(id); S.gram[id] = {...e, ...o, u: Math.max(Date.now(), (e.u || 0) + 1)}; save(); markDirty('gram'); }
+/* right twice in a row in two different questions: the same one again does not count */
+function grAnswered(id, i, ok){
+  const e = grE(id), t = dayIdx(), k = e.k || 0, h = (e.h > 1 ? e.h : 1) * 2 + (ok ? 1 : 0), o = {n: (e.n || 0) + 1, r: (e.r || 0) + (ok ? 1 : 0), h: h >= 128 ? h % 64 + 64 : h, x: ok ? (e.x || 0) & ~(1 << i) : (e.x || 0) | 1 << i, q: i};
+  if (!ok) return grPut(id, {...o, k: 0});
+  if (k >= 2 && e.nx > t || k === 1 && e.q === i) return grPut(id, o);   // learned and not due yet: practice, its day stays
+  const k1 = k + 1; grPut(id, {...o, k: k1, ...(k1 >= 2 ? {x: 0, nx: t + KC_GAP[Math.min(k1, KC_GAP.length - 1)], g: e.g ?? t} : {})});
+}
+/* the mark has its own time (kcJoin), so that a mark and an answer made on two devices both stay */
+function grStarSet(id, on){ if (!S.gram || typeof S.gram !== 'object') S.gram = {}; const e = grE(id); S.gram[id] = {...e, s: on ? 1 : 0, su: Math.max(Date.now(), (e.su || 0) + 1), u: e.u || 1}; save(); markDirty('gram'); }
+/* the units' files. fn runs at once when they are here already, and not at all when the student has gone on to something else */
+const GR_WAIT = {};
+const grLoad = u => GR_WAIT[u] ||= new Promise((res, rej) => {
+  const s = document.createElement('script'), bad = () => { clearTimeout(t); delete GR_WAIT[u]; s.remove(); rej(); }, t = setTimeout(bad, 15000);
+  s.src = GRAM_B[u]; s.onerror = bad; s.onload = () => { const d = self.__KD?.['gram:' + u]; if (!d) return bad(); clearTimeout(t); GRAM_B[u] = d; res(); };
+  document.head.append(s);
+});
+let grReq = 0;
+const grHere = () => [route.tab, route.gbook, $('#screen').hidden, sheetOpen(), GR?.v, GR?.i].join();
+function grWith(us, fn){
+  const id = ++grReq; us = [...new Set(us)].filter(u => typeof GRAM_B[u] !== 'object'); if (!us.length) return fn();
+  const at = grHere(), t = setTimeout(() => { if (id === grReq) toast('問題を読みこみ中'); }, 500);
+  Promise.all(us.map(grLoad)).then(() => { clearTimeout(t); if (id === grReq && at === grHere()) fn(); }, () => { clearTimeout(t); if (id === grReq) toast('問題を読みこめなかった。電波のある所で、もう一度'); });
+}
+const grUs = ps => ps.map(p => p.slice(0, 3));
+
+/* --- the pages --- */
+const GR_ICO = {
+  mix: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.2c1.600 0 2.700.8 3.600 2.200l3.400 5.600c.9 1.400 2 2.200 3.600 2.200H20M4 17h3.200c1.400 0 2.400-.6 3.200-1.700M13.600 8.700c.8-1.100 1.800-1.700 3.200-1.700H20M17.500 4.500 20 7l-2.500 2.500M17.500 14.500 20 17l-2.500 2.500"/></svg>',
+  miss: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.200-5.100M5 4.500V8h3.500"/></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4.200 2.400 4.900 5.400.8-3.900 3.800.9 5.400-4.800-2.600-4.800 2.600.9-5.400-3.900-3.800 5.400-.8z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10.300 5.300 8 5 4.500 5v13c3.500 0 5.800.3 7.500 1.500 1.700-1.200 4-1.500 7.500-1.500V5c-3.500 0-5.800.3-7.500 1.500zM12 6.500v13"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4L16.500 4.500l3 3L9 18z"/></svg>'};
+const grCover = (b, size) => `<span class="k-cover s-${size}" style="--bk:var(--c-${GRB[b][2]})" aria-hidden="true"><span class="ser">文法</span><span class="kj">${GRB[b][1]}</span><span class="obi">${GRB[b][0]}</span></span>`;
+const grStat = ps => { const m = ps.filter(grGot).length, r = ps.filter(p => !grGot(p) && grE(p).n > 0).length; return {m, r, n: ps.length}; };
+const grParts = s => [['mem', s.m, '覚えた'], ['lrn', s.r, '学習中'], ['yet', s.n - s.m - s.r, 'まだ']].filter(x => x[1] > 0);
+const grSegs = s => { const a = grParts(s); return `<div class="k-seg" role="img" aria-label="${s.n}のポイントのうち、${a.map(x => x[2] + x[1]).join('、')}"><div class="k-seg-bar" style="grid-template-columns:${a.map(x => x[1] + 'fr').join(' ')}">${a.map(x => `<i class="${x[0]}"></i>`).join('')}</div><div class="k-seg-lab" style="grid-template-columns:${a.map(x => `minmax(max-content,${x[1]}fr)`).join(' ')}">${a.map(x => `<span class="${x[0]}">${x[2]}${x[1]}</span>`).join('')}</div></div>`; };
+/* where to go on: the 節 begun or gone on with last if it is not finished, else the next one that isn't (its book first, then the
+   books after it). 復習 and まぜてとく don't move it */
+const grAt = l => grE(l.id).a || 0;
+function grNow(b){
+  const ls = grLs(b), left = l => !grLDone(l), last = ls.reduce((a, l) => grAt(l) > (a ? grAt(a) : 0) ? l : a, null);
+  if (!last) return ls.find(left) || null; if (left(last)) return last;
+  if (!b) return grNow(last.lv) || ['k', 'h', 't'].flatMap(grLs).find(left) || null;
+  const i = ls.indexOf(last); return [...ls.slice(i + 1), ...ls.slice(0, i)].find(left) || null;
+}
+const grAny = b => grLs(b).some(l => grAt(l) > 0);
+/* a 節's next step: its lecture first, unless it was read or most of its points were right already */
+function grCont(l){
+  const lec = grE(l.id).l == null && l.p.filter(p => grE(p).k).length * 2 <= l.p.length, q = l.p.filter(p => !grGot(p)).length;
+  return {act: lec ? 'grLec' : 'grSet', id: l.id, t: grAny(l.lv) ? '続きから' : 'はじめる', s: l.name, s2: `${grUN(l.u)}、${lec ? `講義と${q}問` : `${q}問`}`, l};
+}
+/* the one white button: the day's 復習, else the 節 to go on with, else まぜてとく */
+function grGoOf(b){
+  const due = grDue().filter(p => !b || GR_PL.get(p).lv === b), l = grNow(b);
+  if (due.length) return {act: 'grRevGo', id: b || '', t: '復習する', s: `ちがう文で、${Math.min(10, due.length)}問`, l, due};
+  return l ? grCont(l) : {act: 'grMix', id: b || '', t: 'まぜてとく', s: 'いろいろな単元から出る', l};
+}
+const grPlay = g => `<button class="k-play" data-act="${g.act}" data-id="${g.id}">${K_ICO.play}<span class="k-play-t"><span class="k-play-main">${g.t}</span><span class="k-play-sub"><span class="ln">${kPhrases(esc(g.s))}</span>${g.s2 ? `<span class="ln">${kPhrases(esc(g.s2))}</span>` : ''}</span></span></button>`;
+const grSub = (act, id, t, sub) => `<button class="k-dsub" data-act="${act}" data-id="${id}"><span class="t"><span class="t1">${t}</span><span class="t2">${esc(sub)}</span></span>${K_ICO.chev}</button>`;
+const grContB = l => { const c = grCont(l); return grSub(c.act, c.id, '続きから', `${grUN(l.u)}、${l.name}`); };
+const grKept = () => { const n = GR_TST.Q.filter(q => q[3] !== null).length, all = GR_TST.Q.length; return n < all ? `つづき ${n} / ${all}問から` : GR_TST.T ? '答え合わせから' : '結果を見る'; };
+const grIco = (act, ico, name, sub) => `<li><button class="k-blk" data-act="${act}"><span class="k-badge ico" aria-hidden="true">${ico}</span><span class="k-blk-t"><span class="k-blk-no jp">${name}</span><span class="k-blk-sub">${sub}</span></span>${K_CHEV}</button></li>`;
+const grSecOf = (t, body) => `<section class="k-sec" aria-label="${t}"><div class="k-sec-h"><h2 class="k-sec-t">${t}</h2></div>${body}</section>`;
+/* 得意・苦手: a unit's last answers (the last 6 of each point; before h was kept, r / n), and which it is when there are 5 or more */
+const grWorse = (a, b) => (b.n - b.r) - (a.n - a.r) || a.r / a.n - b.r / b.n;
+const grHist = id => { const e = grE(id); if (e.h > 1) { let n = 0, r = 0; for (let h = e.h; h > 1; h = h >> 1) { n++; r += h & 1; } return [r, n]; } if (!e.n) return [0, 0]; const n = Math.min(e.n, 6); return [Math.round((e.r || 0) / e.n * n), n]; };
+const GR_FIT = {ng: '苦手', mid: 'ふつう', ok: '得意'};
+function grFit(u, b){
+  const ps = Object.keys(u.P).filter(p => !b || GR_PL.get(p).lv === b); if (!ps.length) return null;
+  let r = 0, n = 0; for (const p of ps) { const [a, c] = grHist(p); r += a; n += c; } const pc = n ? Math.round(r / n * 100) : 0;
+  return {u, b, n, r, pc, k: n < 5 ? (n ? 'few' : 'none') : pc < 60 ? 'ng' : pc >= 80 ? 'ok' : 'mid'};
+}
+function grFits(b){
+  const xs = (GRAM.U || []).map(u => grFit(u, b)).filter(Boolean), by = k => xs.filter(x => x.k === k);
+  return {ng: by('ng').sort((a, c) => a.pc - c.pc || c.n - a.n), mid: by('mid').sort((a, c) => a.pc - c.pc || c.n - a.n), ok: by('ok').sort((a, c) => c.pc - a.pc || c.n - a.n), few: xs.filter(x => x.k === 'few' || x.k === 'none').sort((a, c) => c.n - a.n), any: xs.some(x => x.n)};
+}
+const grFitId = x => x.u.id + (x.b ? '.' + x.b : '');
+const grFitRow = x => `<button class="gr-bar f-${x.k}" data-act="grUnit" data-id="${grFitId(x)}" data-miss="1" aria-label="${esc(grUN(x.u))}、${GR_FIT[x.k]}、最近の${x.n}問で${x.r}問正解"><b>${esc(grUN(x.u))}</b><span class="n" aria-hidden="true"><span class="num">${x.pc}</span>%</span><i style="--p:${Math.max(x.pc, 2)}%" aria-hidden="true"></i></button>`;
+const grFitNums = (f, act) => `<div class="gr-fitn">${['ng', 'mid', 'ok'].map(k => `<${act ? `button data-act="${act}"` : 'div'} class="f-${k}"><span class="num">${f[k].length}</span><small>${GR_FIT[k]}<span class="u">単元</span></small></${act ? 'button' : 'div'}>`).join('')}</div>`;
+/* 記録's section: the same numbers and the 3 most 苦手 */
+function grStatsSec(){ if (!GR_ALL.length) return ''; const f = grFits(''); return f.any ? `<section class="k-sec gr-fit" aria-label="文法の得意・苦手"><div class="k-sec-h"><h2 class="k-sec-t"><button data-act="grMapGo">文法の得意・苦手${K_ICO.chev}</button></h2></div><div class="kc-xl">${grFitNums(f, 'grMapGo')}${f.ng.slice(0, 3).map(grFitRow).join('')}</div></section>` : ''; }
+const grMost = due => ['k', 'h', 't'].map(k => [k, due.filter(p => GR_PL.get(p).lv === k).length]).sort((a, b) => b[1] - a[1])[0][0];
+function viewGram(){
+  if (route.gbook === 'map') return viewGrMap();
+  if (GRB[route.gbook] && grIds(route.gbook).length) return viewGrBook(route.gbook);
+  const g = grGoOf(), b = g.due ? grMost(g.due) : g.l?.lv || 'k', st = grStat(grIds(b)), any = st.m + st.r > 0, miss = grMiss().length, star = grStars().length, fit = grFits(''), tb = grE('T').b, q = route.gq || '';
+  const top = g.due ? `<p class="k-hero-title"><span class="pre">復習</span><span class="n">${g.due.length}</span><span class="unit">ポイント</span></p><p class="k-hero-sub">覚えてから日がたったもの</p>` : any ? `<p class="k-hero-title"><span class="pre">覚えた</span><span class="n">${st.m}</span><span class="unit">/ ${st.n}</span></p><p class="k-hero-sub">文法 ${GRB[b][0]}のポイント</p>` : `<p class="k-hero-title"><span class="big">文法 ${GRB[b][0]}</span></p><p class="k-hero-sub">${kPhrases(GRB[b][3])}</p>`;
+  const hero = `<section class="k-first gr-first"><article class="k-hero book-${GRB[b][2]}" aria-label="文法の続き"><div class="k-hero-top">${grCover(b, 'hero')}<div class="k-hero-txt">${top}</div></div>${any && !g.due ? grSegs(st) : ''}<div class="k-hero-act">${grPlay(g)}${g.due && g.l ? grContB(g.l) : ''}</div></article></section>`;
+  const book = k => { const ids = grIds(k); if (!ids.length) return ''; const s = grStat(ids), l = grAny(k) ? grNow(k) : null;
+    return `<button class="k-lib-it" data-act="grBook" data-id="${k}" aria-label="文法 ${GRB[k][0]}、${s.n}のポイントのうち${s.m}を覚えた">${grCover(k, 'lib')}<span class="k-lib-name" aria-hidden="true">${GRB[k][0]}</span><span class="k-lib-now" aria-hidden="true">${l ? esc(grUN(l.u)) : `<span class="num">${s.n}</span>ポイント`}</span><span class="k-bar-row" aria-hidden="true">${kBar({total: s.n, m: s.m, r: s.m + s.r})}</span></button>`; };
+  return `${studyHead()}<div class="gr-sr"><div class="dsearch${q.trim() ? ' on' : ''}"><label class="search">${I.search}<input id="gq" type="search" placeholder="文法を調べる（仮定法など）" value="${esc(q)}" autocomplete="off" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="文法を調べる"><button type="button" class="dclr" data-act="grClear" aria-label="入力を消す"${q ? '' : ' hidden'}><i>${I.close}</i></button></label></div></div>
+  <div id="grres" class="gr-res"${q.trim() ? '' : ' hidden'}>${grFind(q)}</div>
+  <div id="grall"${q.trim() ? ' hidden' : ''}>${hero}
+  ${grSecOf('レベルをえらぶ', `<div class="k-lib n3">${['k', 'h', 't'].map(book).join('')}</div>`)}
+  ${grSecOf('演習', `<ul class="k-blist">${grIco('grMix', GR_ICO.mix, 'まぜてとく', GR_TST ? grKept() : `いろいろな単元から出る${tb == null ? '' : `、最高 ${tb}%`}`)}${miss ? grIco('grMissGo', GR_ICO.miss, 'まちがえた問題', `${miss}問、同じ文でもう一度`) : ''}${star ? grIco('grStarGo', GR_ICO.star, '印をつけたポイント', `${star}個、ちがう文で`) : ''}</ul>`)}
+  ${fit.any ? `<section class="k-sec gr-fit" aria-label="得意・苦手"><div class="k-sec-h"><h2 class="k-sec-t"><button data-act="grMap">得意・苦手${K_ICO.chev}</button></h2></div><div class="kc-xl">${grFitNums(fit, 'grMap')}${fit.ng.slice(0, 3).map(grFitRow).join('')}</div></section>` : ''}</div>`;
+}
+/* a book: a deck's page. Its units in their groups, or all its points as a list (route.gtab) */
+function grUInfo(u, b){ const ls = u.L.filter(l => !b || l.lv === b), ps = ls.flatMap(l => l.p); return {ls, ps, s: grStat(ps), f: ps.reduce((a, p) => a + Math.min(grE(p).k || 0, 2), 0) / (2 * ps.length || 1)}; }
+function viewGrBook(b){
+  const [name, , c, what] = GRB[b], s = grStat(grIds(b)), g = grGoOf(b), list = route.gtab === 'list', any = s.m + s.r > 0, cur = g.l?.u;
+  const back = `<button class="k-hit44 k-back" data-act="grBack" aria-label="文法にもどる"><span class="k-circ">${K_BACK}</span></button>`;
+  const row = u => { const i = grUInfo(u, b), all = i.s.m === i.s.n; return kcBlk('grUnit', `${u.id}.${b}`, kcRing(i.f, u.kj, all ? ' on' : ''), u.name, all ? `${i.s.n}ポイント、全部覚えた` : i.s.m + i.s.r ? grParts(i.s).map(x => x[2] + x[1]).join('、') : `講義${i.ls.length}本、${i.s.n}ポイント`, u === cur ? (grAny(b) ? 'いま' : 'ここから') : ''); };
+  const us = GRAM.U.filter(u => u.L.some(l => l.lv === b)), body = list ? us.map(u => `<h2 class="kc-sec">${esc(u.name)}</h2><div class="kc-xl">${grUInfo(u, b).ps.map(grRow).join('')}</div>`).join('')
+    : GRAM.G.map((t, i) => { const a = us.filter(u => u.g === i); return a.length ? `<h2 class="kc-sec">${esc(t)}</h2><ul class="k-blist">${a.map(row).join('')}</ul>` : ''; }).join('');
+  return `<div class="k-dpage" style="--hero-bg:var(--d-${c})"><section class="k-dh" aria-label="文法 ${name}"><div class="k-dh-top">${back}</div>
+    <div class="k-dh-cover">${grCover(b, 'page')}</div><h1 class="k-dh-t">文法 ${name}</h1><p class="k-dh-meta">${what}</p>${any ? `<div class="k-dh-prog"><div class="k-dh-row"><p class="k-hero-title"><span class="pre">覚えた</span><span class="n">${s.m}</span><span class="unit">/ ${s.n}</span></p>${cur ? `<p class="k-dh-st">いま ${esc(grUN(cur))}</p>` : ''}</div>${grSegs(s)}</div>` : ''}
+    <div class="k-dh-act">${grPlay(g)}${g.due && g.l ? grContB(g.l) : ''}${g.act === 'grMix' ? '' : grSub('grMix', b, 'まぜてとく', GR_TST?.b === b ? grKept() : `${name}のいろいろな単元から出る`)}</div></section>
+  <div class="k-sent" id="dksent" aria-hidden="true"></div><div class="k-segw"><div class="k-segc" role="tablist" aria-label="表示"><button role="tab" aria-selected="${!list}" data-act="grTab" data-t="unit"><span>単元</span></button><button role="tab" aria-selected="${list}" data-act="grTab" data-t="list"><span>ポイント一覧 <span class="num">${s.n}</span></span></button></div></div>
+  <div class="kc-pg">${body}</div>
+  <header class="k-mini" inert><div class="k-mini-in">${back}<p class="k-mini-t">文法 ${name}</p><div class="k-dh-r"></div></div></header></div>`;
+}
+/* 得意・苦手: every unit, 苦手 first; the units with too few answers at the end */
+function viewGrMap(){
+  const b = GRB[route.gmb] ? route.gmb : '', f = grFits(b), back = `<button class="k-hit44 k-back" data-act="grBack" aria-label="文法にもどる"><span class="k-circ">${K_BACK}</span></button>`;
+  const sec = k => f[k].length ? `<h2 class="kc-sec gr-fh f-${k}">${GR_FIT[k]}<span class="num">${f[k].length}</span></h2><div class="kc-xl">${f[k].map(grFitRow).join('')}</div>` : '';
+  const few = f.few.length ? `<h2 class="kc-sec gr-fh">まだわからない<span class="num">${f.few.length}</span></h2><p class="gr-fnote">あと少し解くと出る</p><div class="gr-fchips">${f.few.map(x => `<button class="k-chip" data-act="grUnit" data-id="${grFitId(x)}">${esc(grUN(x.u))}${x.n ? `<small class="num">${x.n}問</small>` : ''}</button>`).join('')}</div>` : '';
+  const lv = ['', 'k', 'h', 't'].map(k => `<button role="tab" aria-selected="${b === k}" data-act="grMapB" data-id="${k}"><span>${k ? GRB[k][0] : '全部'}</span></button>`).join('');
+  return `<div class="k-dpage gr-map" style="--hero-bg:var(--d-chu)"><section class="k-dh" aria-label="得意・苦手"><div class="k-dh-top">${back}</div><h1 class="k-dh-t">得意・苦手</h1><p class="k-dh-meta">単元ごとの、最近の正答率</p>
+    <div class="k-dh-prog">${f.any ? grFitNums(f, '') : '<p class="k-dh-meta">問題を解くと、ここに出る</p>'}</div></section>
+  <div class="k-sent" id="dksent" aria-hidden="true"></div><div class="k-segw"><div class="k-segc n4" role="tablist" aria-label="レベル">${lv}</div></div>
+  <div class="kc-pg">${sec('ng')}${sec('mid')}${sec('ok')}${few}</div>
+  <header class="k-mini" inert><div class="k-mini-in">${back}<p class="k-mini-t">得意・苦手</p><div class="k-dh-r"></div></div></header></div>`;
+}
+const grUN = u => u.name.replace(/（[^）]*）$/, '');   // a unit's name without what is in its brackets
+const grState = id => grGot(id) ? `<i class="kc-st ok" role="img" aria-label="覚えた">${QI.check}</i>` : grE(id).n > 0 ? '<i class="kc-st hf" role="img" aria-label="学習中"></i>' : '<i class="kc-st" role="img" aria-label="まだ"></i>';
+const grRow = (id, sub) => `<button class="kc-xr" data-act="grPSheet" data-id="${id}">${grState(id)}<span><b class="j">${esc(grP(id)[0])}</b><small${typeof sub === 'string' ? '' : ` lang="${jaEn(grP(id)[1])}"`}>${esc(typeof sub === 'string' ? sub : grP(id)[1])}</small></span></button>`;
+const grWhere = id => `${grUN(GR_PL.get(id).u)}、${GRB[GR_PL.get(id).lv][0]}`;
+/* 文法を調べる: over the names, the forms and the English words of the examples */
+const grNorm = s => String(s).normalize('NFKC').replace(/\u2060/g, '').replace(/[‘’]/g, "'").toLowerCase();
+function grFind(q){
+  const ws = grNorm(q).split(/\s+/).filter(Boolean); if (!ws.length) return '';
+  const score = (w, id) => { const [n, f, k] = grP(id), l = GR_PL.get(id), N = grNorm(n), F = ` ${grNorm(f).replace(/[^a-z'-]+/g, ' ')} `, K = ` ${k} `;
+    if (N.includes(w)) return 6; if (!/^[a-z'-]+$/.test(w)) return grNorm(`${l.u.name} ${l.name} ${l.t}`).includes(w) ? 4 : l.s.includes(w) ? 3 : grNorm(f).includes(w) ? 2 : 0;   // l.s: what grammar books call it
+    return F.includes(` ${w} `) ? 5 : K.includes(` ${w} `) ? 3 : w.length > 2 && (F + K).includes(` ${w}`) ? 1 : 0; };
+  const hit = GR_ALL.map(id => { const a = ws.map(w => score(w, id)); return [a.every(Boolean) ? a.reduce((x, y) => x + y, 0) : 0, id]; }).filter(x => x[0]).sort((a, b) => b[0] - a[0]);
+  if (!hit.length) return `<p class="gr-none">「${esc(q)}」は見つからない。<br>${/^[ぁ-ゟ゠-ヿ\s]+$/.test(q) ? '漢字に変換すると見つかるかも' : '短い言葉か、英単語1つでためす'}</p>`;
+  return `<p class="k-sec-s">${hit.length > 40 ? '近いものから40' : hit.length}ポイント</p>${hit.slice(0, 40).map(([, id]) => grRow(id, grWhere(id))).join('')}`;
+}
+function grSearch(){ const i = $('#gq'); if (!i) return; route.gq = i.value; const q = route.gq.trim(); $('#grres').innerHTML = grFind(q); $('#grres').hidden = !q; $('#grall').hidden = !!q; $('.gr-sr .dsearch').classList.toggle('on', !!q); }
+document.addEventListener('input', e => { if (e.target.id !== 'gq') return; $('.gr-sr .dclr').hidden = !e.target.value; if (!e.isComposing || !JA.test(e.target.value)) grSearch(); });   // not while kana are being converted
+document.addEventListener('compositionend', e => { if (e.target.id === 'gq') grSearch(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'gq' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); grSearch(); e.target.blur(); const n = $a('#grres [data-act=grPSheet]').length; if (route.gq.trim()) srSay(n ? `${n}ポイント` : '見つからない'); } });
+/* a unit's sheet: its 節 (of one book, or all), each with its lecture and its questions; the next thing to do in blue */
+function grUnit(id, miss){   // miss: from 見直す単元, the 節 with a point answered wrong comes first
+  const [uid, b] = id.split('.'), u = GR_U.get(uid); if (!u) return; const i = grUInfo(u, b), bad = p => grE(p).n > 0 && !grE(p).k, next = (miss && i.ls.find(l => l.p.some(bad))) || i.ls.find(l => !grLDone(l));
+  const les = l => { const s = grStat(l.p), seen = grE(l.id).l != null, left = s.n - s.m, st = s.m === s.n ? '覚えた' : s.m + s.r ? `${s.m} / ${s.n}` : ''; return `<section class="gr-l"><h4>${esc(l.name)}${b ? '' : `<small>${GRB[l.lv][0]}</small>`}${st ? `<i class="num${s.m === s.n ? ' ok' : ''}">${st}</i>` : ''}</h4><p>${l.p.map(p => bad(p) ? `<b>${esc(grP(p)[0])}</b>` : esc(grP(p)[0])).join('、')}</p>
+      <div class="gr-lb"><button data-act="grLec" data-id="${l.id}"${l === next && !seen ? ' class="on"' : ''}>${seen ? `<span class="ok">${QI.check}</span>` : GR_ICO.book}講義</button><button data-act="grSet" data-id="${l.id}"${l === next && seen ? ' class="on"' : ''}>${GR_ICO.pen}${left || s.n}問とく</button></div></section>`; };
+  openSheet(`<div class="bs-top"><span class="k-badge" aria-hidden="true">${kcRing(i.f, u.kj, i.s.m === i.s.n ? ' on' : '')}</span><div class="bs-t"><span class="dk-pre">文法${b ? ` ${GRB[b][0]}` : ''}</span><h3>${esc(u.name)}</h3></div><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
+    <div class="gr-ls">${i.ls.map(les).join('')}</div>
+    ${i.ps.length > 4 ? `<button class="kc-lg" data-act="grUMix" data-id="${id}"><span><small>この単元だけで</small><b>まぜて${Math.min(10, i.ps.length)}問</b></span><span class="r">${QI.chev}</span></button>` : ''}`);
+  if (miss) $('#sheetroot .gr-lb .on')?.closest('.gr-l').scrollIntoView({block: 'center'});
+}
+/* a point, from the list or 文法を調べる: what it is, why, what is like it, and its questions */
+const grStarB = id => `<button class="gr-star" data-act="grStar" data-id="${id}" aria-pressed="${!!grE(id).s}" aria-label="印をつける">${GR_ICO.star}</button>`;
+const grWhy = p => `${kcSec('なぜこの形になる？', `<p>${esc(p.core)}</p>`)}${kcSec('くらべる', kcSim(p.near))}${kcSec('迷わないために', `<p>${esc(p.note)}</p>`)}`;
+function grPSheet(id){
+  if (!GR_PL.has(id)) return;
+  grWith(grUs([id]), () => { const l = GR_PL.get(id), st = grGot(id) ? `覚えた、次は${ivlText(Math.max(0, grE(id).nx - dayIdx()))}` : '';
+    openSheet(`<div class="sheet-h kc-xh"><div><span class="dk-pre">${esc(grWhere(id))}</span><h3 class="gr-ph">${esc(grP(id)[0])}</h3></div>${grStarB(id)}<button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div><p class="gr-form" lang="${jaEn(grP(id)[1])}">${esc(grP(id)[1])}</p>
+      <div class="kc kc-xs">${st ? `<p class="kc-xst">${st}</p>` : ''}${grWhy(grB(id))}</div>
+      <button class="kc-lg gr-lnk" data-act="grLec" data-id="${l.id}"><span><small>講義</small><b>${esc(l.t)}</b></span><span class="r">${QI.chev}</span></button><div class="gr-pgo"><button class="btn btn-primary btn-block" data-act="grPGo" data-id="${id}">${grN(id)}問とく</button></div>`); });
+}
+
+/* --- まぜてとく: what to mix (S.settings.grMix) --- */
+const GR_OPT = {b: ['レベル', ['', '全部'], ['k', '基礎'], ['h', '標準'], ['t', '発展']], f: ['問題の形', ['', '全部'], ['fill', '空所'], ['order', '並べかえ'], ['error', '誤り探し']], n: ['問題の数', [10, '10問'], [20, '20問'], [30, '30問']], t: ['答え合わせ', [0, '1問ごと'], [1, '最後にまとめて']]};
+const grMixO = () => ({b: '', f: '', n: 10, t: 0, ...(S.settings.grMix || {})});
+const grPool = o => grIds(o.b).filter(p => !o.f || grP(p)[3].includes(o.f[0]));
+const grMixB = () => { const o = grMixO(), n = Math.min(o.n, grPool(o).length); return GR_TST ? `新しくはじめる${n < o.n ? `（${n}問）` : ''}` : `${I.play}${n < o.n ? `${n}問はじめる` : 'はじめる'}`; };
+function grMix(b){
+  if (b) setSetting('grMix', {...grMixO(), b}); const o = grMixO();
+  openSheet(`<div class="sheet-h gr-mh"><div><h3>まぜてとく</h3><p class="k-sec-s">単元の名前は、答えるまで出ない</p></div><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>${GR_TST ? `<button class="btn btn-primary btn-block btn-go gr-kept" data-act="grMixOn">${I.play}${grKept()}</button>` : ''}${Object.entries(GR_OPT).map(([k, [h, ...vs]]) => `<div class="gr-opt"><h4>${h}</h4><div class="k-segc" role="radiogroup" aria-label="${h}" style="grid-template-columns:repeat(${vs.length},1fr)">${vs.map(([v, t]) => `<button role="radio" aria-checked="${o[k] === v}" data-act="grOpt" data-k="${k}" data-v="${v}"><span>${t}</span></button>`).join('')}</div></div>`).join('')}
+    <button class="btn ${GR_TST ? 'btn-ghost' : 'btn-primary'} btn-block btn-go" id="grmixgo" data-act="grMixGo">${grMixB()}</button>`);
+}
+/* which question of a point: the one after the last asked (of the form f; run: not one this run asked, at least not one missed in it) */
+function grIdx(p, f = '', run = []){
+  const n = grN(p), q = grE(p).q ?? -1, ord = Array.from({length: n}, (_, j) => (q + 1 + j) % n).filter(i => !f || grP(p)[3][i] === f[0]), was = run.filter(a => a.p === p);
+  return ord.find(i => !was.some(a => a.i === i)) ?? ord.find(i => !was.some(a => a.i === i && !grOK(a))) ?? ord[0];
+}
+/* which points: what was missed and what is due more often, then what has not been asked; no unit more than its share */
+function grPick(ps, n, f, cap = Math.max(2, Math.ceil(n / 5))){
+  const t = dayIdx(), w = p => { const e = grE(p); return (e.n && !e.k ? 3 : 1) * (grGot(p) ? (e.nx <= t ? 3 : .6) : 1.7); };
+  const bag = ps.map(p => [Math.pow(Math.random(), 1 / w(p)), p]).sort((a, b) => b[0] - a[0]).map(x => x[1]), got = {}, out = [], rest = [];
+  for (const p of bag) { const u = p.slice(0, 3); if (out.length < n && (got[u] || 0) < cap) { got[u] = (got[u] || 0) + 1; out.push(p); } else rest.push(p); }
+  return shuffle([...out, ...rest.slice(0, n - out.length)]).map(p => [p, grIdx(p, f)]);
+}
+function grMixGo(){ const o = grMixO(), qs = grPick(grPool(o), o.n, o.f); if (!qs.length) return toast('この組み合わせの問題はない'); grWith(grUs(qs.map(q => q[0])), () => { grKeep(null); grGo(() => grRun(qs, {kind: 'mix', T: o.t ? 1 : 0, b: o.b, f: o.f, back: null})); ga('gram_mix'); }); }
+
+/* --- the screen: GR {v: 'lec' | 'q' | 'end', …}; back: what a lecture was opened over --- */
+let GR = null;
+/* a まぜてとく left halfway: {Q: [[point, question, the choices' order, the answer]], i, T, b, f}, kept on this device until it is finished or a new one begun */
+const GR_KEY = 'kiwami.grmix';
+const grKeptRead = () => { try { const m = JSON.parse(lsGet(GR_KEY) || 'null'); return m && Array.isArray(m.Q) && m.Q.length && m.Q.every(q => GR_PL.has(q[0]) && q[1] < grN(q[0])) ? m : null; } catch(e) { return null; } };
+let GR_TST = grKeptRead();
+addEventListener('storage', e => { if (e.key !== GR_KEY || GR?.kind === 'mix') return; GR_TST = grKeptRead(); if ($('#screen').hidden && !sheetOpen() && route.tab === 'gram') render(); });   // another tab went on with it
+function grKeep(G){ GR_TST = G ? {Q: G.Q.map(a => [a.p, a.i, a.o, a.a]), i: G.i, T: G.T, b: G.b || '', f: G.f || ''} : null; lsSet(GR_KEY, GR_TST ? JSON.stringify(GR_TST) : ''); }
+const grGo = fn => { kcHold(); if (!GR) { GR = {v: 'home'}; openScreen(); fitCheck(); } closeSheet(); fn(); };   // the screen first: closing a sheet may load a new version
+const grTurn = (p, run) => [p, grIdx(p, '', run)];
+/* what a set or a lecture begun from まぜてとく's result goes back to */
+const grBk = () => { if (GR?.v === 'end' && GR.kind === 'mix') { GR.y = $('#screen').scrollTop; return GR; } return GR?.back?.v === 'end' ? GR.back : null; };
+const grTop = (mid, flag) => { const b = GR.back || GR.see; return `<div class="qtop"><button class="iconbtn qx${b ? ' gr-bk0' : ''}" data-act="grX" aria-label="${b ? 'もどる' : 'やめる'}"><span>${b ? K_BACK : QI.x}</span></button>${mid}${flag ? `<button class="iconbtn qx qrep" data-act="grRep" aria-label="この${GR.v === 'lec' ? '講義' : '問題'}を報告"><span>${QI.flag}</span></button>` : '<span></span>'}</div>`; };
+const grCount = (i, n, w) => `<p class="qcount num" aria-label="${n}${w}のうち${i}${w}目"><b>${i}</b>/${n}</p>`;
+/* a 節's questions: those not learned yet, the ones not right so far first, each in the one whose turn it is */
+function grSet(id){ const l = GR_L.get(id); if (!l) return; const ps = l.p.filter(p => !grGot(p)); grWith([l.u.id], () => { grPut(id, {a: Date.now()}); grGo(() => grRun(shuffle(ps.length ? ps : l.p).sort((a, b) => (grE(a).k || 0) - (grE(b).k || 0)).map(p => grTurn(p)), {kind: 'set', l})); }); }
+const grScr = a => { let o, k = 0; do o = shuffle(a); while (k++ < 9 && o.join(' ') === a.join(' ')); return o; };
+const grMk = ([p, i]) => { const q = grB(p).q[i]; return {p, i, q, o: q.t === 'fill' ? shuffle(q.opts) : q.t === 'order' ? grScr(q.opts) : null, a: null, w: []}; };   // a: null | '' わからない | the answer
+function grRun(qs, o){ GR = {v: 'q', i: 0, T: 0, see: false, l: null, back: grBk(), ...o, Q: qs.map(grMk)}; grQ(true); }
+const grOK = a => a.a != null && a.a !== '' && (a.q.t === 'fill' ? a.a === a.q.opts[0] : a.q.t === 'order' ? [a.q.opts, ...(a.q.alts || [])].some(x => x.join(' ') === a.a) : a.a === a.q.ans);
+const grEn = q => { let k = 0; return q.t === 'fill' ? q.s.replace('( )', q.opts[0]) : q.t === 'order' ? q.s.replace('( )', q.opts.join(' ')) : q.parts.map(p => Array.isArray(p) ? (k++ === q.ans ? q.fix : p[0]) : p).join(''); };
+/* a word of the sentence the 辞書 has: pressed, its entry */
+const grWords = q => kcSec('文に出てきた言葉', `<dl class="kc-w">${q.w.map(w => { const k = w[0].replace(/[~〜\u2060]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase(), m = dictIndex().map, e = m.get(k) || m.get(looseW(k)); return `<div><dt lang="en">${e ? `<button data-act="dictOpen" data-k="${esc(e.k)}">${esc(w[0])}</button>` : esc(w[0])}</dt><dd>${esc(w[1])}</dd></div>`; }).join('')}</dl>`);
+const GR_T = {fill: '空所に入るものは？', order: '並べかえて、文を作る', error: 'まちがっている所をえらぶ'};
+/* after the answer: the right one and the one chosen (the others are in ほかの3つが入らない理由), so what decides it is on the first screen */
+const grFill = (a, d, ing) => { const {q} = a, right = q.opts[0]; let h = esc(q.s); if (d) h = kcMark(h, q.clue); h = h.replace('( )', () => d ? `<span class="kc-fill">${esc(right)}</span>` : '<span class="kc-gap" role="img" aria-label="空所"></span>');
+  return [`${q.pre ? `<span class="gr-pre">${esc(q.pre)}</span>` : ''}${h}`, `<div class="choices">${a.o.map((c, i) => d ? (c === right || c === a.a ? kcOpt(c, right, a.a, '') : '') : `<button class="choice${a.a === c ? ' sel' : ''}" data-act="grPick" data-i="${i}"${ing ? ` aria-pressed="${a.a === c}"` : ''}><span class="key">${i + 1}</span><span class="ctext"><em lang="en">${esc(c)}</em></span></button>`).join('')}</div>`]; };
+const grOrder = a => { const [x, y] = a.q.s.split('( )'); return `<p class="gr-hint">${esc(a.q.ja)}</p><div class="gr-slot" lang="en"><span>${esc(x.trim())}</span><div class="gr-box" role="group" aria-label="作った文">${a.w.map(k => `<button class="gr-w" data-act="grOff" data-i="${k}">${esc(a.o[k])}</button>`).join('')}</div><span>${/^[.?!,]$/.test(y.trim()) ? '' : esc(y.trim())}</span></div><div class="gr-bank" lang="en">${a.o.map((w, k) => `<button class="gr-w${a.w.includes(k) ? ' off' : ''}" data-act="grAdd" data-i="${k}"${a.w.includes(k) ? ' tabindex="-1" aria-hidden="true"' : ''}>${esc(w)}</button>`).join('')}</div>`; };
+const grError = (a, d) => { let k = -1; return a.q.parts.map(p => { if (!Array.isArray(p)) return esc(p); k++; const t = `<sup>${k + 1}</sup>${esc(p[0])}`; return d ? `<span class="gr-er${k === a.q.ans ? ' bad' : k === a.a ? ' pick' : ''}">${k === a.q.ans ? '<span class="sr-only" lang="ja">まちがっている所</span>' : k === a.a ? '<span class="sr-only" lang="ja">えらんだ答え</span>' : ''}${t}</span>` : `<span class="gr-er${k === a.a ? ' sel' : ''}" role="button" tabindex="0"${GR.T === 1 ? ` aria-pressed="${k === a.a}"` : ''} data-act="grPick" data-i="${k}" aria-label="${k + 1}、${esc(p[0])}">${t}</span>`; }).join(''); };
+/* the 解説 of each form */
+function grWhyQ(a){   // [what decides, the rest]
+  const {q} = a, li = (b, t, bad) => `<div class="kc-o"><b lang="en"${bad ? ' class="bad"' : ''}>${esc(b)}</b><p>${esc(t)}</p></div>`, main = kcSec('答えの決め手', `<p>${esc(q.why)}</p>`);
+  if (q.t === 'fill') return [main, kcSec('ほかの3つが入らない理由', q.opts.slice(1).map((c, i) => li(c, q.ng[i], c === a.a)).join(''))];
+  if (q.t === 'order') return [main, kcSec('並べる順番', `<ol class="gr-ol">${q.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`) + kcSec('よくあるまちがい', `<p>${esc(q.miss)}</p>`)];
+  return [main, kcSec('ほかの3つは正しい', q.parts.filter(Array.isArray).map((u, i) => i === q.ans ? '' : li(`${i + 1}　${u[0]}`, q.ng[i], i === a.a)).join(''))];
+}
+function grQ(top){
+  const a = GR.Q[GR.i], {q} = a, ing = GR.T === 1, d = a.a !== null && !ing, n = GR.Q.length, ok = d && grOK(a), full = ing && GR.Q.every(x => x.a !== null), l = GR_PL.get(a.p);
+  const segs = kcSegs(GR.Q.map((x, i) => ing ? (i === GR.i ? 'now' : x.a !== null ? 'an' : '') : x.a !== null ? (grOK(x) ? 'ok' : 'ng') : i === GR.i ? 'now' : ''));
+  const ja = `<span class="ja" lang="ja">${esc(q.ja)}</span>`, st = (h, cls = '') => `<p class="gr-st${grEn(q).length > 190 ? ' lg' : ''}${cls}" lang="en">${h}</p>`;
+  let body;
+  if (q.t === 'fill') { const [h, opts] = grFill(a, d, ing); body = st(h + (d ? ja : '')) + opts; }
+  else if (q.t === 'order') { const [x, y] = q.s.split('( )'); body = !d ? grOrder(a) : st(`${esc(x)}<span class="kc-fill">${esc(ok ? a.a : q.opts.join(' '))}</span>${esc(y)}${ja}`) + (!ok && a.a ? `<p class="gr-mine">自分の答え<b lang="en">${esc(x + a.a + y)}</b></p>` : ''); }
+  else body = st(grError(a, d), ' er') + (d ? `<div class="gr-fx"><p class="gr-fix" lang="en"><s>${esc(q.parts.filter(Array.isArray)[q.ans][0])}</s> → ${esc(q.fix)}</p><p class="gr-cj">${esc(q.ja)}</p></div>` : '');
+  const prev = ing ? `<div class="gr-tools">${GR.i ? '<button data-act="grPrev">前の問題</button>' : ''}${a.a !== null && GR.i + 1 < n ? '<button data-act="grFwd">次の問題</button>' : ''}</div>` : '', grade = full ? '<button class="btn btn-primary btn-block" data-act="grGrade">答え合わせ</button>' : '';
+  const wq = d && grWhyQ(a);
+  const foot = d ? `<div class="gr-main">${wq[0]}</div><div class="gr-key"><p class="gr-from">${esc(grWhere(a.p))}</p><div class="gr-pn"><h2>${esc(grP(a.p)[0])}</h2>${grStarB(a.p)}</div><p lang="${jaEn(grP(a.p)[1])}">${esc(grP(a.p)[1])}</p></div>${wq[1]}${ok ? `<details class="gr-more"><summary>なぜこの形になるか、似た形とくらべる</summary>${grWhy(grB(a.p))}</details>` : grWhy(grB(a.p))}${grWords(q)}
+      <button class="kc-lg gr-lnk" data-act="grLec" data-id="${l.id}"><span><small>講義を見る</small><b>${esc(l.t)}</b></span><span class="r">${QI.chev}</span></button><div class="kc-go gap"><button class="btn btn-primary btn-block" data-act="grNext">${GR.see ? (GR.ng && grNg() >= 0 ? '次のまちがい' : '結果にもどる') : GR.i + 1 < n ? '次へ' : '結果を見る'}</button></div>`
+    : q.t === 'order' ? `${prev}<div class="kc-go"><div class="gr-tools"><button data-act="grUndo"${a.w.length ? '' : ' disabled'}>1つもどす</button><button data-act="grNo"${ing ? ` aria-pressed="${a.a === ''}"` : ''}>わからない</button></div>${grade || `<button class="btn btn-primary btn-block" data-act="grOrd"${a.w.length === a.o.length ? '' : ' disabled'}>${ing ? '決める' : '答え合わせ'}</button>`}</div>`
+    : `<button class="dunno${ing && a.a === '' ? ' sel' : ''}" data-act="grNo"${ing ? ` aria-pressed="${a.a === ''}"` : ''}>わからない<span class="kbd">（0）</span></button>${prev}${grade && `<div class="kc-go">${grade}</div>`}`;
+  kcDraw(`${grTop(grCount(GR.i + 1, n, '問'), true)}${segs}<div class="qhead"><span class="obi-tag" style="--bk:var(--c-chu)">文法</span><span class="qtype">${d ? (ok ? '<b class="ok">正解</b>' : a.a === '' ? '答え' : '<b class="ng">ちがいます</b>') : GR_T[q.t]}</span></div>${body}${foot}`, 'grq', !!top);
+  GR.lock = performance.now() + 250;
+}
+const grCur = () => GR?.v === 'q' && performance.now() >= (GR.lock || 0) ? GR.Q[GR.i] : null;
+function grAns(v){   // '' = わからない
+  const a = grCur(); if (!a || GR.T === 2 || GR.see || (a.a !== null && !GR.T)) return;
+  a.a = v;
+  if (GR.T) { haptic(true); kcHold(); if (GR.i + 1 < GR.Q.length) GR.i++; if (GR.kind === 'mix') grKeep(GR); grQ(true); return srSay(`${GR.i + 1}問目${GR.Q.every(x => x.a !== null) ? '。全部答えた。答え合わせができる' : ''}`); }
+  const ok = grOK(a); grAnswered(a.p, a.i, ok); if (GR.kind === 'mix') grKeep(GR); sfx(ok ? 'ok' : 'ng'); haptic(ok); grQ(a.q.t !== 'fill'); kcShow(); srSay(`${ok ? '正解' : v === '' ? '答え' : 'ちがいます'}。${grEn(a.q)}`);
+}
+/* 並べかえ: a word put in or taken out (no wait between two taps) */
+function grWord(f){ const a = GR?.v === 'q' && !GR.see && GR.Q[GR.i]; if (!a || a.q.t !== 'order' || (a.a !== null && GR.T !== 1)) return; f(a); a.a = null; haptic(true); grQ(false); GR.lock = 0;
+  ($('.gr-bank .gr-w:not(.off)') || $('[data-act=grOrd]'))?.focus({preventScroll: true}); srSay(a.w.map(k => a.o[k]).join(' ') || '空'); }
+const grNg = () => GR.Q.findIndex((a, j) => j > GR.i && !grOK(a));   // the next wrong one (after 最後にまとめて they are read one after another: GR.ng)
+function grNext(){ if (!grCur() || GR.Q[GR.i].a === null) return; if (GR.see) { const j = GR.ng ? grNg() : -1; if (j < 0) return grRes(true); GR.i = j; return grQ(true); } if (++GR.i < GR.Q.length) grQ(true); else grEnd(); }
+function grGrade(){ if (GR?.T !== 1 || GR.Q.some(a => a.a === null)) return; GR.T = 2; for (const a of GR.Q) grAnswered(a.p, a.i, grOK(a)); grEnd(); }
+function grEnd(){
+  const ok = GR.Q.filter(grOK).length, n = GR.Q.length;
+  if (GR.kind === 'mix') { grKeep(null); const p = Math.round(ok / n * 100), b = grE('T').b; if (n >= 10) { GR.best = b != null && p > b; grPut('T', {b: Math.max(b || 0, p), l: dayIdx()}); } }   // a short one (few questions of its form) sets no record
+  sfx('done'); flush(); ga('gram_set', {kind: GR.kind, n, ok}); grRes();
+}
+/* the result: what was right, each question again when pressed. A 節: the wrong ones in other sentences, else the next 節;
+   まぜてとく: the units to look at again, the weakest first */
+function grRes(back){   // back: from one of its questions or sets, to where it was
+  kcHold(); GR.v = 'end'; GR.see = GR.ng = false; const {Q, l, kind} = GR, ok = Q.filter(grOK).length, bad = new Set(Q.filter(a => !grOK(a)).map(a => a.p)).size, done = l && grLDone(l), nx = done && !GR.back ? grNow(l.lv) : null, due = kind === 'rev' || GR.rev ? grDue().filter(p => !GR.b || GR_PL.get(p).lv === GR.b).length : 0;
+  const when = id => grGot(id) ? `覚えた、次は${ivlText(Math.max(0, grE(id).nx - dayIdx()))}` : grE(id).k ? 'あと1回正解で「覚えた」' : '';
+  const rows = Q.map((a, i) => { const y = grOK(a); return `<button class="kc-li" data-act="grSee" data-i="${i}"><span>${kind === 'pt' ? `<b class="en" lang="en">${esc(grEn(a.q))}</b>` : `<b>${esc(grP(a.p)[0])}</b><small${kind === 'set' ? ` lang="${jaEn(grP(a.p)[1])}"` : ''}>${esc(kind === 'set' ? grP(a.p)[1] : grWhere(a.p))}</small>`}${when(a.p) && kind !== 'pt' ? `<small class="st">${when(a.p)}</small>` : ''}</span><span class="r"><span class="${y ? 'ok' : 'ng'}" role="img" aria-label="${y ? '正解' : 'まちがい'}">${y ? QI.check : QI.cross}</span>${QI.chev}</span></button>`; }).join(''), one = kind === 'pt' ? `<p class="gr-all">${esc(grP(Q[0].p)[0])}${when(Q[0].p) ? `<small>${when(Q[0].p)}</small>` : ''}</p>` : '';
+  let weak = '';
+  if (kind === 'mix') { const m = new Map(); for (const a of Q) { const {u} = GR_PL.get(a.p), e = m.get(u) || {u, n: 0, r: 0}; e.n++; if (grOK(a)) e.r++; m.set(u, e); }
+    const w = [...m.values()].filter(x => x.r < x.n).sort(grWorse).slice(0, 4); if (w.length) weak = `<section class="gr-weak"><h3>見直す単元</h3>${w.map(x => `<button class="gr-bar w" data-act="grUnit" data-id="${x.u.id}" data-miss="1"><b>${esc(grUN(x.u))}</b><span class="n num">${x.r} / ${x.n} 正解</span><small>${[...new Set(Q.filter(a => !grOK(a) && GR_PL.get(a.p).u === x.u).map(a => grP(a.p)[0]))].map(esc).join('、')}</small></button>`).join('')}</section><h3 class="gr-h3">出た問題</h3>`; }
+  const read = GR.T === 2 && bad && !GR.read && !GR.redo, agT = bad > 1 ? `まちがえた${bad}問を、ちがう文で` : 'まちがえた所を、ちがう文で';   // 最後にまとめて: their 解説 first, not seen yet
+  const go = read ? ['grSeeNg', '', bad > 1 ? `まちがえた${bad}問の解説を見る` : 'まちがえた所の解説を見る'] : bad && !GR.redo ? ['grAgain', '', agT] : l && !done ? ['grSet', l.id, 'ちがう文でもう一度'] : nx ? [grCont(nx).act, nx.id, `次は「${nx.name}」`] : due ? ['grRevGo', GR.b || '', `続けて復習する（${Math.min(10, due)}問）`] : kind === 'mix' ? ['grMixGo', '', 'もう一度まぜてとく'] : null;
+  const out = GR.back ? '最初の結果にもどる' : route.tab === 'gram' ? '文法へもどる' : 'とじる';
+  kcDraw(`${grTop('', false)}<div class="kc-done" role="status"><b>${ok}</b><p>/ ${Q.length} 正解${GR.best ? '、最高記録' : ''}</p></div>${done ? `<p class="gr-all">「${esc(l.name)}」の${l.p.length}つを、全部覚えた</p>` : ''}${one}${weak}${rows}
+    <div class="kc-go">${go ? `<button class="kc-prev gr-out" data-act="${read ? 'grAgain' : 'grX'}">${read ? agT : out}</button>` : ''}${go ? `<button class="btn btn-primary btn-block" data-act="${go[0]}" data-id="${go[1]}">${esc(go[2])}</button>` : `<button class="btn btn-primary btn-block" data-act="grX">${out}</button>`}</div>`, '', true);
+  if (back === true) $('#screen').scrollTop = GR.y || 0;
+  GR.lock = performance.now() + 250;
+}
+/* ×: a lecture opened over a question goes back to it, a set begun from まぜてとく's result to the result; a まぜてとく left halfway is
+   kept, and where a lecture was left */
+const GR_LP = {};
+function grX(){
+  if (!GR) return; kcHold();
+  if (GR.v === 'lec' && GR.i > 0 && GR.i < GR.C.length - 1) GR_LP[GR.l.id] = {i: GR.i, st: GR.st};
+  if (GR.v === 'q' && GR.see) return grRes(true);
+  if (GR.v === 'q' && GR.kind === 'mix' && GR.Q.some(a => a.a !== null)) grKeep(GR);
+  if (GR.back) { GR = GR.back; if (GR.v === 'end') return grRes(true); grQ(true); $('#screen').scrollTop = GR.qy || 0; return; }
+  closeScreen();
+}
+function grResume(){
+  const m = GR_TST; if (!m) return;
+  grWith(grUs(m.Q.map(q => q[0])), () => grGo(() => {
+    const key = x => x ? [...x].sort().join('|') : '', Q = m.Q.map(([p, i, o, v0]) => { const same = key(grB(p).q[i].opts) === key(o), v = same ? v0 : null, j = v === null && grE(p).q === i ? grIdx(p, m.f) : i, a = grMk([p, j]); if (j === i && o && same) a.o = o; a.a = v; if (a.q.t === 'order' && v) { const w = v; a.w = []; let r = w; while (r) { const k = a.o.findIndex((x, k) => !a.w.includes(k) && (r === x || r.startsWith(x + ' '))); if (k < 0) break; a.w.push(k); r = r.slice(a.o[k].length + 1); } } return a; });   // asked in another set meanwhile: another one of its questions; its words changed by a new version: asked anew
+    const at = Q.findIndex(a => a.a === null); GR = {v: 'q', kind: 'mix', i: m.T ? Math.min(m.i, Q.length - 1) : at, T: m.T, b: m.b, f: m.f, see: false, l: null, back: null, Q}; if (at < 0 && !m.T) return grEnd(); grQ(true); }));
+}
+
+/* --- the lecture --- */
+function grLec(id){
+  const l = GR_L.get(id); if (!l) return;
+  grWith([l.u.id], () => { let over = null; if (GR?.v === 'q') { over = GR; GR.qy = $('#screen').scrollTop; } else { over = grBk(); grPut(id, {a: Date.now()}); }
+    grGo(() => { const p = GR_LP[id]; delete GR_LP[id]; GR = {v: 'lec', l, C: [...GRAM_B[l.u.id].L[id], {k: 'all', h: 'この節のポイント'}], i: p?.i || 0, st: p?.st || [], back: over}; grCard(true); }); ga('gram_lec', {id}); });
+}
+const grRich = s => esc(s).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
+const grTabs = (ts, f) => `<div class="k-segc gr-tabs" style="grid-template-columns:repeat(${ts.length},1fr)" role="tablist" aria-label="表示">${ts.map((t, j) => `<button role="tab" aria-selected="${f === j}" data-act="grFlip" data-i="${j}"><span>${esc(t)}</span></button>`).join('')}</div>`;
+const grMv = (c, [w, p]) => `<span${w.length > 13 ? ' class="sm"' : ''}>${esc(w)}</span><span class="sr-only" lang="ja">、${esc(c.axis[p])}</span>`;   // where it is, said too
+const GR_CARD = {
+  ask: (c, st) => `<div class="choices">${c.opts.map((o, j) => st == null ? `<button class="choice" data-act="grAsk" data-i="${j}"><span class="key">${j + 1}</span><span class="ctext"><em lang="${jaEn(o)}">${esc(o)}</em></span></button>` : kcOpt(o, c.opts[c.ans], c.opts[st], '')).join('')}</div>${st == null ? '' : `<p class="gr-say">${esc(st === c.ans ? c.ok : c.ng)}</p>`}`,
+  ex: c => `<div class="gr-e">${c.ex.map(e => `<div><p lang="en">${grRich(e[0])}</p><small>${esc(e[1])}</small></div>`).join('')}</div>`,
+  line: (c, f = 0) => `${grTabs(c.tabs, f)}<div class="gr-pic">${c.rows.map((r, k) => `<div class="gr-row"><b>${esc(r[0])}</b><div class="gr-tr">${[0, 1, 2].map(p => `<i style="left:${(p + .5) * 33.33}%"></i>`).join('')}<span class="gr-mv${f ? ' if' : ''}" lang="en" data-k="${k}" style="left:${r[1 + f][1] * 33.33}%">${grMv(c, r[1 + f])}</span></div></div>`).join('')}<div class="gr-ax">${c.axis.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`,
+  time: (c, f = 0) => { const x = c.items[f], at = p => 3 + p * .94; return `${grTabs(c.items.map(t => t.tab), f)}<div class="gr-pic"><p class="gr-ts" lang="en">${grRich(x.s)}<small lang="ja">${esc(x.ja)}</small></p><div class="gr-tm" aria-hidden="true"><span class="l"></span><span class="now" style="left:${at(60)}%"></span><span class="old">昔</span><span class="fut">先</span>${x.marks.map(m => m[0] === 'bar' ? `<span class="b" style="left:${at(m[1])}%;width:${(m[2] - m[1]) * .94}%"></span>` : m.slice(1).map(p => `<span class="d" style="left:${at(p)}%"></span>`).join('')).join('')}</div></div>`; },
+  block: c => `<div class="gr-pic">${c.rows.map(r => `<div class="gr-row"><div class="gr-bk">${r.parts.map(p => `<span class="${p[2] ? 'h' : ''}${p[0] === '_' ? ' v' : ''}"><em lang="en">${p[0] === '_' ? '&nbsp;' : esc(p[0])}</em>${esc(p[1])}</span>`).join('')}</div><small class="gr-cj">${esc(r.ja)}</small></div>`).join('')}</div>`,
+  table: c => `<table class="gr-tb"><thead><tr>${c.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r => `<tr>${r.map(x => `<td${/^[\x20-\x7e<>/]+$/.test(x) ? ' lang="en"' : ''}>${grRich(x.replace(/ ~/g, '\u00a0~')).replace(/[a-z]+(-[a-z]+)+/gi, '<span class="nw">$&</span>')}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
+  tap: (c, st) => { const ok = c.ans.includes(st), done = ok || st === '?'; return `<p class="gr-tapw" lang="en">${c.s.split(' ').map(w => { const z = w.replace(/[.,?!;:"]/g, ''); return `<button data-act="grTap" data-w="${esc(z)}"${done && c.ans.includes(z) ? ' class="y"' : st === z ? ' class="n"' : ''}>${esc(w)}</button>`; }).join(' ')}</p><small class="gr-cj">${esc(c.ja)}</small><p class="gr-say">${done ? esc(c.ok) : st ? esc(c.hint?.[st] || c.ng) : ''}</p>`; },
+  end: c => `<p class="gr-keep" lang="en">${grRich(c.s)}</p><p class="gr-say">${esc(c.ja)}</p><dl class="gr-nm">${c.names.map(a => `<div><dt>${esc(a[0])}</dt><dd>${esc(a[1])}</dd></div>`).join('')}</dl>`};
+/* the last card, after the written ones: every point of the 節, its explanation folded (a lecture teaches the choice they share, not each of them) */
+GR_CARD.all = () => `<div class="gr-all2">${GR.l.p.map(p => { const b = grB(p); return `<details><summary><span><b>${esc(grP(p)[0])}</b><small lang="${jaEn(grP(p)[1])}">${esc(grP(p)[1])}</small></span>${QI.chev}</summary><p>${esc(b.core)}</p>${kcSim(b.near)}</details>`; }).join('')}</div>`;
+const grFree = (c, st) => c.k === 'ask' ? st != null : c.k === 'tap' ? c.ans.includes(st) || st === '?' : true;
+function grCard(top){
+  const {l, C, i} = GR, c = C[i], n = C.length, st = GR.st[i], free = grFree(c, st);
+  if (c.k === 'end' && grE(l.id).l == null) grPut(l.id, {l: dayIdx()});
+  const q = l.p.filter(p => !grGot(p)).length || l.p.length, next = i < n - 1 ? ['grCNext', '次へ'] : GR.back?.v === 'q' ? ['grX', '問題にもどる'] : ['grSet', `${q}問とく`];
+  kcDraw(`${grTop(grCount(i + 1, n, '枚'), true)}${kcSegs(C.map((_, j) => j < i ? 'an' : j === i ? 'now' : ''))}<div class="gr-lec${i ? '' : ' first'}">${i ? '' : `<p class="gr-from">${esc(grUN(l.u))}の講義</p><p class="gr-lt">${esc(l.t)}</p>`}<h2>${esc(c.h)}</h2>${c.p ? `<p class="p">${grRich(c.p)}</p>` : ''}${GR_CARD[c.ex ? 'ex' : c.k](c, st)}</div>
+    <div class="kc-go">${c.k === 'tap' && !free && GR.tries > 1 ? '<button class="kc-prev" data-act="grGive">答えを見る</button>' : ''}<div class="gr-two${i ? '' : ' one'}">${i ? '<button class="btn btn-ghost" data-act="grCPrev">もどる</button>' : ''}<button class="btn btn-primary" data-act="${next[0]}" data-id="${l.id}"${free ? '' : ' disabled'}>${next[1]}</button></div></div>`, 'gr-lecw', top);
+}
+function grFlip(j){
+  const c = GR?.C?.[GR.i]; if (!c) return; GR.st[GR.i] = j; haptic(true); if (c.k !== 'line') { grCard(false); return $('.gr-tabs [aria-selected=true]')?.focus({preventScroll: true}); }
+  $a('.gr-tabs button').forEach((b, k) => b.setAttribute('aria-selected', k === j));   // the words slide: not drawn again
+  $a('.gr-mv').forEach(m => { const r = c.rows[+m.dataset.k][1 + j]; m.style.left = `${r[1] * 33.33}%`; m.innerHTML = grMv(c, r); m.classList.toggle('if', !!j); });
+}
+function grMove(d){ const i = GR?.v === 'lec' ? GR.i + d : -1; if (i < 0 || i >= GR.C.length) return; kcHold(); GR.i = i; GR.tries = 0; grCard(true); srSay(GR.C[i].h); }
+/* what was wrong in this run, each point in its next question */
+function grAgain(){ if (GR?.v !== 'end' || performance.now() < GR.lock) return; const {l, kind} = GR, ps = [...new Set(GR.Q.filter(a => !grOK(a)).map(a => a.p))]; if (ps.length) { const {Q, b, rev} = GR; GR.redo = true; grRun(ps.map(p => grTurn(p, Q)), {kind: kind === 'set' ? 'set' : 'again', l, b, rev: rev || kind === 'rev'}); } }
+function grRep(){
+  const a = GR?.v === 'q' && GR.Q[GR.i], w = a ? `${a.p} 問${a.i + 1}（${grP(a.p)[0]}）` : GR?.v === 'lec' ? `講義 ${GR.l.id}「${GR.l.t}」${GR.i + 1}枚目` : '';
+  if (w) window.open(REP_FORM + encodeURIComponent(`【文法の報告】\n場所：${w}\n\nくわしく：\n`), '_blank');
+}
+const grHomeRow = () => { const n = grDue().length; return n ? `<div class="k-fr-homew"><button class="k-fr-home" data-act="grRevGo"><span class="rk">${n}<small>個</small></span><span class="t"><span class="m">文法</span><span class="s">覚えたポイントを復習する</span></span>${K_ICO.chev}</button></div>` : ''; };
+/* ten at most out of these, with their units read first */
+const grTen = (a, kind, b = '') => { const x = shuffle(a).slice(0, 10); if (x.length) grWith(grUs(x.map(y => y[0])), () => grGo(() => grRun(x, {kind, b}))); };
+const GR_ACT = {
+  grBook: t => { SCROLL.gramTop = scrollY; route.gbook = t.dataset.id; route.gtab = 'unit'; render(); scrollTo(0, 0); ga('gram_book', {id: t.dataset.id}); }, grBack: () => { const out = route.gbook === 'map' && route.gmfrom; route.gbook = null; route.gmfrom = false; if (out) return ACT.kcPageBack(); render(); scrollTo(0, SCROLL.gramTop || 0); },
+  grTab: t => { const y = dtabsY(), at = scrollY; route.gtab = t.dataset.t; render(); scrollTo(0, Math.min(at, y)); },
+  grClear: () => { const i = $('#gq'); i.value = ''; grSearch(); i.focus(); },
+  grPage: () => { closeSheet(); SCROLL[route.tab] = scrollY; route.pfrom = studyAt() ? null : route.tab; route.tab = route.side = 'gram'; route.gbook = null; route.gq = ''; render(); scrollTo(0, 0); ga('gram_page'); },
+  grUnit: t => grUnit(t.dataset.id, t.dataset.miss), grPSheet: t => grPSheet(t.dataset.id), grLec: t => { if (GR?.v !== 'end' || performance.now() >= GR.lock) grLec(t.dataset.id); }, grSet: t => { if (GR?.v !== 'end' || performance.now() >= GR.lock) grSet(t.dataset.id); },
+  grPGo: t => { const p = t.dataset.id; grWith(grUs([p]), () => grGo(() => grRun(grB(p).q.map((_, i) => [p, i]), {kind: 'pt'}))); },
+  grUMix: t => { const [u, b] = t.dataset.id.split('.'); grWith([u], () => grGo(() => grRun(grPick(grUInfo(GR_U.get(u), b).ps, 10, '', 99), {kind: 'unit'}))); },
+  grMix: t => grMix(t.dataset.id), grMixOn: () => grResume(), grMixGo: () => { if (GR?.v !== 'end' || performance.now() >= GR.lock) grMixGo(); },
+  grOpt: t => { const k = t.dataset.k, v = /[nt]/.test(k) ? +t.dataset.v : t.dataset.v; setSetting('grMix', {...grMixO(), [k]: v}); for (const b of t.parentElement.children) { b.setAttribute('aria-checked', b === t); } $('#grmixgo').innerHTML = grMixB(); haptic(true); },
+  grRevGo: t => grTen(grDue().filter(p => !GRB[t.dataset.id] || GR_PL.get(p).lv === t.dataset.id).map(p => grTurn(p)), 'rev', t.dataset.id), grMissGo: () => grTen(grMiss(), 'miss'), grMap: () => { SCROLL.gramTop = scrollY; route.gbook = 'map'; route.gmfrom = false; render(); scrollTo(0, 0); ga('gram_map'); },
+  grMapGo: () => { closeSheet(); SCROLL[route.tab] = scrollY; route.pfrom = route.tab; route.gmfrom = true; route.tab = route.side = 'gram'; route.gbook = 'map'; route.gq = ''; SCROLL.gramTop = 0; render(); scrollTo(0, 0); ga('gram_map', {from: route.pfrom}); }, grMapB: t => { const y = dtabsY(), at = scrollY; route.gmb = t.dataset.id; render(); scrollTo(0, Math.min(at, y)); }, grStarGo: () => grTen(grStars().map(p => grTurn(p)), 'star'),
+  grStar: t => { const id = t.dataset.id, on = !grE(id).s; grStarSet(id, on); if ($('#screen').hidden && route.tab === 'gram') render(); $a('.gr-star').forEach(b => { if (b.dataset.id === id) b.setAttribute('aria-pressed', on); }); haptic(true); toast(on ? '印をつけた' : '印をはずした'); },
+  grX: () => grX(), grRep: () => grRep(), grNext: () => grNext(), grGrade: () => grGrade(), grAgain: () => grAgain(), grPrev: () => { if (GR?.T === 1 && GR.i) { GR.i--; kcHold(); grQ(true); srSay(`${GR.i + 1}問目`); } }, grFwd: () => { if (GR?.T === 1 && GR.i + 1 < GR.Q.length) { GR.i++; kcHold(); grQ(true); srSay(`${GR.i + 1}問目`); } },
+  grPick: t => { const a = grCur(), i = +t.dataset.i; if (a) grAns(a.q.t === 'fill' ? a.o[i] : i); }, grNo: () => grAns(''),
+  grAdd: t => grWord(a => { const i = +t.dataset.i; if (!a.w.includes(i)) a.w.push(i); }), grOff: t => grWord(a => { a.w = a.w.filter(k => k !== +t.dataset.i); }), grUndo: () => grWord(a => a.w.pop()),
+  grOrd: () => { const a = grCur(); if (a?.q.t === 'order' && a.w.length === a.o.length) grAns(a.w.map(k => a.o[k]).join(' ')); },
+  grSeeNg: () => { if (GR?.v !== 'end' || performance.now() < GR.lock) return; GR.y = 0; GR.i = -1; GR.i = grNg(); GR.v = 'q'; GR.see = GR.ng = GR.read = true; kcHold(); grQ(true); },
+  grSee: t => { if (GR?.v !== 'end' || performance.now() < GR.lock) return; GR.y = $('#screen').scrollTop; GR.i = +t.dataset.i; GR.v = 'q'; GR.see = true; kcHold(); grQ(true); },
+  grAsk: t => { if (GR?.v !== 'lec' || GR.st[GR.i] != null) return; const j = +t.dataset.i, c = GR.C[GR.i]; GR.st[GR.i] = j; haptic(j === c.ans); grCard(false); srSay(j === c.ans ? c.ok : c.ng); },
+  grFlip: t => grFlip(+t.dataset.i), grGive: () => { const c = GR.C[GR.i]; GR.st[GR.i] = '?'; grCard(false); srSay(`${c.ans[0]}。${c.ok}`); $('.gr-two .btn-primary')?.focus({preventScroll: true}); },
+  grTap: t => { const c = GR?.C?.[GR.i]; if (!c || grFree(c, GR.st[GR.i])) return; const w = t.dataset.w, ok = c.ans.includes(w); GR.st[GR.i] = w; if (!ok) GR.tries = (GR.tries || 0) + 1; haptic(ok); grCard(false); srSay(ok ? c.ok : c.hint?.[w] || c.ng); (ok ? $('.gr-two .btn-primary') : $a('[data-act=grTap]').find(b => b.dataset.w === w))?.focus({preventScroll: true}); },
+  grCNext: () => grMove(1), grCPrev: () => grMove(-1),
+};
+function grKeyDown(e){   // 1–4 (並べかえ: the words left, from the left), 0, Enter, Backspace, Esc, ← →
+  if (e.key === 'Escape') return e.repeat ? undefined : grX();
+  const tab = e.target.closest?.('.gr-tabs [role=tab]'); if (tab && /^Arrow(Left|Right)$/.test(e.key)) { const b = tab[e.key === 'ArrowLeft' ? 'previousElementSibling' : 'nextElementSibling']; e.preventDefault(); if (b) { const i = +b.dataset.i; grFlip(i); $a('.gr-tabs [role=tab]')[i]?.focus({preventScroll: true}); } return; }
+  if (e.repeat || e.target.closest?.('button,summary,a') && (e.key === 'Enter' || e.key === ' ')) return;
+  const go = s => { const b = $('#screen').querySelector(s); if (b && !b.disabled) { e.preventDefault(); b.click(); } }, i = /^[1-4]$/.test(e.key) ? e.key - 1 : -1;
+  if (e.target.matches?.('.gr-er[role=button]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return e.target.click(); }
+  if (GR.v === 'lec') { if (e.key === 'ArrowRight' || e.key === 'Enter') go('.gr-two .btn-primary'); else if (e.key === 'ArrowLeft') go('[data-act=grCPrev]'); else if (i >= 0) go(`[data-act=grAsk][data-i="${i}"],[data-act=grFlip][data-i="${i}"]`); }
+  else if (e.key === 'Enter') go('.kc-go .btn-primary');
+  else if (GR.v === 'q') { const bank = $a('.gr-bank .gr-w:not(.off)'); if (bank.length && /^[1-9]$/.test(e.key)) { e.preventDefault(); bank[e.key - 1]?.click(); } else if (i >= 0) go(`[data-act=grPick][data-i="${i}"]`); else if (e.key === '0') go('[data-act=grNo]'); else if (e.key === 'Backspace') go('[data-act=grUndo]'); }
 }
 
 /* ---------- custom decks ---------- */
@@ -11269,7 +11808,7 @@ function dictSheet(k, keep = false){
   const places = new Map();
   for (const x of [...e.heads, ...e.ders, ...e.own]) { const d = deckById(x.deck); if (d && !places.has(d.id)) places.set(d.id, {d, sub: dictPlace(x)}); }
   for (const id of e.mine) { const d = deckById(id); if (d && !places.has(id)) places.set(id, {d, sub: 'この単語が入っています'}); }
-  const plHTML = places.size ? `<div class="dplaces"><div class="fam-h">載っている単語帳</div>${[...places.values()].map(({d, sub}) => `<button class="dplace" data-act="dictDeck" data-id="${esc(d.id)}" data-w="${esc(e.w)}">${bookCover(d, 'mini', {paper: false})}<span><b>${esc(d.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${I.right}</button>`).join('')}</div>` : '';
+  const plHTML = places.size && !GR ? `<div class="dplaces"><div class="fam-h">載っている単語帳</div>${[...places.values()].map(({d, sub}) => `<button class="dplace" data-act="dictDeck" data-id="${esc(d.id)}" data-w="${esc(e.w)}">${bookCover(d, 'mini', {paper: false})}<span><b>${esc(d.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${I.right}</button>`).join('')}</div>` : '';
   const inMine = dictInMine(e), canAdd = !!inMine || !!(e.heads.length || e.ders.length) || !e.own.length;   // a word only in another deck of yours is in your decks already
   const btns = (canAdd ? `<button class="btn ${inMine ? 'btn-ghost' : 'btn-primary'} add" data-act="dictAdd" data-k="${esc(k)}">${inMine ? '単語帳から外す' : `${I.plus}自分の単語帳に追加`}</button>` : '')
     + (c ? `<button class="btn ${wk ? 'btn-weak' : 'btn-ghost'}" data-act="dictWeak" data-k="${esc(k)}">${wk ? '苦手から外す' : '苦手に入れる'}</button>` : '');
@@ -12178,8 +12717,9 @@ const ACT = {
   // a tab comes back as it was left (the deck page with its filter, search and scroll); the tab you are on, tapped again, goes to the top
   // (for 単語帳: back to the list, as does すべて見る)
   tab: t => { const bar = !!t.classList?.contains('tab'), to = t.dataset.tab !== 'study' ? t.dataset.tab : studyAt() ? route.tab : route.side || 'decks', same = to === route.tab; if (to === 'friends') grpLoad().then(grpPend); if (same) route.fr = null;
-    SCROLL[route.tab] = same ? 0 : scrollY; route.from = route.pfrom = null; if (to === 'decks' || to === 'prac') route.side = to;   // 学習: the side it was left on
+    SCROLL[route.tab] = same ? 0 : scrollY; route.from = route.pfrom = null; if (to === 'decks' || to === 'prac' || to === 'gram') route.side = to;   // 学習: the side it was left on
     if (to === 'prac') SCROLL.prac = 0;
+    if (to === 'gram' && (same || !bar)) { route.gbook = null; route.gq = ''; SCROLL.gram = 0; }
     if (to === 'decks' && (same || !bar)) { if (route.scan) { scanState().stop?.(); route.scan = false; } PEEK.clear(); route.deck = null; SCROLL.decks = 0; if (!same) route.dq = ''; }   // the home's 単語帳を選ぶ / 切りかえ: the shelves, not a search left there
     route.tab = to; render(); scrollTo(0, SCROLL[to] || 0); },
   openDeck: t => { if (route.tab !== 'decks') SCROLL[route.tab] = scrollY; PEEK.clear(); route.tab = route.side = 'decks'; route.deck = t.dataset.id; route.scan = false; route.from = null; route.filter = 'all'; route.cat = ''; route.q = ''; route.limit = 150; route.sec = null; route.dtab = 'path'; render(); scrollTo(0,0); },
@@ -12514,16 +13054,17 @@ const ACT = {
       for (const deck of Object.keys(S.notes)) markDirty('note_'+deck);
       if (S.ach) markDirty('ach'); achGrant(true);   // a backup from before 実績 (or before a badge was added): what it reaches, quietly
       if (S.dojo) markDirty('dojo');
+      grKeep(null); if (S.gram) { for (const x of Object.values(S.gram)) if (x && typeof x === 'object') { x.u = x.z = now; if (x.su) x.su = now; } markDirty('gram'); }
       KC_MID = KC_TST = null; KC_LA = {}; if (S.kaiwa) { for (const x of Object.values(S.kaiwa)) if (x && typeof x === 'object') x.u = x.z = now; markDirty('kaiwa'); }
       markDirty('meta', true); invalidateDecks(); saveNow(); closeSheet(); render(); toast('バックアップから戻しました');
     } catch(e) { $('#rinfo').innerHTML = '<span style="color:var(--again-t)">このアプリのバックアップとして読み取れませんでした。</span>'; }
   },
   resetSheet: () => openSheet(`<div class="sheet-h"><h3>学習記録をリセット</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
-    <div class="k-confirm"><p class="t">すべての単語の学習記録と、毎日の記録が消える</p><p class="s">覚えた単語、会話問題の記録、連続日数も消える。自作の単語帳と設定は残る</p><p class="s">元に戻せないので、先にバックアップをとると安心</p></div>
+    <div class="k-confirm"><p class="t">すべての単語の学習記録と、毎日の記録が消える</p><p class="s">覚えた単語、会話問題と文法の記録、連続日数も消える。自作の単語帳と設定は残る</p><p class="s">元に戻せないので、先にバックアップをとると安心</p></div>
     <button class="btn btn-danger btn-block" data-act="resetGo">リセットする</button><button class="btn btn-ghost btn-block" data-act="backup">バックアップをとる</button><button class="btn btn-ghost btn-block" data-act="closeSheet">やめる</button>`),
   resetGo: () => { const now = Date.now();
     for (const deck of Object.keys(S.prog)) { for (const k of Object.keys(S.prog[deck])) S.prog[deck][k] = {st:0, last:now}; markDirty('prog_'+deck); }
-    S.daily = {}; S.ach = {}; S.dojo = {}; KC_MID = KC_TST = null; KC_LA = {}; for (const k of Object.keys(S.kaiwa || {})) S.kaiwa[k] = {u: now, z: now}; S.settings.upd = now; markDirty('meta', true); markDirty('ach', true); markDirty('dojo', true); markDirty('kaiwa', true); saveNow(); closeSheet(); render(); toast('リセットしました'); },
+    S.daily = {}; S.ach = {}; S.dojo = {}; KC_MID = KC_TST = null; KC_LA = {}; for (const k of Object.keys(S.kaiwa || {})) S.kaiwa[k] = {u: now, z: now}; grKeep(null); for (const k of Object.keys(S.gram || {})) S.gram[k] = {u: now, z: now}; markDirty('gram', true); S.settings.upd = now; markDirty('meta', true); markDirty('ach', true); markDirty('dojo', true); markDirty('kaiwa', true); saveNow(); closeSheet(); render(); toast('リセットしました'); },
 };
 document.addEventListener('click', e => {
   // a settings row flips its switch wherever it is tapped, as in the iPhone's Settings
@@ -12548,6 +13089,7 @@ document.addEventListener('keydown', e => {
   if (sheetOpen()) { if (e.key === 'Escape') closeSheet(); return; }
   if ($('#screen').hidden) return;
   if (KC) return kcKeyDown(e);
+  if (GR) return grKeyDown(e);
   if (DJ && !DJ.done) { if (e.key === 'Escape') djQuitAsk(); else if (/^[1-4]$/.test(e.key)) djAnswer(+e.key - 1); else if (e.key === '0') djAnswer(-1); return; }
   if (Q && !Q.done) {
     const it = Q.cur; const inInput = e.target.id === 'spellin' || e.target.id === 'retypein';
@@ -12589,6 +13131,7 @@ document.addEventListener('input', e => {
 Object.assign(ACT, SCAN_ACT);
 Object.assign(ACT, WT_ACT);
 Object.assign(ACT, KC_ACT);
+Object.assign(ACT, GR_ACT);
 document.addEventListener('change', e => {
   if (e.target.id === 'scanfile' || e.target.id === 'scanmore' || e.target.id === 'scancam') { const fs = [...(e.target.files || [])]; e.target.value = ''; if (fs.length) scanPhoto(fs, e.target.id === 'scanmore'); return; }
   if (e.target.id === 'dkind') { const p = $('.k-dev-promo'); if (p) p.hidden = e.target.value !== 'promo'; }
