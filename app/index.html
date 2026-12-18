@@ -4379,6 +4379,9 @@ function dayCap(){
 }
 const revLeft = () => Math.max(0, Math.min(S.settings.maxRev || 9999, dayCap()) - revDone(todayStat()));
 function newLeftToday(){ dayCap(); return todayStat().aw ? 0 : Math.max(0, S.settings.newPerDay - (todayStat().nw||0)); }
+/* 休み明けの日 (aw) keeps new words out of the goal, not out of reach: how many of the day's usual number can still be
+   learned, for 「新しい単語もやる」 on the home and the results (0 on any other day) */
+const newHeld = c => todayStat().aw && !c.newToday ? Math.min(c.fresh + c.queued + c.dnew, Math.max(0, S.settings.newPerDay - (todayStat().nw || 0))) : 0;
 function counts(ids=activeIds(), only){
   const P = pools(ids, only);
   const newLeft = newLeftToday();
@@ -6955,7 +6958,7 @@ function viewHome(){
   const nRecent = drillCards('recent', act).length, many = drillCards('many', act), nMany = many.length, nToday = todayCards(act).length, nMiss = nMany || drillCards('many', act, 1).length;
   const nWk = many.filter(c => prog(c).wk).length;   // put into 苦手 from the 辞書 (shown on day 1 too)
   const nd = act.length ? nextDeck(act, c) : null, heavy = total ? backlog(c, td) : '';
-  const moreNew = c.fresh + c.queued + c.dnew, hit = stk.done, done = (td.rn || 0) + (td.nw || 0);
+  const moreNew = c.fresh + c.queued + c.dnew, held = newHeld(c), hit = stk.done, done = (td.rn || 0) + (td.nw || 0);
   if (TUT?.on && !TUT.d2 && today === TUT.d0 + 1 && tutOn()) { TUT.d2 = Date.now(); tutSave(); }   // a new learner came back on day 2 (kept for later)
   const tk = homeTip(c, act), db = tk === 'blk1' ? doneBlock(act) : null;   // めくるの一言 on the home, if any
   const day1 = !c.dueAll && !daysBefore(today);   // nothing studied before today: reviews start tomorrow
@@ -6981,7 +6984,7 @@ function viewHome(){
   const tr = act.length && hasProgress() ? revPlan(fcDays(), c.due) : null;
   const title = !act.length ? `<p class="k-hero-title"><span class="big">単語帳を選ぼう</span></p><p class="k-hero-sub">使う単語帳を選ぶと、今日の復習と新しい単語がここに出る</p>`
     : total ? `<p class="k-hero-title"><span class="pre">のこり</span><span class="n">${total}</span><span class="unit">語</span></p><p class="k-hero-sub">あと${aboutMin(total)}</p>
-      ${hit ? '' : `<p class="k-hero-sub k-hero-streak">${K_ICO.flame}<span>${kPhrases(streakNext(stk))}</span></p>`}${heavy && c.dueAll > c.due && !tr?.rest ? `<p class="k-hero-sub">${kPhrases(td.aw ? '休み明けは復習だけでOK。' : '多い日は今日の分だけでOK。')}${kPhrases('残りは明日から少しずつ出すよ')}</p>` : ''}`
+      ${hit ? '' : `<p class="k-hero-sub k-hero-streak">${K_ICO.flame}<span>${kPhrases(streakNext(stk))}</span></p>`}${td.aw && c.due ? `<p class="k-hero-sub">${kPhrases('休み明けは、復習だけでOK')}</p>` : heavy && c.dueAll > c.due && !tr?.rest ? `<p class="k-hero-sub">${kPhrases('多い日は今日の分だけでOK。')}${kPhrases('残りは明日から少しずつ出すよ')}</p>` : ''}`
     : `<p class="k-hero-title">${done ? `<span class="n">${done}</span><span class="unit">語</span><span class="post">クリア</span>` : '<span class="big">今日の分はクリア</span>'}</p>`;
   // today's road: 済み, 復習, 新しい in the same proportions as their labels (a label never narrower than its text)
   const segs = [['done', done, `済み${done}語`], ['rev', c.due, `復習${c.due}語`], ['new', c.newToday, `新しい${c.newToday}語`]].filter(x => x[1] > 0);
@@ -6995,7 +6998,8 @@ function viewHome(){
   // the next thing after the main one, as a quiet button: today's おさらい (the goal's reviews already carry it)
   // and, once the day's reviews are done but more are due (past the day's limit), 復習を続ける under 新しい単語を覚える
   const subAct = (act.length && sdWait && go && !/review|check/.test(go.kind) ? `<button class="k-sub-act" data-act="studyCheck"><span>今日のおさらい ${sdWait}語</span><span class="r">${aboutMin(Math.min(10, sdWait))}${K_ICO.chev}</span></button>` : '')
-    + (go?.kind === 'new' && !c.due && c.dueAll ? `<button class="k-sub-act" data-act="studyReview" data-more="1"><span>復習を続ける（のこり${nLoc(c.dueAll)}語）</span><span class="r">${aboutMin(setN(c.dueAll))}${K_ICO.chev}</span></button>` : '');
+    + (go?.kind === 'new' && !c.due && c.dueAll ? `<button class="k-sub-act" data-act="studyReview" data-more="1"><span>復習を続ける（のこり${nLoc(c.dueAll)}語）</span><span class="r">${aboutMin(setN(c.dueAll))}${K_ICO.chev}</span></button>` : '')
+    + (held && go && /review|more$|check/.test(go.kind) ? `<button class="k-sub-act" data-act="goNew"><span>新しい単語もやる（${held}語）</span><span class="r">${aboutMin(held)}${K_ICO.chev}</span></button>` : '');
   const hero = `<section class="k-first"><article class="k-hero${heroCls}" aria-label="今日の学習"><div class="k-hero-top">${heroCovers(covers)}<div class="k-hero-txt">${title}</div></div>
     ${seg}<div class="k-hero-act">${play}${act.length ? `<button class="k-more" data-act="homeMore" aria-label="ほかのやり方">${K_ICO.more}</button>` : ''}</div>${subAct}</article>${!tr ? '' : `<button class="k-tmr" data-act="goFc"><span>明日の復習</span><b>${tr.tmr ? `<span class="num">${nLoc(tr.tmr)}</span>語` : 'なし'}</b>${K_ICO.chev}</button>`}</section>`;
   // 使っている単語帳: the deck new words come from now says when it is round once (変える: 1日の新しい単語), a later one can be
@@ -10412,15 +10416,16 @@ function renderResults(){
   const sub = (act, label, k, x = {}) => ({act, label, k, ...x});
   const fromSet = cs => { const by = new Map(); for (const c of cs) { const id = c.deck || c.parent?.deck; by.set(id, (by.get(id) || 0) + 1); } return [...by].sort((a, b) => b[1] - a[1]).map(([id]) => deckById(id)).filter(Boolean); };
   const revTail = k => `、復習はのこり${k}語`;
+  const held = newHeld(more), heldSub = held ? [sub('goNew', `新しい単語もやる（${held}語）`, held)] : [];   // 休み明け: new words are not in the goal, but one tap away
   const nextBtn = () => {
     if (hasMore && goOn) return {main: go('studyReview', '復習の続きをやる', 'more', setN(revMore), revTail(revMore), {more: 1}), subs: [sub('goNew', `新しい単語へ ${setN(more.newToday)}問`, setN(more.newToday))]};
     if (hasMore) return {main: more.due ? go('studyReview', reviewed ? '復習の続きをやる' : '復習をはじめる', 'review', nextN, before.done ? `、今日あと${rem}問` : !streakInfo().done ? `、終えると連続${before.n + 1}日` : revTail(more.due))
         : go('goNew', '新しい単語へ', 'new', nextN, before.done ? `、今日あと${rem}問` : !streakInfo().done ? `、終えると連続${before.n + 1}日` : ''),
-      subs: revMore ? [sub('studyReview', `復習を続ける（のこり${revMore}語）`, setN(revMore), {more: 1})] : []};
+      subs: revMore ? [sub('studyReview', `復習を続ける（のこり${revMore}語）`, setN(revMore), {more: 1})] : more.due ? heldSub : []};
     // the goal reached: reviews still left come first (the next deck below them), then the next deck, then more new words
     const ndGo = nd && {act: 'nextDeck', id: nd.to.id, main: `${bookName(nd.to)}もはじめる`, decks: [nd.to], k: setN(S.settings.setSize),
       lines: [`${bookName(nd.to)}の最初から${setN(S.settings.setSize)}語`, nd.left ? `${bookName(nd.from)}の新しい単語は、のこり${nd.left}語` : `${bookName(nd.from)}は、ひととおり学習した`]};
-    if (more.dueAll) return {main: go('studyMore', '復習の続きをやる', 'more', setN(more.dueAll), revTail(more.dueAll)), subs: nd ? [sub('nextDeck', `${bookName(nd.to)}もはじめる`, setN(S.settings.setSize), {id: nd.to.id})] : []};
+    if (more.dueAll) return {main: go('studyMore', '復習の続きをやる', 'more', setN(more.dueAll), revTail(more.dueAll)), subs: nd ? [sub('nextDeck', `${bookName(nd.to)}もはじめる`, setN(S.settings.setSize), {id: nd.to.id})] : heldSub};
     if (nd) return {main: ndGo, subs: []};
     if (more.fresh + more.queued + more.dnew) return {main: go('studyMore', 'もっと覚える', 'moreNew', S.settings.setSize), subs: []};
     return {main: null, subs: []};
