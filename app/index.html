@@ -355,7 +355,7 @@ p{margin:0}
 .bs-q{margin:4px 0 -6px;font-size:13.5px;font-weight:700;color:var(--muted)}
 .chs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ch{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 6px;min-height:62px;padding:9px 12px;border-radius:14px;background:var(--surface-2);border:1.5px solid var(--line);text-align:left}
-.ch > span{min-width:0;font-size:15px;font-weight:700;line-height:1.35;white-space:nowrap}
+.ch > span{min-width:0;font-size:15px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}   /* a narrow tile (320, 文字「大きめ」): the label wraps at its <wbr>, never under the number */
 .ch > small{grid-column:1 / -1;font-size:12px;color:var(--muted);line-height:1.35}
 .ch > b{font-size:22px;line-height:1;white-space:nowrap}
 .ch > b small{margin-left:1px;font-size:12px;color:var(--muted)}
@@ -364,7 +364,7 @@ p{margin:0}
 .ch.weak:not([aria-checked="true"]):not([disabled]) > b{color:var(--hard-t)}
 .ch[disabled]{opacity:.5}
 .ch[disabled] > b{color:var(--muted)}
-.chs.repw{grid-template-columns:1fr;margin-bottom:6px} .chs.repw .ch{min-height:0} .chs.repw .ch > span{white-space:normal;overflow-wrap:anywhere}
+.chs.repw{grid-template-columns:1fr;margin-bottom:6px} .chs.repw .ch{min-height:0} .chs.repw .ch > span{white-space:normal;word-break:normal;overflow-wrap:anywhere}
 .bs-list{display:flex;align-items:center;justify-content:center;gap:2px;min-height:44px;margin-top:-6px}
 .bs-list .ico{width:16px;height:16px}
 /* 320–360px: smaller covers, the choices' numbers and tiles a little tighter */
@@ -1046,7 +1046,8 @@ input[type=range]{accent-color:var(--accent);width:130px}
 .sheet-in{max-width:560px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:10px 22px;display:flex;flex-direction:column;gap:14px}
 .grab{width:40px;height:4px;border-radius:2px;background:var(--line);align-self:center}
 .sheet-h{display:flex;align-items:center;gap:8px}
-.sheet-h h3{font-size:18px;flex:1}
+.sheet-h h3{font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
+.sheet-h .iconbtn{flex:none}
 .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kv div{background:var(--surface-2);border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;min-width:0}
 .kv span{font-size:12px;color:var(--muted);font-weight:700}
@@ -1067,7 +1068,8 @@ input[type=range]{accent-color:var(--accent);width:130px}
 #sheetroot:has(#acctask) ~ #toastroot .toast{top:calc(8px + env(safe-area-inset-top,0px));bottom:auto}   /* off the question's buttons */
 .toast-btn{min-height:44px;margin:-10px -16px -10px 0;padding:0 14px;border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--bg) 16%,transparent)}
 .toast{animation-name:toastin;width:max-content}   /* its own width, centred (left:50% alone would cap it at half the screen) */
-.toast>span{white-space:pre-line}   /* a line break in the message is kept */
+.toast>span{min-width:0;white-space:pre-line;overflow-wrap:anywhere}   /* a line break in the message is kept; a long name wraps */
+.toast-btn{flex:none}
 @keyframes toastin{from{transform:translate(-50%,6px);opacity:.4}}
 @keyframes fade{from{opacity:0}}
 @keyframes up{from{transform:translateY(30px);opacity:.5}}
@@ -1420,6 +1422,7 @@ html{touch-action:manipulation}
 .dgrp + .dgrp{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .dgrp-h{display:flex;flex-wrap:wrap;gap:2px 12px;padding:0 8px;font-size:12px;font-weight:700;color:var(--muted)}
 .dgrp-h i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px;background:var(--cv)}
+.dgrp-h .dgl{min-width:0;overflow-wrap:anywhere}   /* one's own deck: a long name wraps */
 .dgrp .senses{margin-top:4px}
 .dplaces{display:flex;flex-direction:column;gap:6px}
 .dplace{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 10px 7px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left}
@@ -2210,10 +2213,10 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area
 .fb.v2 .f-row.fam{display:grid;align-items:start;gap:0 8px;margin:0;padding:0}
 .fb.v2 .f-row.fam .f-k{padding-top:15px}
 .fb.v2 .fchips{display:flex;flex-direction:column;gap:0}
-.fb.v2 .fchip{display:flex;align-items:center;gap:7px;width:100%;min-height:48px;padding:0;border:0;border-radius:0;background:none;text-align:left}
+.fb.v2 .fchip{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px;width:100%;min-width:0;min-height:48px;padding:0;border:0;border-radius:0;background:none;text-align:left}   /* narrow: 意味と例文 goes under, on the right */
 .fb.v2 .fchip + .fchip{border-top:1px solid var(--hair)}
 .fb.v2 .fchip::after{content:none}
-.fb.v2 .fchip b.en{font-family:var(--f-en);font-size:var(--fs-name);font-weight:700}
+.fb.v2 .fchip b.en{min-width:0;font-family:var(--f-en);font-size:var(--fs-name);font-weight:700;overflow-wrap:anywhere}
 .fb.v2 .fchip .go{margin-left:auto;display:flex;align-items:center;font-size:var(--fs-sub);font-weight:700;color:var(--blue);white-space:nowrap}
 .fb.v2 .fchip .go svg{width:17px;height:17px}
 .fb.v2 .fchip.on .go{visibility:hidden}
@@ -2797,12 +2800,13 @@ html.vshort .gr-hint{font-size:15px;line-height:1.5;margin-top:8px}html.vshort .
 .k-av.r-ink,.k-face.r-ink{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #D9B25A,0 0 0 5px #26262C}
 .k-av.lg.r-gold{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #C9952F}
 .k-av.lg.r-ink{box-shadow:0 0 0 3px var(--bg),0 0 0 5px #D9B25A,0 0 0 7px #26262C}
-.k-pf-icons button{display:grid;place-items:center;min-height:60px;border-radius:50%}
+.k-pf-icons button{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;min-height:60px;border-radius:50%}
+.k-pf-icons .k-av.md{width:min(52px,100%);height:auto;aspect-ratio:1}   /* fits its column with 文字「大きめ」 (zoom does not trip the 360px rule) */
 .k-pf-icons .k-av{box-shadow:0 0 0 2px var(--bg),0 0 0 2px transparent;transition:box-shadow var(--dur-1) var(--ease-io)}
 .k-pf-icons [aria-checked="true"] .k-av{box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--ink)}
 .k-pf .k-grp{margin:0}
 .k-pf-save{margin-top:22px}
-@media (max-width:360px){ .k-av.md{width:44px;height:44px} .k-pf-icons button{min-height:52px} }
+@media (max-width:360px){ .k-av.md{width:44px;height:44px} .k-pf-icons .k-av.md{width:min(44px,100%);height:auto} .k-pf-icons button{min-height:52px} }
 /* the settings' first row (S/settings .me) */
 .k-merow{display:flex;align-items:center;gap:12px;width:calc(100% - 2 * max(var(--pad),env(safe-area-inset-left,0px)));min-height:64px;margin:12px max(var(--pad),env(safe-area-inset-left,0px)) 0;padding:10px 14px;background:var(--fill);border-radius:var(--r-card);text-align:left;color:var(--ink)}
 .k-merow .k-face{width:44px;height:44px;font-size:18px;flex:none}
@@ -3002,7 +3006,7 @@ html.vshort .gr-hint{font-size:15px;line-height:1.5;margin-top:8px}html.vshort .
 .k-srow .txt{flex:1;min-width:0;display:flex;flex-direction:column}
 .k-srow .lab{font-size:var(--fs-name);font-weight:500;line-height:1.4;font-feature-settings:"palt"}
 .k-srow .sub{display:block;font-size:var(--fs-sub);color:var(--ink-2);line-height:1.4;margin-top:1px;font-feature-settings:"palt";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.k-srow .sub.ml,#optbox .k-srow .sub,.k-srow.chc .sub,.k-srow[data-k="veil"]:not([role]) .sub{white-space:normal;overflow:visible}
+.k-srow .sub.ml,#optbox .k-srow .sub,.k-srow.chc .sub,.k-srow[data-k="veil"]:not([role]) .sub,.k-srow:is([data-k="autoSpeak"],[data-act="univSheet"],[data-act="restoreSheet"],[data-act="resetSheet"]) .sub{white-space:normal;overflow:visible}
 .k-srow > .k-chev,.k-srow .val .k-chev{width:18px;height:18px;margin-right:-5.5px}
 .k-srow .val{flex:none;display:flex;align-items:center;gap:2px;font-size:var(--fs-body);font-weight:500;color:var(--ink-2);white-space:nowrap;font-feature-settings:"palt"}
 .k-srow .val .vt{max-width:150px;overflow:hidden;text-overflow:ellipsis}
@@ -3224,7 +3228,7 @@ a.k-pl-s b{color:var(--blue)}
 <div id="toastroot" lang="ja"></div>
 <div id="sr" class="sr-only" aria-live="polite" lang="ja"></div>
 
-<script src="../d/deck_j1.d89f6e58b9.js"></script><script src="../d/deck_j2.64f8de879b.js"></script><script src="../d/deck_j3.0d6f3d30d0.js"></script><script src="../d/deck_idioms.48ae0fd647.js"></script><script src="../d/deck_toeic.ee62a5ac76.js"></script><script src="../d/deck_junior.b556b0c816.js"></script><script src="../d/deck_tagi.e54ab562d5.js"></script><script src="../d/deck_theme.0b9def073b.js"></script><script src="../d/aud.77113f25b5.js"></script><script src="../d/exi.44c8b1f9bf.js"></script><script src="../d/mekuru.80e52ef710.js"></script><script src="../d/extra.dc919d4053.js"></script><script src="../d/kaiwa.6d7b4527a8.js"></script><script src="../d/gram.35e474e482.js"></script>
+<script src="../d/deck_j1.d89f6e58b9.js"></script><script src="../d/deck_j2.64f8de879b.js"></script><script src="../d/deck_j3.0d6f3d30d0.js"></script><script src="../d/deck_idioms.48ae0fd647.js"></script><script src="../d/deck_toeic.ee62a5ac76.js"></script><script src="../d/deck_junior.b556b0c816.js"></script><script src="../d/deck_tagi.e54ab562d5.js"></script><script src="../d/deck_theme.23065c6f5b.js"></script><script src="../d/aud.34e8bee8f3.js"></script><script src="../d/exi.816e9b2aca.js"></script><script src="../d/mekuru.80e52ef710.js"></script><script src="../d/extra.dc919d4053.js"></script><script src="../d/kaiwa.d7ff7b60f7.js"></script><script src="../d/gram.35e474e482.js"></script>
 <script>
 'use strict';
 /* the web build keeps the data (each deck, the audio indexes…) in files of their own (d/), read into self.__KD by the <script>
@@ -3823,7 +3827,7 @@ const DECK_META = [
 ].filter(m => (RAW[m.id] || []).length || !Object.keys(RAW).length);
 const POS = ['名','動','形','副','前','接','熟'];
 const POS_NAME = {名:'名詞', 動:'動詞', 形:'形容詞', 副:'副詞', 前:'前置詞', 接:'接続詞', 熟:'熟語'};
-const DEF = {newPerDay:20, setSize:10, retention:0.9, mode:'auto', spell:true, deriv:true, autoSpeak:true, rate:0.95, sfx:true, autoNext:true, haptic:true, zoom:1, theme:'auto', maxRev:150, dir:'auto', senseCards:true, onboarded:false, drillMin:2, timeLimit:10, veil:false, order:'seq', active:['j1'], upd:0};
+const DEF = {newPerDay:20, setSize:10, retention:0.9, mode:'auto', spell:true, deriv:true, autoSpeak:true, rate:0.95, sfx:true, autoNext:true, haptic:true, zoom:1, theme:'auto', maxRev:150, dir:'auto', senseCards:true, onboarded:false, drillMin:2, timeLimit:10, veil:false, order:'seq', newMix:'mix', active:['j1'], upd:0};
 const DAY = 86400000;
 const LS_KEY = 'tangoloop.v1';
 
@@ -3940,8 +3944,9 @@ function loadLocal(){
    wrote them - the storage no longer that text: another tab saved; S no longer that: something new here.
    mineRev: this tab's last save, until a save made on top of it (or one with nothing of this tab's missing) is taken */
 const REV_KEY = LS_KEY + '.rev', TAB_ID = Math.random().toString(36).slice(2, 8);
+const RST_KEY = 'tangoloop.rst';   // a backup restored here: {uid, at}. Logged in: until its records are pushed, a pull takes nothing older from the cloud (pull, flush)
 const lsRaw = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
-let tabRev = lsRaw(REV_KEY) || '', revTop = parseInt(tabRev) || 0, mineRev = '', savedRaw = lsRaw(LS_KEY);
+let tabRev = lsRaw(REV_KEY) || '', revTop = parseInt(tabRev) || 0, mineRev = '', savedRaw = lsRaw(LS_KEY), tabRst = lsRaw(RST_KEY);
 let S = loadLocal();
 let savedJ = JSON.stringify(S);
 let saveT = null;
@@ -3956,8 +3961,8 @@ function otherTab(){
   tabRev = r; revTop = Math.max(revTop, parseInt(r) || 0); if (raw === savedRaw) return 0;
   let o = null; try { if (raw) o = normalize(JSON.parse(raw)); } catch(e) {}
   savedRaw = raw; if (!o) return 0;   // nothing readable there (the browser's storage was emptied): this tab's records are written again
-  const mine = JSON.stringify(S) !== savedJ; savedJ = JSON.stringify(o);
-  if (mine) tabMerge(S, o); else { if (!seq) tabMerge(o, S); S = o; }   // into o: more to save only if o lacked something of this tab's
+  const mine = JSON.stringify(S) !== savedJ, rs = lsRaw(RST_KEY), rn = !!rs && rs !== tabRst; savedJ = JSON.stringify(o); tabRst = rs;   // rn: the other tab restored a backup: its records as they are
+  if (mine && !rn) tabMerge(S, o); else { if (!seq && !rn) tabMerge(o, S); S = o; }   // into o: more to save only if o lacked something of this tab's
   invalidateDecks(); deckSeenAll(); applyZoom(); setTimeout(() => { if ($('#screen').hidden) render(); });
   if (JSON.stringify(S) !== savedJ) return 2;
   mineRev = ''; return 1;
@@ -4043,6 +4048,24 @@ function customSenses(c){
 }
 /* 意味カード: a word's 2nd, 3rd ... meanings are separate cards (key "word#i"). Meaning i opens only after
    meaning i-1 is learned, so each one gets its own moment instead of being skimmed in a list. */
+/* a word you made, edited (old → s): each meaning card's record goes with its meaning. One renamed in place (as many meanings as
+   before) keeps its record; a place left with no meaning of its own starts again as not studied (st 0, which wins over another
+   device's copy, as a reset does); a record moved is stamped u, so it wins too */
+function senseMove(deck, k, old, s){
+  const P = S.prog[deck]; if (!P) return;
+  const z = S.settings.senseCards && old[0] && s[0] && old[0].m !== s[0].m ? 0 : 1;   // the 1st meaning (key k) moves too when it is a card of its own and changed
+  const from = new Map(), used = new Set();   // new place → old place
+  for (let j = z; j < s.length; j++) { const i = old.findIndex((x, i) => i >= z && !used.has(i) && x.m === s[j].m); if (i >= z) { used.add(i); from.set(j, i); } }
+  if (old.length === s.length) for (let j = z; j < s.length; j++) if (!from.has(j) && !used.has(j)) { used.add(j); from.set(j, j); }
+  const key = i => i ? k + '#' + i : k, before = {}, now = Date.now(); let ch = false;
+  for (let i = z; i < Math.max(old.length, s.length); i++) if (P[key(i)]) before[i] = P[key(i)];
+  for (let j = z; j < Math.max(old.length, s.length); j++) {
+    const i = from.get(j); if (i === j) continue;
+    const src = i === undefined ? null : before[i];
+    if (src) { P[key(j)] = {...src, u: now}; ch = true; } else if (before[j]) { P[key(j)] = {st: 0, last: now}; ch = true; }
+  }
+  if (ch) { save(); markDirty('prog_' + deck); }
+}
 function senseCards(cards){
   const out = [];
   for (const c of cards) {
@@ -4121,7 +4144,8 @@ function secExtra(x){
 }
 /* the rest of a block once its headwords are learned: 派生語 あと N, ほかの意味 あと N (or ✓ when done) */
 const extraParts = e => [e.dT ? (e.dLeft ? `派生語 あと<span class="num xn">${e.dLeft}</span>` : '派生語 ✓') : '', e.sT ? (e.sLeft ? `ほかの意味 あと<span class="num xn">${e.sLeft}</span>` : 'ほかの意味 ✓') : ''].filter(Boolean);   // 学習ずみ, as a deck's % (a word sorted as まだ still waits in its block)
-const curSection = d => deckSections(d).find(x => secStudied(x) < x.heads.length) || null;
+const secLive = x => x.heads.filter(c => isReview(prog(c)) || !prog(c)?.sus).length;   // 出題しない words not learned left out
+const curSection = d => { const xs = deckSections(d); return xs.find(x => secStudied(x) < secLive(x)) || xs.find(x => secStudied(x) < x.heads.length) || null; };   // only 出題しない left: that block, the deck is not done
 /* where each active deck is: its current 100語 block (sec null once every headword is learned; label '' for a deck of one block) */
 function deckPlaces(act = activeIds()){
   return act.map(deckById).filter(Boolean).map(d => { const sec = curSection(d); return {d, sec, label: sec && deckSections(d).length > 1 ? secLabel(sec) : '', done: !sec}; });
@@ -4145,6 +4169,9 @@ function studySection(d, x){
   startQuiz({cards: shuffle(done).slice(0, S.settings.setSize), practice: 'set'});
 }
 const activeIds = () => S.settings.active.filter(id => deckById(id));
+/* a deck never started goes into use when it is first studied, or its reviews would reach neither the home nor the reminder. One dropped
+   with records stays dropped: a deck you made keeps the records of its references under the built-in deck, so S.prog alone can't tell */
+const useIfNew = id => { const d = deckById(id); if (d && !S.settings.active.includes(id) && !Object.values(S.prog[id] || {}).some(p => p && p.st > 0) && !deckStats(d).r) setSetting('active', [...S.settings.active, id]); };
 /* a built-in card that a custom deck also holds is listed once */
 function cardsOf(ids, withD=false){
   const out = [], seen = ids.some(id => deckById(id)?.refs) ? new Set() : null;
@@ -4249,8 +4276,8 @@ function drillCards(kind, ids=activeIds(), min = S.settings.drillMin || 2){
 
 /* ---------- daily log ---------- */
 function todayStat(){ return S.daily[dayKey(dayIdx())] || {}; }
-function bumpDaily(o){
-  const k = dayKey(dayIdx()); const d = S.daily[k] ||= {};
+function bumpDaily(o, day = dayIdx()){
+  const k = dayKey(day); const d = S.daily[k] ||= {};
   for (const [f,v] of Object.entries(o)) d[f] = Math.max(0, (d[f]||0) + v);
   save(); markDirty('meta');
 }
@@ -4309,6 +4336,7 @@ const streak = () => streakInfo().n;
 /* ---------- queue ---------- */
 /* due: reviews whose day has come. queued: swiped 「知らない」. fresh: never-seen headwords.
    dnew: meanings and derivatives whose previous card (the meaning before, or the headword) is settled. */
+const headFirst = () => S.settings.newMix === 'head';   // 新しい単語をやる時, 見出し語だけ: meanings and derivatives wait until no headword is left in what is asked for
 function pools(ids, only){
   const today = dayIdx(), due = [], queued = [], fresh = [], dnew = [];
   const direct = new Set(ids.flatMap(id => [...(deckById(id)?.direct || [])]));   // derivatives a custom deck lists as words of their own
@@ -4320,6 +4348,7 @@ function pools(ids, only){
     if (c.isS) { if (senseUnlocked(c)) dnew.push(c); continue; }
     if (p?.st === 1) queued.push(c); else fresh.push(c);
   }
+  if (headFirst() && queued.length + fresh.length) dnew.length = 0;
   return {today, due, queued, fresh, dnew};
 }
 /* derivatives come one at a time, like meanings: the first once its headword is settled (right again on a later day),
@@ -4341,7 +4370,7 @@ function senseState(c, i){
 const learnedSenses = c => c.s.filter((_, i) => 'ml'.includes(senseState(c, i))).length;
 function senseDots(c){
   if (c.s.length < 2) return '';
-  const lab = {m:'覚えた', l:'学習中', n:'次に出題', x:'まだ先'};
+  const lab = {m:'覚えた', l:'学習中', n:headFirst() ? 'これから' : '次に出題', x:'まだ先'};
   return `<span class="sdots" role="img" aria-label="意味 ${learnedSenses(c)}/${c.s.length}">${c.s.map((_, i) => { const st = senseState(c, i); return `<i class="${st}" title="${i + 1}つ目の意味：${lab[st]}"></i>`; }).join('')}</span>`;
 }
 /* 休み明け・復習がたまった日: that day's review limit drops to about a usual day's (at least 2 sets), decided once when the
@@ -4370,12 +4399,12 @@ function revCap(n, u, gap){
    day left keeps coming a little a day in the first days studied as well, not all at once on the second day */
 const revCarry = d => { for (let x; (x = S.daily[dayKey(d)])?.cap > 0; d--) if (x.aw || !S.daily[dayKey(d - 1)]?.n) return true; return false; };   // no aw on a day one came back to with a set left open or nothing ever answered: no study the day before marks it too
 function dayCap(){
-  const td = todayStat(); if ('cap' in td) return td.cap > 0 ? td.cap : Infinity;
+  const td = todayStat(); if ('cap' in td) return td.cap > 0 && !td.cm ? td.cap : Infinity;   // cm: the cap was only the setting's, so the setting as it is now
   if (!S.settings.onboarded || !activeIds().length) return Infinity;
   const today = dayIdx(), dueAll = pools(activeIds()).due.length, u = studyMedian(), gap = u.last < today - 1;
-  const cap = revCap(dueAll, u, gap || revCarry(today - 1)), aw = cap && !td.n && u.last >= 0 && gap ? 1 : 0;
-  const d = S.daily[dayKey(today)] ||= {}; d.cap = cap; d.d0 = dueAll; if (aw) d.aw = 1; save(); markDirty('meta');
-  return cap > 0 ? cap : Infinity;
+  const g = gap || revCarry(today - 1), cap = revCap(dueAll, u, g), aw = cap && !td.n && u.last >= 0 && gap ? 1 : 0, cm = cap > 0 && !revTwice(dueAll, u, g) ? 1 : 0;
+  const d = S.daily[dayKey(today)] ||= {}; d.cap = cap; d.d0 = dueAll; if (aw) d.aw = 1; if (cm) d.cm = 1; save(); markDirty('meta');
+  return cap > 0 && !cm ? cap : Infinity;
 }
 const revLeft = () => Math.max(0, Math.min(S.settings.maxRev || 9999, dayCap()) - revDone(todayStat()));
 function newLeftToday(){ dayCap(); return todayStat().aw ? 0 : Math.max(0, S.settings.newPerDay - (todayStat().nw||0)); }
@@ -4386,6 +4415,7 @@ const newHeld = c => todayStat().aw && !c.newToday ? Math.min(c.fresh + c.queued
    left of today's number, then a set at a time past it; null when the decks have none left */
 function newWay(c){
   const all = c.fresh + c.queued + c.dnew, n = newHeld(c) || c.newToday; if (!all) return null;
+  if (!(c.fresh + c.queued)) { const l = 'ほかの意味・派生語をやる'; return {label: n ? `${l}（${n}語）` : l, k: n || setN(all), main: l}; }   // no headword left
   return n ? {label: `新しい単語もやる（${n}語）`, k: n} : {label: todayStat().nw ? 'さらに新しい単語をやる' : '新しい単語もやる', k: setN(all), main: todayStat().nw ? 'さらに新しい単語をやる' : '新しい単語をやる'};
 }
 function counts(ids=activeIds(), only){
@@ -4408,12 +4438,16 @@ function pickSet({deckIds=activeIds(), size=S.settings.setSize, extraNew=false, 
     const out = P.due.slice(0, setN(lim, size));
     if (out.length || kind === 'review') return shuffle(out);   // 復習が先: while reviews are left, a set holds only reviews
   }
-  const fresh = S.settings.order === 'rand' ? shuffle(P.fresh) : P.fresh;
+  const pool = newPool(P, dictSet(deckIds), S.settings.order === 'rand' ? shuffle(P.fresh) : P.fresh);
+  return shuffle(pool.slice(0, setN(extraNew ? pool.length : Math.min(newLeftToday(), pool.length), size)));
+}
+/* 辞書で調べた単語's cards when that deck is in use: its new words come first, before 知らない ones too */
+const dictSet = deckIds => { const dId = dictDeckId(); return new Set(dId && deckIds.includes(dId) ? deckById(dId)?.cards || [] : []); };
+/* a set's new words in order (pickSet and setPreview): the dict deck's, 知らない, then derivatives and new headwords taking turns */
+function newPool(P, dF, fresh = P.fresh){
   const mixed = []; // derivatives and new headwords alternate so neither crowds out the other
   for (let i = 0; i < Math.max(fresh.length, P.dnew.length); i++) { if (P.dnew[i]) mixed.push(P.dnew[i]); if (fresh[i]) mixed.push(fresh[i]); }
-  const dId = dictDeckId(), dF = new Set(dId && deckIds.includes(dId) ? deckById(dId)?.cards || [] : []);   // 辞書で調べた単語: its new words first, before 知らない ones too
-  const pool = [...[...P.queued, ...P.fresh].filter(c => dF.has(c)), ...P.queued.filter(c => !dF.has(c)), ...mixed.filter(c => !dF.has(c))];
-  return shuffle(pool.slice(0, setN(extraNew ? pool.length : Math.min(newLeftToday(), pool.length), size)));
+  return [...[...P.queued, ...P.fresh].filter(c => dF.has(c)), ...P.queued.filter(c => !dF.has(c)), ...mixed.filter(c => !dF.has(c))];
 }
 
 /* ---------- audio ---------- */
@@ -4425,9 +4459,9 @@ function pickVoice(){
        || vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
 }
 if ('speechSynthesis' in window) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch(e) {} }
-function speak(text){
+function speak(text, raw=false){   // raw: a sentence, read as written (an idiom's A / B placeholders are dropped only for a headword)
   if (!('speechSynthesis' in window) || !text) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/\b(A|B)\b/g, ''));
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(raw ? text : text.replace(/\b(A|B)\b/g, ''));
     u.lang = 'en-US'; if (voice) u.voice = voice; u.rate = S.settings.rate; speechSynthesis.speak(u); } catch(e) {}
 }
 /* Words (audio/sNNN.mp3) and example sentences (audio/eNNN.mp3) play from Kokoro sprites through one AudioContext,
@@ -4472,7 +4506,10 @@ function silentWav(){   // half a second of 8 kHz 8-bit silence
   for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
   return URL.createObjectURL(new Blob([v.buffer], {type: 'audio/wav'}));
 }
-function audioKey(w, pos){ const k = String(w).toLowerCase().trim(); const h = AUD_H[k]; return h ? (pos === '動' ? h.V : h.N) : k; }
+function audioKey(w, pos, m){   // m: the shown meaning, for a sense read unlike its part of speech (h.M: bow 名「おじぎ」); h.A: an adjective's own reading (content)
+  const k = String(w).toLowerCase().trim(), h = AUD_H[k]; if (!h) return k;
+  const hit = m && h.M?.find(x => String(m).includes(x[0]));
+  return hit ? hit[1] : pos === '動' && h.V ? h.V : pos === '形' && h.A ? h.A : h.N; }
 const sprName = (kind, i) => kind + String(i).padStart(3, '0');
 /* decoded sprites, least recently used first. One takes 10–15 MB once decoded, so only 3–4 are kept: old iPhones reload a page that holds too much */
 const sprites = new Map(), SPRITE_BYTES = 48e6;
@@ -4508,8 +4545,8 @@ async function playClip(name, startMs, durMs, tap=false){
     return await new Promise(res => { src.onended = () => res(true); setTimeout(() => res(true), len * 1000 + 500); });
   } catch(err) { if (tap) loudOff(0); throw err; }
 }
-function playWord(w, pos, tap=false){
-  const e = AUD_A[audioKey(w, pos)];
+function playWord(w, pos, tap=false, m){
+  const e = AUD_A[audioKey(w, pos, m)];
   if (!e) { speak(w); return Promise.resolve(false); }
   return playClip(sprName('s', e[0]), e[1], e[2], tap).catch(() => { speak(w); return false; });
 }
@@ -4529,8 +4566,8 @@ function exClip(text){
 }
 function playExample(text){
   const e = exClip(text);
-  if (!e) { speak(text); return Promise.resolve(false); }
-  return playClip(sprName('e', e[0]), e[1], e[2], true).catch(() => { speak(text); return false; });
+  if (!e) { speak(text, true); return Promise.resolve(false); }
+  return playClip(sprName('e', e[0]), e[1], e[2], true).catch(() => { speak(text, true); return false; });
 }
 /* the sprites of the next couple of words, decoded ahead so a question's word plays at once (only a few: see SPRITE_BYTES) */
 function prefetchAudio(cards, n=2){
@@ -4540,14 +4577,14 @@ function prefetchAudio(cards, n=2){
 }
 /* カタカナ: a reading close to the sound the app plays, made from the same phonemes; the stressed part bold */
 const kanaFmt = k => esc(k).replace(/\{([^}]*)\}/g, '<b>$1</b>');
-function ipaInline(w, pos){
-  const key = audioKey(w, pos), i = AUD_I[key], k = AUD_K[key];
+function ipaInline(w, pos, m){
+  const key = audioKey(w, pos, m), i = AUD_I[key], k = AUD_K[key];
   return i ? `<span class="ipa">/${esc(i)}/</span>${k ? `<span class="kana" lang="ja">${kanaFmt(k)}</span>` : ''}` : '';
 }
 function ipaHTML(c){
   const h = AUD_H[c.w.toLowerCase()];
-  if (h) { const nl = c.s.some(s => s.p === '名') ? '名' : '形';
-    return `<span class="ipa">${nl} /${esc(AUD_I[h.N] || '')}/　動 /${esc(AUD_I[h.V] || '')}/</span>${AUD_K[h.N] ? `<span class="kana" lang="ja">${nl} ${kanaFmt(AUD_K[h.N])}　動 ${kanaFmt(AUD_K[h.V] || '')}</span>` : ''}`; }
+  if (h) { const nl = c.s.some(s => s.p === '名') ? '名' : '形', rd = [[nl, h.N], h.V && ['動', h.V], h.A && ['形', h.A]].filter(Boolean);
+    return `<span class="ipa">${rd.map(([l, k]) => `${l} /${esc(AUD_I[k] || '')}/`).join('　')}</span>${AUD_K[h.N] ? `<span class="kana" lang="ja">${rd.map(([l, k]) => `${l} ${kanaFmt(AUD_K[k] || '')}`).join('　')}</span>` : ''}`; }
   return ipaInline(c.w, c.p);
 }
 function sfx(kind){
@@ -4775,6 +4812,7 @@ async function flush(force=false){
       const studying = !$('#screen').hidden && !Q?.done && !(SW && swOver());   // not over the choices: the notice waits for the end of the set
       if (!Sync.warned && Sync.col && !studying) { Sync.warned = true; toast(fatalText() || '一部の記録がクラウドに保存できていません。この端末には残っているので、あとで自動でもう一度保存します', null, 5000); }
     } else if (!Object.keys(Sync.bad).length) { Sync.err = null; Sync.lastOk = Date.now(); }
+    if (!failed && names.includes('meta') && rstAt() && ![...Sync.dirty].some(n => n === 'meta' || n.startsWith('prog_'))) { try { localStorage.removeItem(RST_KEY); } catch(e) {} }   // the restored records are in the cloud
     Sync.state = !Sync.col ? 'local' : Sync.err ? 'err' : 'on'; renderSync();
     scheduleFlush(Sync.again);
   }
@@ -4787,6 +4825,7 @@ function fatalText(){
 }
 const mergeDay = (a={}, b={}) => { const o = {...a}; for (const [k,v] of Object.entries(b)) o[k] = Math.max(o[k]||0, v||0); return o; };
 const sameObj = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+const rstAt = () => { try { const o = JSON.parse(lsGet(RST_KEY)); return o?.uid && o.uid === Sync.uid ? +o.at || 0 : 0; } catch(e) { return 0; } };
 const progTime = p => Math.max(p?.u || 0, p?.last || 0);   // u: when 「戻る」 restored it
 const docMo = data => { try { return typeof data?.mo === 'string' ? JSON.parse(data.mo) || {} : {}; } catch(e) { return {}; } };   // a prog doc's meaning order (none: the original, the only one written)
 async function pull(){
@@ -4804,8 +4843,8 @@ async function pull(){
   if (acctAsk()) return;                                            // another account than this device's records belong to: asked first
   Sync.synced = col; clearTimeout(Sync.retry);
   Sync.pulled = Date.now();
-  const fresh = !hasProgress() && !Object.keys(S.custom).length;   // nothing studied or made here yet: only onboarding's picks
-  const first = fresh && !!Sync.uid && lsGet(UID_KEY) !== Sync.uid;  // a fresh device's first sync takes the account's settings
+  const rst = rstAt();   // a backup restored here and not pushed yet: the cloud's older records and days are not taken
+  const first = !!Sync.uid && lsGet(UID_KEY) !== Sync.uid;  // a device's first sync with this account takes the account's settings (docs/changes.md)
   const rDecks = new Set(snap.docs.filter(d => /^deck_[^~]+$/.test(d.id)).map(d => d.id.slice(5)));
   let changed = false; const seen = new Set(), maps = {}, deckParts = {};
   for (const doc of snap.docs) { const m = /^(deck_.+)~(\d+)$/.exec(doc.id); if (m) (deckParts[m[1]] ||= {})[m[2]] = doc.data() || {}; }   // a big deck's later parts
@@ -4827,7 +4866,7 @@ async function pull(){
       const ru = data.settings?.upd || 0, lu = S.settings.upd || 0;
       // a new device that just logged in keeps the account's settings instead of pushing its own fresh defaults
       if (data.settings && (first || ru > lu)) {
-        const ob = S.settings.onboarded, mine = S.settings.active.filter(x => S.custom[x] && !rDecks.has(x));   // decks made on this device, unknown to the account
+        const ob = S.settings.onboarded, mine = S.settings.active.filter(x => (S.custom[x] && !rDecks.has(x)) || (first && Object.keys(S.prog[x] || {}).length));   // decks made on this device, unknown to the account; on the first sync also the ones studied here
         const pf = first ? ['nick', 'icon', 'goal'].filter(k => S.settings[k] && !data.settings[k]).map(k => [k, S.settings[k]]) : [];   // the welcome's nickname, kept when the account has none
         S.settings = fixMode({...DEF, ...clone(data.settings)}); if (ob) S.settings.onboarded = true;
         if (pf.length) { for (const [k, v] of pf) S.settings[k] = v; S.settings.upd = Date.now(); Sync.dirty.add('meta'); }
@@ -4835,10 +4874,10 @@ async function pull(){
         applyZoom(); changed = true;
       }
       else if (lu > ru) Sync.dirty.add('meta');
-      const rd = unpackMap(data, 'dj', 'daily');
+      const rd = rst ? {} : unpackMap(data, 'dj', 'daily'); if (rst) Sync.dirty.add('meta');
       if (typeof data.dj !== 'string') Sync.dirty.add('meta');
       { const tk = dayKey(dayIdx()), lt = S.daily[tk];   // today's limit was set here before these records came (a device not used for some days): set again from all of them
-        if (lt && !lt.n && 'cap' in lt && Object.keys(rd).some(k => k < tk && (rd[k]?.n || 0) > (S.daily[k]?.n || 0))) { delete lt.cap; delete lt.d0; delete lt.aw; changed = true; } }
+        if (lt && !lt.n && 'cap' in lt && Object.keys(rd).some(k => k < tk && (rd[k]?.n || 0) > (S.daily[k]?.n || 0))) { delete lt.cap; delete lt.d0; delete lt.aw; delete lt.cm; changed = true; } }
       for (const [k,v] of Object.entries(rd)) { const m = mergeDay(S.daily[k], v); if (!sameObj(m, S.daily[k]||{})) { S.daily[k] = m; changed = true; } if (!sameObj(m, v)) Sync.dirty.add('meta'); }
       for (const k of Object.keys(S.daily)) if (!rd[k]) Sync.dirty.add('meta');
     } else if (id === 'ach') {   // 実績: each badge's earlier day
@@ -4878,6 +4917,7 @@ async function pull(){
       }
       if (g.legacy) Sync.dirty.add(id);
       for (const [k,rp] of Object.entries(R)) { const lp = L[k];
+        if (rst && progTime(rp) <= rst) { if (!sameObj(lp, rp)) Sync.dirty.add(id); continue; }
         if (!lp || progTime(rp) > progTime(lp)) { L[k] = rp; changed = true; } else if (progTime(lp) > progTime(rp)) Sync.dirty.add(id); }
       for (const k of Object.keys(L)) if (!R[k]) Sync.dirty.add(id);
     } else {
@@ -4895,6 +4935,7 @@ async function pull(){
   for (const deck of Object.keys(S.prog)) if (!seen.has('prog_'+deck) && Object.keys(S.prog[deck]).length) Sync.dirty.add('prog_'+deck);
   for (const did of Object.keys(S.custom)) if (!seen.has('deck_'+did)) Sync.dirty.add('deck_'+did);
   for (const deck of Object.keys(S.notes)) if (!seen.has('note_'+deck) && Object.keys(S.notes[deck]).length) Sync.dirty.add('note_'+deck);
+  if (dictOne()) changed = true;
   if (Sync.uid) lsSet(UID_KEY, Sync.uid);
   save(); if (changed) { invalidateDecks(); if ($('#screen').hidden) render(); }   // records from another device can bring back a retired deck in use
   if (Sync.err && !Object.keys(Sync.bad).length) { Sync.err = null; Sync.state = 'on'; renderSync(); }   // read from the server: an earlier failed read no longer stands
@@ -4975,10 +5016,15 @@ const AUTH_ERR = {
   'auth/account-exists-with-different-credential':'このメールアドレスは別の方法で登録されています。前と同じ方法でログインしてください',
 };
 const authMsg = e => AUTH_ERR[e?.code] || 'ログインできませんでした。もう一度お試しください';
+/* no Firebase yet: what to say; after a failed load, a tap loads it again (the next tap works once it is in) */
+function authWait(){
+  if (Auth.failed) { initFirebase(); return 'ログイン機能を読み込めませんでした。通信を確認してください'; }
+  return '準備中です。少し待ってからお試しください';
+}
 const SCHOOL_TIP = 'kiwami.schooltip';   // the school-account toast was shown on this device
 async function signIn(kind='google'){
   const {authM, auth} = Auth.api || {};
-  if (!authM) { toast(Auth.failed ? 'ログイン機能を読み込めませんでした。通信を確認してください' : '準備中です。少し待ってからお試しください'); return; }
+  if (!authM) { toast(authWait()); return; }
   if (IS_APP) {
     try { await authM.signInWithCredential(auth, await natCred(kind)); closeSheet(); toast('ログインしました'); }
     catch(e) { if (!/cancel|1001/i.test(String(e?.message || e?.code || ''))) toast(authMsg(e)); }
@@ -5025,7 +5071,7 @@ function loginSheet(){
     <p class="lnote" style="margin-top:8px;text-align:center"><a href="/terms/" target="_blank" rel="noopener">利用規約</a>・<a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a></p>`);
 }
 async function mailAuth(mode){
-  const {authM, auth} = Auth.api || {}; if (!authM) return toast('準備中です。少し待ってからお試しください');
+  const {authM, auth} = Auth.api || {}; if (!authM) { $('#lerr').textContent = authWait(); return; }
   const email = $('#lmail').value.trim(), pass = $('#lpass').value, err = $('#lerr');
   err.textContent = '';
   try {
@@ -5035,15 +5081,19 @@ async function mailAuth(mode){
   } catch(e) { err.textContent = authMsg(e); }
 }
 async function resetPass(){
-  const {authM, auth} = Auth.api || {}; if (!authM) return;
+  const {authM, auth} = Auth.api || {}; if (!authM) { if ($('#lerr')) $('#lerr').textContent = authWait(); return; }
   const email = $('#lmail')?.value.trim();
   if (!email) { $('#lerr').textContent = 'メールアドレスを入れてから押してください'; return; }
   try { await authM.sendPasswordResetEmail(auth, email); $('#lerr').textContent = ''; toast('パスワード再設定のメールを送りました'); }
   catch(e) { $('#lerr').textContent = authMsg(e); }
 }
+let signingOut = false;
 async function signOutNow(){
-  const {authM, auth} = Auth.api || {}; if (!authM) return;
-  await flush(true); await authM.signOut(auth); toast('ログアウトしました（この端末の記録は残ります）');
+  const {authM, auth} = Auth.api || {}; if (!authM || signingOut || !Auth.user) return;
+  signingOut = true;
+  try { await Promise.race([flush(true).catch(() => {}), new Promise(r => setTimeout(r, 3000))]); await authM.signOut(auth); }   // offline: Firestore keeps what waits
+  finally { signingOut = false; }
+  toast('ログアウトしました（この端末の記録は残ります）');
   if (IS_APP) natPlug('FirebaseAuthentication')?.signOut().catch(() => {});
 }
 /* アカウントを削除: what the account holds goes first, while still signed in: the groups (one's own closed, the others left),
@@ -6033,6 +6083,7 @@ const GRP_ERR = {form: 'KG から始まる10文字のコードを入れてくだ
   full: 'このグループは20人でいっぱいです', ban: 'このグループには入れません', mine: 'このグループには、もう入っています', max: '入れるグループは5つまでです',
   name: 'グループの名前を入れてください', nick: 'ニックネームを入れてください（グループの人に見える名前）', ng: 'グループの名前に使えない言葉が入っています。ほかの名前にしてください',
   ngn: 'このニックネームは使えません。ほかの名前にしてください', ngp: 'ニックネームに使えない言葉が入っています。プロフィールで変えてください'};
+let grpMaking = null;   // {id, uid}: the group being made, kept while its write may still land
 async function grpMake(){
   const {fs, db} = Auth.api || {}, uid = Auth.user?.uid, err = $('#gerr'), btn = $('#grpform button[type=submit]');
   if (!fs || !uid || !err) return;
@@ -6044,16 +6095,24 @@ async function grpMake(){
     if (ngName(nickOf())) throw 'ngp';
     if (ngName(name)) throw 'ng';
     btn.disabled = true;
+    const inTime = p => Promise.race([p, new Promise((ok, ng) => setTimeout(() => ng('net'), 10000))]);   // offline, a write never ends
+    await inTime(fs.getDocFromServer(fs.doc(db, 'ug', uid)));   // offline: rejects at once
     let g = '';
     for (let i = 0; i < 4 && !g; i++) {
-      const id = 'KG' + rndOf(CODE_AB, 8), m = grpFit(grpMine(), null), b = fs.writeBatch(db);
+      const id = i === 0 && grpMaking?.uid === uid ? grpMaking.id : 'KG' + rndOf(CODE_AB, 8), m = grpFit(grpMine(), null), b = fs.writeBatch(db);
       b.set(fs.doc(db, 'groups', id), {name, owner: uid, n: 1, ban: [], t: fs.serverTimestamp()});
       b.set(fs.doc(db, 'groups', id, 'members', uid), {...m, t: fs.serverTimestamp()});
       b.set(fs.doc(db, 'ug', uid), {gs: fs.arrayUnion(id)}, {merge: true});
-      try { await b.commit(); g = id; Grp.me[id] = m; }
-      catch(e) { if (e?.code !== 'permission-denied' || !(await fs.getDoc(fs.doc(db, 'groups', id)).catch(() => null))?.exists()) throw e; }   // refused because the code was taken: another
+      grpMaking = {id, uid};   // a write that timed out may still land: the next try sends the same code
+      try { await inTime(b.commit()); g = id; Grp.me[id] = m; }
+      catch(e) {
+        const x = e?.code === 'permission-denied' ? await fs.getDoc(fs.doc(db, 'groups', id)).catch(() => null) : null;
+        if (!x?.exists()) throw e;
+        if (x.data()?.owner === uid && !Grp.gs.includes(id)) { g = id; Grp.me[id] = m; }   // the earlier try landed after all: that one
+      }   // refused because the code was taken: another
     }
     if (!g) throw 'net';
+    grpMaking = null;
     Grp.gs.push(g); route.grp = g; route.tab = 'friends'; await grpFetch(g); grpSave();
     closeSheet(); render(); scrollTo(0, 0); toast('グループを作りました。招待コードを友達に送ってね', null, 3200);
   } catch(e) { err.textContent = GRP_ERR[e] || '通信できませんでした。もう一度お試しください'; if (btn) btn.disabled = false; }
@@ -6416,10 +6475,13 @@ function iabNote(){
    that has taken over, the page reloads at a quiet moment — never in the middle of a set or with a sheet open (then it
    waits for closeScreen / closeSheet) — after saving, and says so once. */
 let swNew = false;
+const notQuiet = () => !$('#screen').hidden || sheetOpen() || $('#toastroot .toast-btn') || $('#dfm')?.value.trim() || $('#dfe')?.value.trim() || SCAN?.busy != null || SCAN?.edit || KC_TST || KC_MID || Object.values(KC_LA).some(A => A?.a.some(Boolean));   // nor with the 辞書's form half filled in, nor a 会話 left halfway (in memory only)
 function reloadIfQuiet(){
-  if (!swNew || !$('#screen').hidden || sheetOpen() || $('#toastroot .toast-btn') || $('#dfm')?.value.trim() || $('#dfe')?.value.trim() || SCAN?.busy != null || SCAN?.edit) return;   // nor with the 辞書's form half filled in
+  if (!swNew || notQuiet()) return;
   swNew = false; saveNow();
-  Promise.race([flush(true).catch(() => {}), new Promise(r => setTimeout(r, 3000))]).then(() => { lsSet('kiwami.updated', '1'); location.reload(); });
+  Promise.race([flush(true).catch(() => {}), new Promise(r => setTimeout(r, 3000))]).then(() => {
+    if (notQuiet()) { swNew = true; return; }   // a set opened right after the sheet closed: wait for its end
+    lsSet('kiwami.updated', '1'); location.reload(); });
 }
 if (IS_WEB && !IS_APP) {
   if ('serviceWorker' in navigator) {
@@ -6744,6 +6806,8 @@ function render(){
 function dayCheck(){ if (document.visibilityState !== 'hidden' && dayIdx() !== shownDay && $('#screen').hidden && !sheetOpen()) render(); }
 document.addEventListener('visibilitychange', dayCheck);
 addEventListener('pageshow', dayCheck);
+// left on screen past 4:00: checked each minute too (not while typing, so a redraw doesn't cut into the IME)
+setInterval(() => { const a = document.activeElement; if (!(a && (/^(INPUT|TEXTAREA)$/.test(a.tagName) || a.isContentEditable))) dayCheck(); }, 60000);
 /* the top bar (new look, on every tab): the 極 tile; the 連続 pill (its ring fills with today's words done ÷ today's goal,
    then お休みチケット) that opens the streak sheet; the account's round face (the icon chosen, else the nickname's or the account name's first letter) that opens
    where the record is saved, or the login (only where there is an account to log in to) */
@@ -6807,7 +6871,7 @@ function paceInfo(act = activeIds()){
   const jd = ds.filter(d => /^j\d$/.test(d.id) && lastNo(d)).sort((a, b) => lastNo(b) - lastNo(a));
   const byNo = h && jd.length === ds.length;
   const what = byNo ? (jd.length === 1 ? [shortName(jd[0]), 'を一周'] : [`No.${lastNo(jd[0])}`, 'まで一周']) : [ds.length === 1 ? ds[0].name : '使っている単語帳', 'を一周'];
-  return {left: byNo ? Math.min(2 * h, h + dd) : h + dd, avg, span, what};
+  return {left: byNo ? (headFirst() ? h : Math.min(2 * h, h + dd)) : h + dd, avg, span, what};
 }
 const shortName = d => d.name.replace(/^受験英単語\s*/, '');
 const deckNick = d => d.nick || shortName(d);   // 「基礎」「熟語」: short enough to name several in a row
@@ -6826,9 +6890,9 @@ function paceSheet(){
    use yet (a set chained from one deck's page checks the decks in use, not just its own) */
 const NEXT_DECK = {junior: 'j1', j1: 'j2', j2: 'j3'};
 function nextDeck(act = activeIds(), c = counts(act)){
-  if (c.fresh + c.queued + c.dnew >= S.settings.setSize) return null;
+  const left = c.fresh + c.queued + (headFirst() ? 0 : c.dnew); if (left >= S.settings.setSize) return null;   // 見出し語だけ: the next deck once the headwords run out
   const on = activeIds();
-  for (const id of act) { const n = NEXT_DECK[id]; if (n && !act.includes(n) && !on.includes(n) && deckById(n)) return {from: deckById(id), to: deckById(n), left: c.fresh + c.queued + c.dnew}; }
+  for (const id of act) { const n = NEXT_DECK[id]; if (n && !act.includes(n) && !on.includes(n) && deckById(n)) return {from: deckById(id), to: deckById(n), left}; }
   return null;
 }
 /* 復習のしかた: 4択 (graded by right/wrong and speed; spelling too for well-known words if スペル入力を出す is on) or カード
@@ -6837,7 +6901,7 @@ const isCardMode = () => S.settings.mode === 'flash';
 /* 出題のしかた (the home's ⋯): 復習のしかた, 出題の向き, 1セットの問題数, with the 設定's parts */
 const optRows = () => kGroup([kOpts('mode', [['auto', '4択'], ['flash', 'カード']], '復習のしかた', '', isCardMode() ? 'flash' : 'auto'),
   VEIL_PLUS && plusCan() && !isCardMode() ? kVeil('先に答えを思い出してから、タップで選択肢を見る') : '',   // in the app that sells only (設定 is folded): the browser's sheet stays as it was
-  kOpts('dir', Object.entries(DIR_LABEL), '出題の向き', '自動は、覚え具合で切りかえる', S.settings.dir || 'auto'), kStepRow('setSize', '問', 5, '1セットの問題数'),
+  newMixRow(), kOpts('dir', Object.entries(DIR_LABEL), '出題の向き', '自動は、覚え具合で切りかえる', S.settings.dir || 'auto'), kStepRow('setSize', '問', 5, '1セットの問題数'),
   kOpts('timeLimit', [[0, 'なし'], [5, '5秒'], [10, '10秒'], [15, '15秒']], '1問の制限時間', `時間切れは「${isCardMode() ? 'まだムリ' : 'わからない'}」と同じになる`)]);
 /* 復習の量 and its limit, from a tip or 使い方, with the 設定's parts */
 const retOf = () => { const r = S.settings.retention; return r < 0.875 ? 0.85 : r < 0.925 ? 0.9 : 0.95; };   // older saved values (80–97%) show as the nearest of the three
@@ -6913,20 +6977,25 @@ const booksText = ds => ds.length > 2 ? `${bookName(ds[0])}など${ds.length}冊
 /* what a home button would start (pickSet's own choice, before its shuffle): how many words, and their decks, most first.
    kind: review (today's goal) | more (reviews past it) | new | moreNew (past the goal) | check (今日のおさらい) | today */
 function setPreview(kind, act = activeIds()){
-  let cards = [];
+  let cards = [], part = [], n;
   if (kind === 'check') cards = sameDayWaiting(act).slice(0, 10);
   else if (kind === 'today') cards = todayCards(act).slice(0, S.settings.setSize);
   else if (kind === 'review' || kind === 'more') {
     const P = pools(act); P.due.sort((a, b) => retr(prog(b), P.today) - retr(prog(a), P.today));
     cards = P.due.slice(0, setN(kind === 'more' ? P.due.length : Math.min(P.due.length, revLeft())));
   } else {
-    const P = pools(act), mixed = [];
-    for (let i = 0; i < Math.max(P.fresh.length, P.dnew.length); i++) { if (P.dnew[i]) mixed.push(P.dnew[i]); if (P.fresh[i]) mixed.push(P.fresh[i]); }
-    const pool = [...P.queued, ...mixed];
+    const P = pools(act), dF = dictSet(act), pool = newPool(P, dF);
     cards = pool.slice(0, setN(kind === 'moreNew' ? pool.length : Math.min(newLeftToday(), pool.length)));
+    if (S.settings.order === 'rand') {   // ランダム: the headwords are drawn when the set starts, so their places go to the decks by each one's share
+      const fr = P.fresh.filter(c => !dF.has(c)), fs = new Set(fr), k = cards.filter(c => fs.has(c)).length, per = new Map();
+      for (const c of fr) per.set(c.deck, (per.get(c.deck) || 0) + k / fr.length);
+      const top = Math.max(0, ...per.values()); part = [...per].filter(([, v]) => v > 0 && (v >= 0.5 || v === top));
+      n = cards.length; cards = cards.filter(c => !fs.has(c));
+    }
   }
   const by = new Map(); for (const c of cards) by.set(c.deck, (by.get(c.deck) || 0) + 1);
-  return {n: cards.length, decks: [...by].sort((a, b) => b[1] - a[1]).map(([id]) => deckById(id)).filter(Boolean)};
+  for (const [id, v] of part) by.set(id, (by.get(id) || 0) + v);
+  return {n: n ?? cards.length, decks: [...by].sort((a, b) => b[1] - a[1]).map(([id]) => deckById(id)).filter(Boolean)};
 }
 /* the cover(s) of what the button starts: one deck, its cover; two or more, the two with the most words, side by side and
    overlapping (the one with more in front) */
@@ -7002,7 +7071,8 @@ function viewHome(){
   const play = !act.length ? `<button class="k-play" data-act="tab" data-tab="decks">${K_ICO.play}<span class="k-play-t"><span class="k-play-main">単語帳を選ぶ</span></span></button>`
     : go ? `<button class="k-play" data-act="${go.act}"${go.more ? ' data-more="1"' : ''}${go.id ? ` data-id="${esc(go.id)}"` : ''}>${K_ICO.play}<span class="k-play-t"><span class="k-play-main">${esc(go.main)}</span><span class="k-play-sub">${lns.map(l => `<span class="ln">${kPhrases(l)}</span>`).join('')}</span></span></button>` : '';
   // the next thing after the main one, as a quiet button: today's おさらい (the goal's reviews already carry it)
-  // and, once the day's reviews are done but more are due (past the day's limit), 復習を続ける under 新しい単語を覚える
+  // and, once the day's reviews are done but more are due (past the day's limit), 復習を続ける under 新しい単語を覚える;
+  // new words are always one tap away, whatever the main button starts
   const subAct = (act.length && sdWait && go && !/review|check/.test(go.kind) ? `<button class="k-sub-act" data-act="studyCheck"><span>今日のおさらい ${sdWait}語</span><span class="r">${aboutMin(Math.min(10, sdWait))}${K_ICO.chev}</span></button>` : '')
     + (go?.kind === 'new' && !c.due && c.dueAll ? `<button class="k-sub-act" data-act="studyReview" data-more="1"><span>復習を続ける（のこり${nLoc(c.dueAll)}語）</span><span class="r">${aboutMin(setN(c.dueAll))}${K_ICO.chev}</span></button>` : '')
     + (nw && go && !/new|moreNew/.test(go.kind) ? `<button class="k-sub-act" data-act="goNew"><span>${nw.label}</span><span class="r">${aboutMin(nw.k)}${K_ICO.chev}</span></button>` : '');
@@ -7052,7 +7122,7 @@ function viewHome(){
   const note = act.length ? nudgeHTML() || (tipK ? (TUT.tipH = today, tipHTML(tipK, tipK === 'ret')) : '') || (tk ? '' : appCardHTML()) || (appHeld() || (appStoreOK() && FIREBASE && !Auth.ready && !Auth.failed) ? '' : instHTML('home')) : '';   // tipH: tipD moves only on a tap, and a card up holds the results' card too
   return `${topbar()}${hero}${plusxHTML()}${plusNewsHTML()}${kcHomeRow()}${grHomeRow()}${grpHome()}${note ? `<div class="k-note">${note}</div>` : ''}${inUse}${act.length ? homeUniv() : ''}${again}${shelf}${say}`;
 }
-/* the hero's ⋯: the other ways to go on (each only when it starts something), how questions are asked, the day's new words,
+/* the hero's ⋯: how questions are asked, the day's new words,
    and 高速仕分け */
 function homeMore(){
   const n = S.settings.newPerDay;
@@ -7144,7 +7214,7 @@ function viewKc(){
   const segs = [['mem', got, `覚えた${got}`], ['lrn', lrn, `学習中${lrn}`], ['yet', n - got - lrn, `まだ${n - got - lrn}`]].filter(x => x[1] > 0);
   const prog = !any ? '' : `<div class="k-dh-prog"><div class="k-dh-row"><p class="k-hero-title"><span class="pre">覚えた表現</span><span class="n">${got}</span><span class="unit">/ ${n}</span></p></div>
     <div class="k-seg" role="img" aria-label="${n}の表現のうち、${segs.map(x => x[2]).join('、')}"><div class="k-seg-bar" style="grid-template-columns:${segs.map(x => x[1] + 'fr').join(' ')}">${segs.map(x => `<i class="${x[0]}"></i>`).join('')}</div><div class="k-seg-lab" style="grid-template-columns:${segs.map(x => `minmax(max-content,${x[1]}fr)`).join(' ')}">${segs.map(x => `<span class="${x[0]}">${x[2]}</span>`).join('')}</div></div></div>`;
-  const tst = need > 0 ? `あと${need}つの表現をとくと開く` : KC_TST ? kcGoing(KC_TST) : `やった表現をまぜて${KC_TN}問${tb == null ? '' : `、最高 ${tb} / ${KC_TN}`}`, left = g ? g.ids.filter(id => !kcGot(id)).length : 0;
+  const tst = need > 0 ? `あと${need}つの表現をとくと開く` : KC_TST ? (kcTstSync(), kcGoing(KC_TST)) : `やった表現をまぜて${KC_TN}問${tb == null ? '' : `、最高 ${tb} / ${KC_TN}`}`, left = g ? g.ids.filter(id => !kcGot(id)).length : 0;
   const go = due ? ['kcRevGo', '', '復習する', `覚えた表現、${due}問`] : g ? ['kcSetGo', g.id, any ? '続きから' : 'はじめる', `${esc(g.name)}、${left}問`] : ['kcTestGo', '', 'ランダムテスト', tst];
   const seg = [['set', '基礎'], ['long', '標準'], ['hard', '発展'], ['list', '一覧']].map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" data-act="kcTab" data-t="${k}"><span>${t}</span></button>`).join('');
   return `${studyHead()}<div class="k-dpage k-kch" style="--hero-bg:var(--d-chu)"><section class="k-dh" aria-label="会話問題">${any ? '' : `<div class="kc-eg" aria-hidden="true">${paTalk(kcPeek(g))}</div>`}<h2 class="k-dh-t">会話問題</h2><p class="k-dh-meta">会話の空所に入る表現をえらぶ</p>${prog}
@@ -7152,7 +7222,7 @@ function viewKc(){
       ${go[0] === 'kcTestGo' ? '' : `<button class="k-dsub" data-act="kcTestGo"><span class="t"><span class="t1">ランダムテスト</span><span class="t2">${tst}</span></span>${need > 0 ? KC_LOCK : K_ICO.chev}</button>`}</div></section>
   <div class="k-sent" id="dksent" aria-hidden="true"></div><div class="k-segw"><div class="k-segc n4" role="tablist" aria-label="章">${seg}</div></div>
   <div class="kc-pg">${kcHead(tab)}${tab === 'long' ? kcLongs() : tab === 'hard' ? kcLongs(true) : tab === 'list' ? kcList() : kcSets(any)}</div>
-  <header class="k-mini" inert><div class="k-mini-in"><span></span><p class="k-mini-t">会話問題</p></div></header></div>`;
+  <header class="k-mini" inert><div class="k-mini-in"><span></span><p class="k-mini-t">会話問題</p><div class="k-dh-r"></div></div></header></div>`;
 }
 /* a group's sheet, as a block's: its five, 始める, its long conversation, and the table to learn them by (kcPoint) */
 function kcSheet(id){
@@ -7319,8 +7389,9 @@ function listTab(d){
     <div class="words ${route.red ? 'redsheet' : ''}" id="wordlist">${wordRows(d)}</div>
   </div>`;
 }
-/* what 続きから (studyDeck) would start, as pickSet chooses it (with the おさらい startQuiz adds to reviews): where (its block, else
-   the deck), what (復習, 新しい単語, 派生語, ほかの意味), how many. blk: the one block it starts in, for ▶ いま */
+/* what the deck page's white button (studyDeck) would start, as pickSet chooses it (with the おさらい startQuiz adds to reviews): where (its block, else
+   the deck), what (復習, 新しい単語, 派生語, ほかの意味), how many. blk: the one block it starts in, for ▶ いま. nw: what
+   新しい単語をやる (studyDeckNew) would start instead */
 function deckGo(d, nw = false){
   const k = counts([d.id]), cards = pickSet(nw ? {deckIds: [d.id], kind: 'new', extraNew: true} : {deckIds: [d.id], extraNew: k.due === 0 && k.newToday === 0});
   if (nw && !cards.length) return null;
@@ -7333,7 +7404,8 @@ function deckGo(d, nw = false){
   return {n: cards.length + sd, blk, rev: rev || !cards.length, what: kinds[0] === '新しい単語' ? kinds[0] : kinds.join('と'), line: `${where}${kinds.join('と')}`};
 }
 /* a deck's page (S/decks): the band in the deck's colour — ‹, ✓ 使っている (＋ 使う) and ⋯, the big cover, the name and what it is,
-   how far (覚えた % once round, else 学習済み %, and the bar), 続きから with what it starts, 高速仕分け (a deck you made: 単語を追加,
+   how far (覚えた % once round, else 学習済み %, and the bar), the white button with what it starts (reviews while any are due,
+   and then 新しい単語をやる right under it; else the new words themselves), 高速仕分け (a deck you made: 単語を追加,
    まとめて取りこむ) — then ブロック | 単語一覧 (it stops under the bar that comes down with the name), the line of what is left,
    the blocks, 使うのをやめる. A deck of one block has no switch: its list comes right away */
 function viewDeck(){
@@ -7419,7 +7491,7 @@ function secSheet(d, i){
         ${done ? `<div class="bs-more all">${bi.rb ? `派生語とほかの意味まで、<span class="nw">全部覚えた</span>` : `全部学習済み、<span class="nw">全部覚えるまであと${bi.toM}</span>`}</div>` : more.length ? `<div class="bs-more">${more.map(s => `<span class="nw">${s}</span>`).join('、')}</div>` : ''}</div>
       <button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
     <div class="bs-q">どの単語をやる？</div>
-    <div class="chs" role="radiogroup" aria-label="どの単語をやる？">${ch('auto', 'おまかせ', !left ? '覚えた単語で練習' : !nx.rev ? '新しい単語から' : nNew ? '復習 → 新しい単語' : '復習から', auto, '問', !!auto && (!!left || !nExtra))}${nNew || done ? ch('new', 'まだの単語', '新しく覚える', nNew, '語', !auto) : ch('extra', '派生語・意味', '1語に1つずつ', nExtra, '語', !!nExtra && (!left || !auto))}${ch('learn', '学習中', '覚えかけを練習', nLearn, '語', false)}${ch('weak', '苦手', plusLocked() ? '極プラス' : `${S.settings.drillMin || 2}回以上まちがえた`, nWeak, '語', false, ' weak')}</div>
+    <div class="chs" role="radiogroup" aria-label="どの単語をやる？">${ch('auto', 'おまかせ', !left ? '覚えた単語で練習' : !nx.rev ? '新しい単語から' : nNew ? '復習 → 新しい単語' : '復習から', auto, '問', !!auto && (!!left || !nExtra))}${nNew || done ? ch('new', 'まだの<wbr>単語', '新しく覚える', nNew, '語', !auto) : ch('extra', '派生語・<wbr>意味', '1語に1つずつ', nExtra, '語', !!nExtra && (!left || !auto))}${ch('learn', '学習中', '覚えかけを練習', nLearn, '語', false)}${ch('weak', '苦手', plusLocked() ? '極プラス' : `${S.settings.drillMin || 2}回以上まちがえた`, nWeak, '語', false, ' weak')}</div>
     <button class="btn btn-primary btn-block btn-go" data-act="secGo" data-i="${i}">${I.play}スタート</button>
     <button class="link bs-list" data-act="secList" data-i="${i}">この${t}語を一覧で見る${I.right}</button>`);
 }
@@ -7665,6 +7737,7 @@ function runGet(){ let o = null; try { o = JSON.parse(lsGet(RUN_KEY) || 'null');
 const runSet = o => lsSet(RUN_KEY, JSON.stringify(o));
 const runAdd = (r, ok) => runSet(ok ? {n: r.n + 1, b: Math.max(r.b, r.n + 1)} : {n: 0, b: r.b});
 function achHour(){ return new Date().getHours(); }   // the device's clock (a function, so a test can set the hour)
+function hourMark(b){ const hr = achHour(); if (hr >= 2 && hr < 4) b.ow = 1; else if (hr >= 5 && hr < 7) b.lk = 1; return b; }   // 夜ふかし / 早起き (2:00–3:59 is still the day before: the day starts at 4:00)
 const isPfKey = f => f === 'pf' || f.startsWith('pf_');
 /* what the records say now: the numbers each badge is reached by (the slow ones, null, worked out when asked) */
 function achCtx(){
@@ -7721,7 +7794,7 @@ function achMerge(L, R){
 }
 /* a set's end: an all-Perfect set (5 questions or more, every one Perfect at the first answer) and a study day after 3+ days off */
 function achCount(its){
-  if (!Q.pfKey && its.length >= 5 && its.every(x => x.tier === 4)) { Q.pfKey = 'pf_' + DEV; bumpDaily({[Q.pfKey]: 1}); }
+  if (!Q.pfKey && its.length >= 5 && its.every(x => x.tier === 4)) { Q.pfKey = 'pf_' + DEV; Q.pfDay = dayIdx(); bumpDaily({[Q.pfKey]: 1}); }
   if (!todayStat().cb) { const t = dayIdx(); let last = null;
     for (const [k, d] of Object.entries(S.daily)) { const i = Math.round(Date.parse(k) / DAY); if (i < t && d && (d.n || 0) + (d.sw || 0) > 0 && (last === null || i > last)) last = i; }
     if (last !== null && t - last - 1 >= 3) bumpDaily({cb: 1}); }
@@ -8143,7 +8216,7 @@ function djRender(){
   DJ.answered = false; DJ.wait = false;
   const cells = DJ.qs.map((x, k) => x.ok === true ? 'ok' : x.ok === false ? 'ng' : k === DJ.i ? 'now' : '').map(x => x ? `<i class="${x}"></i>` : '<i></i>').join('');
   const kind = c.isD ? '（派生語）' : c.isS || q.si > 0 ? '（ほかの意味）' : '';
-  const say = `<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc(s.p)}" aria-label="発音を聞く">${QI.say}</button>`;
+  const say = `<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc(s.p)}" data-m="${esc(s.m)}" aria-label="発音を聞く">${QI.say}</button>`;
   const card = `<div class="qpos"><span class="pos">${esc(s.p || '—')}</span></div><div class="w-line">${wordHTML(c, s)}${say}</div>${c.isD ? `<div class="qask">← ${esc(c.parent.w)}の派生語</div>` : ''}`;
   $('#screen').innerHTML = `<div class="screen-in study v2 dj t-e2j">
     <div class="qtop"><button class="iconbtn qx" data-act="djQuit" aria-label="やめる（不合格になる）"><span>${QI.x}</span></button><p class="qcount num" aria-label="${n}問のうち${DJ.i + 1}問目"><b>${DJ.i + 1}</b>/${n}</p><span></span></div>
@@ -8156,7 +8229,7 @@ function djRender(){
   fitCheck(); fitWord();
   DJ.t0 = performance.now(); DJ.lock = DJ.t0 + 250;
   djClock();
-  if (S.settings.autoSpeak) playWord(c.w, s.p);
+  if (S.settings.autoSpeak) playWord(c.w, s.p, false, s.m);
 }
 /* the 6 seconds: they run on while the app is out of view (a test: no looking it up) */
 function djClock(){
@@ -8255,9 +8328,9 @@ function recNums(){
   let started = decks().filter(d => deckStats(d).r > 0); if (!started.length) started = activeIds().map(deckById).filter(Boolean);
   const ids = started.map(d => d.id), all = cardsOf(ids), allD = [...new Set(started.flatMap(d => d.dcards))];
   let m = 0, l = 0, sl = 0, stot = 0, sc = 0, dm = 0, dl = 0;
-  for (const c of all) { const s = status(prog(c)); if (s === 'master') m++; else if (s === 'learn') l++;
+  for (const c of all) { const s = status(prog(c)); if (s === 'master') m++; else if (s === 'learn' && isReview(prog(c))) l++;   // a word only sorted as 知らない is still まだ, as on the deck page
     const k = learnedSenses(c); sl += k; stot += c.s.length; if (c.s.length > 1 && k === c.s.length) sc++; }
-  for (const c of allD) { const s = status(prog(c)); if (s === 'master') dm++; else if (s === 'learn') dl++; }
+  for (const c of allD) { const s = status(prog(c)); if (s === 'master') dm++; else if (s === 'learn' && isReview(prog(c))) dl++; }
   // all the decks for the numbers at the top
   const mAll = cardsOf(decks().map(d => d.id)).filter(c => status(prog(c)) === 'master').length;
   let days = 0, time = 0, tot = 0, totC = 0, rn = 0, rc = 0;
@@ -8387,6 +8460,9 @@ const kVeil = sub => {
 };
 /* a choice of 2-4: the one chosen on a white pill (on: the value shown as chosen, e.g. an older saved value's nearest) */
 const kOpts = (k, opts, lab, sub, on = S.settings[k], cls = '') => `<div class="k-srow chc"><span class="lab">${lab}</span>${kSub(sub)}<div class="k-opts${cls}" role="group" aria-label="${lab}">${opts.map(([v, l]) => `<button aria-pressed="${on === v}" data-act="set" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div></div>`;
+/* what a set of new words holds: 混ぜる (meanings and derivatives take turns with headwords) or 見出し語だけ; not shown when neither is studied */
+const newMixRow = () => { const w = [S.settings.senseCards && 'ほかの意味', S.settings.deriv && '派生語'].filter(Boolean).join('と'); if (!w) return '';
+  return kOpts('newMix', [['mix', `${S.settings.senseCards ? 'ほかの意味' : '派生語'}もまぜる`], ['head', '見出し語だけ']], '新しい単語に出すもの', headFirst() ? `${w}は、見出し語のあとに出る` : `覚えた単語の${w}もまざる`, headFirst() ? 'head' : 'mix'); };
 const kGo = (act, lab, sub, val = '', more = '') => `<button class="k-srow" data-act="${act}"${more}>${kTxt(lab, sub)}${val ? `<span class="val"><span class="vt">${val}</span>${K_CHEV}</span>` : K_CHEV}</button>`;
 const kGroup = rows => `<div class="k-grp">${rows.filter(Boolean).join('')}</div>`;
 const kSec = (t, body, cls = '') => `<section class="k-sec${cls}"><div class="k-sec-h"><h2 class="k-sec-t">${t}</h2></div>${body}</section>`;
@@ -8793,7 +8869,7 @@ function uvFreeRow(D, x){
    asked first (one download serves both) */
 function univListDone(ok){
   const b = $('#exsave');
-  if ($('#sheetroot .k-uv-pick')) { if (ok || !univStore().list) univSheet(true); }
+  if ($('#sheetroot .k-uv-pick')) { if (!$('#univq') && (ok || !univStore().list)) univSheet(true); }   // the list already up: not drawn again under the typing
   else if (ok && b) examSheet(b.dataset.v, true);
   else if (ok) plusDraw();   // the purchase sheet with no 志望校 yet: how many there are to choose from
 }
@@ -8884,7 +8960,7 @@ function viewSettings(){
   return `${topbar()}<header class="k-page-h scan-h"><button class="iconbtn scan-back" data-act="setBack" aria-label="記録にもどる">${I.left}</button><h1 class="k-page-t">設定</h1></header>
   <button class="k-merow" data-act="profSheet">${faceHTML('k-face', u ? u.displayName || '' : '')}<span class="txt"><span class="nm">${nick ? esc(nick) : 'ニックネームを決める'}</span>${nick ? '<span class="nt">ニックネームとアイコンを変える</span>' : ''}</span>${K_CHEV}</button>
   <section class="k-sec k-first">${kGroup([kGo('tipsSheet', '使い方')])}</section>
-  ${kSec('学習', goalCard() + kGroup([kStepRow('setSize', '問', 5, '1セットの問題数'),
+  ${kSec('学習', goalCard() + kGroup([newMixRow(), kStepRow('setSize', '問', 5, '1セットの問題数'),
     kOpts('timeLimit', [[0, 'なし'], [5, '5秒'], [10, '10秒'], [15, '15秒']], '1問の制限時間'),
     kOpts('dir', Object.entries(DIR_LABEL), '出題の向き', '自動は、覚え具合で切りかえる', s.dir || 'auto'),
     kOpts('mode', [['auto', '4択'], ['flash', 'カード']], '復習のしかた', '', isCardMode() ? 'flash' : 'auto')]))}
@@ -8892,7 +8968,7 @@ function viewSettings(){
   ${kSec('志望校', kGroup([kGo('univSheet', '大学', '英文の何％が読めるかが出る', univSlug() ? esc(s.univNm || '選んだ大学') : '選ばない'), univSlug() ? examSetRow() : '']))}${plusSec()}
   ${kSec('表示', kGroup([kOpts('zoom', [[0.92, '小さめ'], [1, 'ふつう'], [1.12, '大きめ']], '文字の大きさ', '', s.zoom || 1, ' size'),
     kOpts('theme', [['auto', '自動'], ['light', 'オフ'], ['dark', 'オン']], 'ダークモード', '', s.theme || 'auto')]))}
-  ${kSec('音と振動', kGroup([kSw('autoSpeak', '単語を自動で読み上げる', 'オフにすると、聞き取りの問題も出ない'),
+  ${kSec('音と振動', kGroup([kSw('autoSpeak', '単語を自動で読み上げる', kPhrases('オフにすると、聞き取りの問題も出ない')),
     kOpts('rate', [[0.75, 'ゆっくり'], [0.95, 'ふつう'], [1.15, '速め']], '例文の読み上げの速さ'), kSw('sfx', '効果音'), kSw('haptic', '振動')]))}
   ${IS_APP ? kSec('通知', kGroup([`<button class="k-srow" role="switch" aria-checked="${remGet().on}" data-act="remindToggle">${kTxt('毎日のリマインダー')}<span class="k-sw" aria-hidden="true"></span></button>`,
       remGet().on ? kGo('remindSheet', '知らせる時刻', '', remGet().t) : '']))
@@ -8901,11 +8977,11 @@ function viewSettings(){
       <div class="k-srow">${kTxt('ユーザーID', Acct.uid === u.uid && Acct.id ? `<span class="k-idv">${fmtId(Acct.id)}</span>` : '準備中…')}${Acct.uid === u.uid && Acct.id ? '<button class="btn btn-ghost btn-sm" data-act="copyId">コピー</button>' : ''}</div>
       ${IS_APP ? '' : kGo('codeSheet', '特典コード', isPlus() ? `極プラス（${esc(plusWhy())}）` : 'コードを持っていたら、ここで使う')}${Acct.admin && !IS_APP ? kGo('devSheet', '開発者メニュー', 'コードを作る・見る') : ''}${kGo('signOut', 'ログアウト', 'この端末の記録は残る')}${kGo('delAcctSheet', 'アカウントを削除', 'アカウントと、そこに保存した記録を消す')}`
       : kGo('signIn', 'ログインして記録を保存', 'スマホを変えても、続きからできる'), saveRow])) : ''}
-  ${kSec('データ', kGroup([IS_WEB && FIREBASE ? '' : saveRow, kGo('backup', 'バックアップをとる', 'ファイルに保存'), kGo('restoreSheet', 'バックアップから戻す', 'いまの記録は、ファイルの記録に置きかわる')]))}
+  ${kSec('データ', kGroup([IS_WEB && FIREBASE ? '' : saveRow, kGo('backup', 'バックアップをとる', 'ファイルに保存'), kGo('restoreSheet', 'バックアップから戻す', kPhrases('いまの記録は、ファイルの記録に置きかわる'))]))}
   ${kSec('アプリについて', kGroup([kGo('showOnboard', 'アプリのしくみ'), IS_WEB ? kGo('privacySheet', '記録とプライバシー') : '',
     `<a class="k-srow" href="https://forms.gle/56xaeGjnA7WYgS3V6" target="_blank" rel="noopener">${kTxt('お問い合わせ')}${K_CHEV}</a>`,
     IS_WEB ? `<a class="k-srow" href="/?home">${kTxt('極のサイト', '英単語の意味と入試データ')}${K_CHEV}</a>` : '']))}
-  <section class="k-sec">${kGroup([`<button class="k-srow danger" data-act="resetSheet">${kTxt('学習記録をリセット', '覚えた単語と連続日数が消える、単語帳は残る')}</button>`])}</section>
+  <section class="k-sec">${kGroup([`<button class="k-srow danger" data-act="resetSheet">${kTxt('学習記録をリセット', kPhrases('覚えた単語と連続日数が消える、単語帳は残る'))}</button>`])}</section>
   <footer class="k-cfoot"><span class="k-logo" aria-hidden="true">${BRAND ? `<i style="--brand:url(${BRAND})"></i>` : '極'}</span><p>極（きわみ）</p></footer>`;
 }
 /* the value rows' sheets: one row a choice, ✓ on the one chosen */
@@ -9013,7 +9089,9 @@ function markPhrase(sentence, word){
 }
 function markWord(sentence, word){
   if (/\s/.test(String(word).trim())) { const ph = markPhrase(sentence, word); if (ph) return ph; }
-  const s = esc(sentence); const w = word.replace(/\b(A|B|one's)\b/g,'').trim().split(/\s+/)[0] || word;
+  const core = String(word).trim().replace(/^(the|a|an)\s+/i, '');   // the Arctic, the Ice Age: look for Arctic / Ice Age, never some other the
+  if (core !== String(word).trim() && /\s/.test(core)) { const ph = markPhrase(sentence, core); if (ph) return ph; }
+  const s = esc(sentence); const w = core.replace(/\b(A|B|one's)\b/g,'').trim().split(/\s+/)[0] || word;
   if (w.length < 3) return s;
   const m = gapOf(sentence, w);   // the word スペル blanks: the headword or a form of it before a look-alike (clay, not class)
   return m ? esc(sentence.slice(0, m.index)) + `<span class="mark">${esc(m[0])}</span>` + esc(sentence.slice(m.index + m[0].length)) : s;
@@ -9041,7 +9119,12 @@ const gapOf = (sentence, word) => {
 };
 function blankWord(sentence, word){
   const m = gapOf(sentence, word);
-  return m ? `${esc(sentence.slice(0, m.index))}<span class="mark">＿＿＿</span>${esc(sentence.slice(m.index + m[0].length))}` : '';
+  if (!m) return '';
+  const w = spellNorm(word), gaps = [m, ...[...sentence.matchAll(/[a-z]+/gi)].filter(x => x.index !== m.index && isForm(spellNorm(x[0]), w))]   // the word again in the same sentence (the Pacific Ocean … the largest ocean) is blanked too
+    .sort((a, b) => a.index - b.index);
+  let out = '', at = 0;
+  for (const x of gaps) { out += `${esc(sentence.slice(at, x.index))}<span class="mark">＿＿＿</span>`; at = x.index + x[0].length; }
+  return out + esc(sentence.slice(at));
 }
 
 /* ---------- quiz ---------- */
@@ -9065,7 +9148,7 @@ function startQuiz(opts={}){
        flash: opts.flash || S.settings.mode === 'flash', start:Date.now(), opts, plus: isPlus(),   // plus: 極プラス when the set started (its results' line about the exam day keeps to that)
        veil: !!S.settings.veil && !veilLocked()};   // 4択の選択肢を隠す for this whole set (VEIL_PLUS): a lock or 極プラス coming in the middle changes it from the next set
   Q.queue = Q.items.map((_,i) => i);
-  for (const c of sd) { Q.items.push({c, p0: clone(prog(c)), type: Q.flash ? null : 'e2j', first: null, tries: 0, check: true, sameDay: true}); Q.queue.push(Q.items.length - 1); }
+  for (const c of sd) { Q.items.push({c, p0: clone(prog(c)), type: Q.flash ? null : backType(c, 'e2j'), first: null, tries: 0, check: true, sameDay: true}); Q.queue.push(Q.items.length - 1); }
   if (sd.length) prefetchAudio(sd);
   audioCtx(); prefetchAudio(cards);
   // the マナーモード hint: from the second set on (on the very first card it covered × and 1問もどす)
@@ -9086,6 +9169,8 @@ function qType(c, p){
   if (d === 'j2e') return toJ.includes(t) ? t : jType;
   return Math.random() < 0.5 ? (toJ.includes(t) ? 'e2j' : t) : (toJ.includes(t) ? t : jType);
 }
+// a question asked again (おさらい, もう一度, after missed spellings) keeps to 出題の向き; under 自動 it is `auto`
+const backType = (c, auto) => { const d = S.settings.dir || 'auto'; if (d === 'auto') return auto; const j = d === 'j2e' || (d === 'mix' && Math.random() < 0.5); return !j ? 'e2j' : c.isD ? 'dform' : 'j2e'; };
 function baseType(c, p){
   // a word you haven't learned yet can't really be tested: it starts as a card you grade yourself
   if (Q.flash || !isReview(p)) return 'flash';
@@ -9213,9 +9298,14 @@ function pickForms(c){
   const all = decks().flatMap(d => d.dcards);
   const sameStart = shuffle(all.filter(x => x.p === c.p && x.w !== c.w && x.w[0] === c.w[0]));
   const others = shuffle(all.filter(x => x.p === c.p && x.w !== c.w));
+  // a word of the same part of speech that shares a piece of the meaning (societal / social 「社会の」, soybean / soy 「大豆」)
+  // is a right answer too: never a wrong option (economic 「経済の」 / economical 「経済的な」 share no piece, so they stay)
+  const same = m => sharesPiece(c.m, m) || sameCore(c.m, m);
+  const twin = w => isNear(c.w, w) || (w === c.parent.w ? c.parent.s.some(s => s.p === c.p && same(s.m)) : c.parent.fam.some(f => f.w === w && f.p === c.p && same(f.m)))
+    || all.some(x => x.w === w && x.p === c.p && same(x.m));
   const picked = [], seen = new Set([c.w]);
   for (const w of [...shuffle(fam), ...sameStart.map(x => x.w), ...others.map(x => x.w)]) {
-    if (picked.length >= 3) break; if (seen.has(w)) continue; seen.add(w); picked.push(w);
+    if (picked.length >= 3) break; if (seen.has(w)) continue; seen.add(w); if (twin(w)) continue; picked.push(w);
   }
   const subOf = w => w === c.parent.w ? c.parent.m : (c.parent.fam.find(f => f.w === w)?.m || all.find(x => x.w === w)?.m || '');
   return shuffle([{card:c, text:c.w, sub:c.m, ok:true}, ...picked.map(w => ({card:null, text:w, sub:subOf(w), ok:false}))]);
@@ -9247,7 +9337,7 @@ const looseW = k => k.replace(/(^|\s)(a|b|one's|oneself|someone|something|sb|sth
 const NEAR = new Map();
 /* and single words the same way, whose meanings have no piece in common for alike to find: elect to do 「～することにする」 is
    decide / resolve to do / determine's 「決める・決心する」 (2026-11-18 報告: elect's 4択) */
-const NEAR_W = [['elect', 'decide'], ['elect', 'resolve'], ['elect', 'determine'], ['omit', 'fail'], ['omit', 'failure']];   // omit to do 「～し忘れる、怠る」 = fail to do 「～しない」
+const NEAR_W = [['elect', 'decide'], ['elect', 'resolve'], ['elect', 'determine'], ['omit', 'fail'], ['omit', 'failure'], ['invite', 'ask']];   // invite 「～に（…するよう）頼む」 = ask 人 to do; omit to do 「～し忘れる、怠る」 = fail to do 「～しない」
 for (const [a, b] of [...(EXTRA.near || []), ...NEAR_W]) for (const [x, y] of [[a, b], [b, a]]) { const k = normW(x); if (!NEAR.has(k)) NEAR.set(k, new Set()); NEAR.get(k).add(normW(y)); }
 const isNear = (a, b) => !!NEAR.size && !!NEAR.get(normW(a))?.has(normW(b));
 /* every built-in headword and derivative card by its spelling (a word in two decks has two cards) */
@@ -9473,7 +9563,7 @@ const metSenses = c => S.settings.senseCards && !c.isS && !c.isD ? c.s.filter((_
    reviews on two later days — 「2回」, 「もう1回」 once one is done, nothing for a 知ってる word waiting for its check */
 const rightLeft = p => { const n = settleLeft(p); return n === 2 ? '2回' : n === 1 && (p.s1 != null || p.sd != null) ? 'もう1回' : ''; };
 function lockNote(c, i){
-  if (senseState(c, i) === 'n') return '次に出題';
+  if (senseState(c, i) === 'n') return headFirst() ? 'これから' : '次に出題';
   const p = senseProg(c, i - 1);
   return isReview(p) ? `${i === 1 ? `${esc(c.w)} ` : `${i}つ目の意味`}の復習で${rightLeft(p)}正解すると出題` : `${i}つ目を覚えると出題`;
 }
@@ -9684,7 +9774,7 @@ function renderQ(){
   if (it.si == null) it.si = senseFor(it.c, it.p0);
   if (it.type === 'ctx' && !it.c.isS) { const x = scanCtx(it.c); if (x && x.si >= 0 && openIdx(it.c).includes(x.si)) it.si = x.si; }   // your passage's sentence is about the meaning chosen there
   if (it.sameDay && !Q.sdShown) { Q.sdShown = true; const k = Q.items.filter(x => x.sameDay).length; setTimeout(() => Q && toast(`ここから今日のおさらい（${k}語）`), 60); }
-  if (it.tries > (isSpell(it.type) ? 1 : 0) && (isSpell(it.type) || it.type === 'odd')) it.type = it.c.isD ? 'dform' : 'e2j';   // a missed spelling comes back as spelling once
+  if (it.tries > (isSpell(it.type) ? 1 : 0) && (isSpell(it.type) || it.type === 'odd')) it.type = backType(it.c, it.c.isD ? 'dform' : 'e2j');   // a missed spelling comes back as spelling once
   if (it.lis == null) { it.lis = lisFor(it); if (it.lis) it.type = 'lis'; }   // 聞き取り is decided once, when the question first comes up
   if (it.type === 'lis' && (it.tries > 0 || lisOff())) it.type = 'e2j';         // asked again after a miss: with the spelling
   Q.cur = it; Q.answered = false; Q.hint = 0; Q.gaveUp = false; Q.picked = null; Q.typed = ''; Q.asForm = ''; Q.revealed = null; Q.drop = false;   // a card that comes back starts face down again
@@ -9694,10 +9784,10 @@ function renderQ(){
   const c = it.c, type = it.type, left = Q.queue.length, sense = c.s[it.si] || c.s[0];
   const fresh = type === 'flash' && !isReview(it.p0), clock = timed(type) && !fresh && !it.check;   // no clock while a word is brand new, nor on its check later in the set
   const live = clock && type !== 'flash' && it.first === null;   // speed decides the grade only on a review's first answer
-  const sayBtn = `<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc(sense.p)}" aria-label="発音を聞く">${QI.say}</button>`;
+  const sayBtn = `<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc(sense.p)}" data-m="${esc(sense.m)}" aria-label="発音を聞く">${QI.say}</button>`;
   const form = formOf(c, sense), wline = (s = sense) => `<div class="w-line">${wordHTML(c, s)}${sayBtn}</div>`;   // the word, its 🔊 on its right
   const multi = c.cat ? `<span class="cat">${esc(c.cat)}</span>` : '';   // no 「意味 Nつ」 on a question: it read as "choose N"; the answer side shows the meanings
-  const from = c.isD ? `<div class="qfrom"><b class="fw" lang="en">${esc(c.parent.w)}</b><span>${esc(c.parent.m)}</span>の派生語</div>` : '';
+  const from = c.isD ? `<div class="qfrom"><b class="fw" lang="en">${esc(c.parent.w)}</b><span>${esc(useMeaning(c.parent.m, c.w))}</span>の派生語</div>` : '';
   let card, body = '';
   if (c.isS && (type === 'e2j' || type === 'snew' || (type === 'flash' && !it.flip))) {
     const known = c.parent.s.filter((_, i) => i !== c.si && 'ml'.includes(senseState(c.parent, i))).map(x => x.m);
@@ -9714,7 +9804,7 @@ function renderQ(){
     if (type === 'odd') card += `<div class="qask">この単語の意味<b>ではない</b>ものは？</div>`;
     else if (type === 'e2j' && it.si > 0) card += `<div class="qask">${it.si + 1}つ目の意味は？</div>`;
   } else if (type === 'dform' || type === 'dspell') {
-    card = `${from}<div class="qpos"><span class="pos">${esc(c.p)}</span><span class="qposname">${POS_NAME[c.p] || ''}</span></div><div class="qmean">${esc(c.m)}</div>`;
+    card = `${from}<div class="qpos"><span class="pos">${esc(c.p)}</span><span class="qposname">${POS_NAME[c.p] || ''}</span></div><div class="qmean">${esc(qm(c.m))}</div>`;
     if (type === 'dspell' && c.e) { const b = blankWord(c.e, c.w); if (b) card += `<div class="qex" lang="en">${b}</div>`; }
   } else if (type === 'spell') {
     const met = metSenses(c);
@@ -9766,7 +9856,7 @@ function renderQ(){
   // the first 4択 against the clock: めくる says what the bar means; the choices show, and the bar and the speed count start, only once it is closed
   if (live && type !== 'lis' && !Q.opts.practice && tutNew('rate1') && tutSay('rate1', tutLine('rate1'), $('#screen .qstage'), 'top', () => { $('#choices')?.classList.remove('wait'); if (Q?.cur === it && !Q.answered) { Q.t0 = performance.now(); go(); } })) { stopCountdown(); $('#choices')?.classList.add('wait'); }
   else { go(); if (!Q.opts.practice && (fresh || it.check)) tutCard(it, fresh); }
-  if (S.settings.autoSpeak && (type === 'e2j' || type === 'snew' || (type === 'flash' && !it.flip) || type === 'odd' || type === 'ctx')) playWord(c.w, sense.p);
+  if (S.settings.autoSpeak && (type === 'e2j' || type === 'snew' || (type === 'flash' && !it.flip) || type === 'odd' || type === 'ctx')) playWord(c.w, sense.p, false, sense.m);
   if (isSpell(type)) $('#spellin')?.focus();   // at once, inside the tap that led here: only then does iPhone open the keyboard
   prefetchAudio(Q.queue.slice(1, 3).map(i => Q.items[i].c));
 }
@@ -9782,7 +9872,7 @@ function lisFor(it){
   const c = it.c, p = it.p0, t = it.type;
   if (c.isS || it.check || it.tries || t === 'flash' || !(p?.nl || (c.isD ? t === 'e2j' : ['e2j', 'j2e', 'odd'].includes(t)))) return false;
   if (!S.settings.autoSpeak || S.settings.dir === 'j2e' || !isReview(p) || p.s < 4 || lisOff() || !/^[a-z][a-z' -]*$/i.test(c.w)) return false;
-  const k = audioKey(c.w, (c.s[it.si] || c.s[0]).p);
+  const k = audioKey(c.w, (c.s[it.si] || c.s[0]).p, (c.s[it.si] || c.s[0]).m);
   if (!AUD_A[k]) return false;
   if (!homophones) {   // words that sound the same as another word (right / write) can't be told apart by ear
     const by = {}; homophones = new Set();
@@ -9801,13 +9891,14 @@ function lisStart(it, pos, clock, live, tap=false){
     if (clock) clockRun(slowMs('lis'), () => timeUp(it), 'lis', live);
   };
   if (IOS && !tap) lastTap = performance.now();
-  playWord(it.c.w, pos, tap).then(ok => ok ? go() : setTimeout(go, 1200));
-  setTimeout(go, (AUD_A[audioKey(it.c.w, pos)]?.[2] || 1500) + 4000);   // the clock starts even if the audio never reports its end
+  const m = (it.c.s[it.si] || it.c.s[0])?.m;
+  playWord(it.c.w, pos, tap, m).then(ok => ok ? go() : setTimeout(go, 1200));
+  setTimeout(go, (AUD_A[audioKey(it.c.w, pos, m)]?.[2] || 1500) + 4000);   // the clock starts even if the audio never reports its end
 }
 function lisReveal(it, ok){
-  const c = it.c, p = (c.s[it.si] || c.s[0]).p, box = $('#qcard .qcard-in');
-  if (box) box.innerHTML = `<div class="qpos"><span class="pos">${esc(p || '—')}</span></div><div class="qword" lang="en">${esc(c.w)}</div><div class="back-pron">${ipaInline(c.w, p)}</div>`;
-  if (ok) playWord(c.w, p);   // once more with the spelling in front of you (after a miss the feedback plays it)
+  const c = it.c, p = (c.s[it.si] || c.s[0]).p, m = (c.s[it.si] || c.s[0]).m, box = $('#qcard .qcard-in');
+  if (box) box.innerHTML = `<div class="qpos"><span class="pos">${esc(p || '—')}</span></div><div class="qword" lang="en">${esc(c.w)}</div><div class="back-pron">${ipaInline(c.w, p, m)}</div>`;
+  if (ok) playWord(c.w, p, false, m);   // once more with the spelling in front of you (after a miss the feedback plays it)
 }
 function noSound(){
   const it = Q?.cur; if (!it || it.type !== 'lis' || Q.answered) return;
@@ -9890,7 +9981,7 @@ function answer(ok, grade){
   Q.answered = true; stopCountdown();
   // everything this answer changes, so 「1問もどす」 can put it back
   const snap = {it, queue: [...Q.queue], cleared: Q.cleared, combo: Q.combo, maxCombo: Q.maxCombo, prog: clone(prog(it.c)),
-    first: it.first, ok: it.ok, ms: it.ms, after: it.after, grade: it.grade, tier: it.tier, tries: it.tries, gaveUp: it.gaveUp, type: it.type, check: it.check, bump: null, rt: null};
+    first: it.first, ok: it.ok, ms: it.ms, after: it.after, grade: it.grade, tier: it.tier, tries: it.tries, gaveUp: it.gaveUp, type: it.type, check: it.check, bump: null, rt: null, day: dayIdx()};   // day: where its bump goes (1問もどす after 4:00 takes it from there)
   if (Q.gaveUp) it.gaveUp = true;   // わからない (set after the snapshot, so 1問もどす puts it back)
   const card = it.type === 'flash';
   (Q.hist ||= []).push(snap);
@@ -9914,7 +10005,7 @@ function answer(ok, grade){
     if (!ok && p.lg === 2) { p.s = Math.min(p.s, W[0]); p.due = Math.min(p.due, dayIdx() + 1); }
     p.u = Date.now(); setProg(it.c, p);
     it.first = g; it.ok = ok; it.ms = ms; it.after = p; it.grade = g; it.tier = 0;
-    snap.bump = {[XPK]: XP.chk}; xpOpen(); bumpDaily(snap.bump);   // its XP only (1問もどす takes it back)
+    snap.bump = hourMark({[XPK]: XP.chk}); xpOpen(); bumpDaily(snap.bump);   // its XP only, and 夜ふかし / 早起き (1問もどす takes them back)
   }
   else if (it.first === null) {
     const wasNew = !isReview(it.p0);
@@ -9932,7 +10023,7 @@ function answer(ok, grade){
     snap.xk = Q.opts.drill ? (xpDrilled(it.c) ? 'rep' : 'drill') : wasNew ? 'nw' : dayIdx(it.p0.last) === today ? 'rep' : 'rev';
     if (snap.xk === 'drill') xpDrilled(it.c, 1);
     snap.bump[XPK] = xpOf(snap.xk, ok, tier);
-    const hr = achHour(); if (hr >= 2 && hr < 4) snap.bump.ow = 1; else if (hr >= 5 && hr < 7) snap.bump.lk = 1;   // 夜ふかし / 早起き (2:00–3:59 is still the day before: the day starts at 4:00)
+    hourMark(snap.bump);
     xpOpen(); bumpDaily(snap.bump);
     // the first 正解 / もう一度 / 難しい on a new card: めくる says on the next card what it did (簡単 says it on its button)
     const tk = 'g' + g;
@@ -9953,7 +10044,7 @@ function answer(ok, grade){
     // a card you graded yourself already shows its answer: no sheet and no buzzer, it turns over at once (nextQ); もう一度 drops to the back
     sfx(ok ? 'ok' : 'tick'); if (ok) haptic(true);
     Q.drop = !ok;
-    if (!ok && !isReview(it.p0) && !Q.flash) { it.type = 'e2j'; it.check = true; }   // a new word marked もう一度 returns as a 英→日 4択: can you recall it now?
+    if (!ok && !isReview(it.p0) && !Q.flash) { it.type = backType(it.c, 'e2j'); it.check = true; }   // a new word marked もう一度 returns as a 4択 (英→日 under 自動): can you recall it now?
     Q.timer = setTimeout(nextQ);
     return;
   }
@@ -9970,7 +10061,7 @@ function answer(ok, grade){
    derivative), or both — only on the answer that settles the card, and only for a card not started or set aside yet.
    Called after setProg, so the unlock checks already see the new record */
 function opensNext(it, np){
-  if (!np || settled(it.p0) || !settled(np)) return '';
+  if (!np || headFirst() || settled(it.p0) || !settled(np)) return '';
   const c = it.c, fresh = x => !!x && !prog(x)?.sus && !isReview(prog(x));
   const sx = S.settings.senseCards && !c.isD ? (c.isS ? c.parent.sc?.[c.si] : c.sc?.[0]) : null;   // meaning si+2 (a headword: the 2nd)
   const sense = fresh(sx) && senseUnlocked(sx) ? `${sx.si + 1}つ目の意味` : '';
@@ -9985,7 +10076,7 @@ function srSay(t){ const r = $('#sr'); if (!r) return; r.textContent = ''; setTi
 /* 正解 on the question itself: the green ○ and the grade stay on the chosen line, the next review shows where わからない was,
    then on. A tap anywhere goes on at once (answered choices let taps through); 詳しく opens the sheet (fbOpen) */
 function inlineOK(it, np){
-  const c = it.c, p = (c.s[it.si] || c.s[0]).p, qb = $('#qbody');
+  const c = it.c, p = (c.s[it.si] || c.s[0]).p, m = (c.s[it.si] || c.s[0]).m, qb = $('#qbody');
   qb.classList.add('answered');   // the chosen option turns green with the grade it earned on its right; the others stay as they were
   if (it.tier > 0) qb.querySelector('.choice.ok')?.insertAdjacentHTML('beforeend', `<b class="rate crate">${RATE_NAME[it.tier]}</b>`);
   const dn = qb.querySelector('.dunrow') || qb.querySelector('.dunno');
@@ -9993,10 +10084,10 @@ function inlineOK(it, np){
   if (nx && lab) lab.innerHTML = `<span class="unlock">${nx}</span>`;
   if (dn) dn.outerHTML = `<div class="inl-fb" id="inlfb">${np ? `<span class="ivl">次は${ivlText(np.due - dayIdx())}</span>` : ''}${nx && !lab ? `<span class="unlock">${nx}</span>` : ''}<button class="fb-more" data-act="fbOpen">詳しく</button></div>`;
   const sc = $('.screen-in.study'); if (sc) sc.dataset.act = 'fbTap';
-  if (it.type === 'j2e' || it.type === 'dform') playWord(c.w, p); else if (it.type === 'lis') lisReveal(it, true);
+  if (it.type === 'j2e' || it.type === 'dform') playWord(c.w, p, false, m); else if (it.type === 'lis') lisReveal(it, true);
   let stay = {4: 600, 3: 600, 2: 750, 1: 1100}[it.tier || 2];
   if (nx) stay = Math.max(stay, 1100);   // time to see the badge
-  if (['j2e', 'dform', 'lis'].includes(it.type)) stay = Math.max(stay, Math.min(1500, (AUD_A[audioKey(c.w, p)]?.[2] || 600) + 150));   // the word it plays finishes first
+  if (['j2e', 'dform', 'lis'].includes(it.type)) stay = Math.max(stay, Math.min(1500, (AUD_A[audioKey(c.w, p, m)]?.[2] || 600) + 150));   // the word it plays finishes first
   Q.inl = {it, np}; Q.lockUntil = performance.now() + 250; Q.timer = setTimeout(nextQ, stay); haptic(true);
   srSay(`正解。${RATE_NAME[it.tier] || ''}`);
 }
@@ -10058,7 +10149,7 @@ function showFeedback(it, ok, np, back = -1, opt = {}){
   const qb = $('#qbody'); qb.classList.add('answered');
   if (it.type === 'lis' && !opt.quiet) lisReveal(it, ok);
   const no = (c.n && !c.isD) || obiTag(c) ? `<span class="no">${obiTag(c)}${c.n && !c.isD ? `No.${c.n}` : ''}</span>` : '';
-  const head = `<div class="fb-word"><div class="e-line">${wordHTML(c, s0, 'e-word')}<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc(pos0)}" aria-label="発音">${QI.say}</button>${no}</div><div class="e-pron">${ipaHTML(c)}</div></div>`;
+  const head = `<div class="fb-word"><div class="e-line">${wordHTML(c, s0, 'e-word')}<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc(pos0)}" data-m="${esc(s0?.m)}" aria-label="発音">${QI.say}</button>${no}</div><div class="e-pron">${ipaHTML(c)}</div></div>`;
   const near = ok && Q.cur === it ? Q.near : null;   // おしい: 難しい, and on only after the word is typed right once
   const asForm = ok && !near && Q.cur === it && isSpell(it.type) && Q.asForm;   // スペル: a form that fits the blank was typed (decided)
   const auto = ok && S.settings.autoNext && !opt.full && !near;
@@ -10069,6 +10160,8 @@ function showFeedback(it, ok, np, back = -1, opt = {}){
   // 正解 first and largest, then what you answered (struck through, and whose meaning it was); 押し間違えた sits on your answer
   const right = it.type !== 'flash' && !isSpell(it.type) ? Q.choices?.find(o => o.ok) : null;
   const isEn = t => /^[\x00-\x7F’‘]+$/.test(String(t || ''));
+  // a card only comes here with a miss when its time ran out (まだムリ opens no sheet): the sheet covers the turned card, so it says the meaning too
+  const flashOut = !ok && it.type === 'flash', asked = c.isD || c.isS ? c.m : s0?.m || c.m;
   let cmp = '';
   if (!ok && it.type !== 'flash') {
     const mine = isSpell(it.type) ? (Q.typed ? {text:Q.typed, sub:''} : null) : Q.picked;
@@ -10078,6 +10171,8 @@ function showFeedback(it, ok, np, back = -1, opt = {}){
     cmp = `<div class="cmp"><div class="cmp-row ok"><span class="cmp-l">正解</span><p class="cmp-t${rEn ? ' en' : ''}"${rEn ? ' lang="en"' : ''}>${rPos}<b>${esc(rt)}</b></p>${it.type === 'odd' && right ? `<small>${esc(right.sub)}</small>` : ''}</div>
       ${mine ? `<div class="cmp-row ng"><div class="cmp-a"><span class="cmp-l">あなたの答え</span><s${isEn(mine.text) ? ' lang="en" class="en"' : ''}>${esc(mine.text)}</s>${mine.sub ? `<small>${src(mine)}</small>` : ''}</div>${canUndo ? '<button class="cmp-undo" data-act="mistap">押し間違えた</button>' : ''}</div>`
         : Q.gaveUp && !Q.timedOut ? '<div class="cmp-row ng"><div class="cmp-a"><span class="cmp-l">あなたの答え</span><span class="cmp-dk">わからない</span></div></div>' : ''}</div>`;
+  } else if (flashOut) {
+    cmp = `<div class="cmp"><div class="cmp-row ok"><span class="cmp-l">正解</span><p class="cmp-t">${pos0 && !c.isD ? `<span class="pos">${esc(pos0)}</span>` : ''}<b>${esc(asked)}</b></p>${c.isD ? `<small>← <span lang="en">${esc(c.parent.w)}</span></small>` : ''}</div></div>`;
   } else if (near) {
     const [ai, an, bi, bn] = near.sp, mark = (w, i, n) => esc(w.slice(0, i)) + (n ? `<mark>${esc(w.slice(i, i + n))}</mark>` : '<mark class="gap"></mark>') + esc(w.slice(i + n));
     cmp = `<div class="cmp near"><div class="cmp-row ok"><span class="cmp-l">正解</span><b class="cw" lang="en">${mark(c.w, bi, bn)}</b></div>
@@ -10094,7 +10189,7 @@ function showFeedback(it, ok, np, back = -1, opt = {}){
   // a miss: that meaning's example (the word marked), then the table; nothing behind 詳しく
   const ux = it.type === 'use' ? useEx(c, it.si) : null;   // 語法: the question's own sentence, not the meaning's example
   const ex = ux || (s0?.e ? s0 : c.e ? {e: c.e, j: c.j} : null);
-  const exLine = (it.type !== 'ctx' ? scanCtxHTML(c) : '') + (ex && it.type !== 'flash' ? `<div class="fb-exrow"><div class="ex-t"><div class="fb-ex" lang="en">${ex.h || markWord(ex.e, c.w)}</div>${ex.j ? `<div class="fb-ja">${esc(ex.j)}</div>` : ''}</div><button class="sayex" data-act="sayex" data-w="${esc(ex.e)}" lang="ja" aria-label="例文を聞く">${QI.say}</button></div>` : '');
+  const exLine = (it.type !== 'ctx' ? scanCtxHTML(c) : '') + (ex && (it.type !== 'flash' || flashOut) ? `<div class="fb-exrow"><div class="ex-t"><div class="fb-ex" lang="en">${ex.h || markWord(ex.e, c.w)}</div>${ex.j ? `<div class="fb-ja">${esc(ex.j)}</div>` : ''}</div><button class="sayex" data-act="sayex" data-w="${esc(ex.e)}" lang="ja" aria-label="例文を聞く">${QI.say}</button></div>` : '');
   const pk = Q.picked, tip = !ok && pk?.tip && !tipLeaks(pk.tip, [c.isS ? c.parent : c, pk.card]) ? pk.tip : '';
   const miss = !ok && !near, fold = auto || !!near;   // a right answer: the short version first, 詳しく for the rest
   $('#fb').innerHTML = `${miss || near ? '<div class="fb-scrim" aria-hidden="true"></div>' : ''}<div class="fb v2 ${near ? 'near' : ok ? 'ok' : 'ng'}" ${auto ? 'data-act="fbTap"' : ''}><div class="fb-in"><span class="grab" aria-hidden="true"></span><div class="fb-sc">
@@ -10112,9 +10207,9 @@ function showFeedback(it, ok, np, back = -1, opt = {}){
   if (auto) Q.timer = setTimeout(nextQ, stay);
   if (opt.quiet) return;
   // let the error tone finish before the word plays
-  if (!ok || isSpell(it.type) || it.type === 'dform' || it.type === 'j2e' || it.type === 'use') setTimeout(() => { if (Q?.cur === it && Q.answered) playWord(c.w, (c.s[it.si] || c.s[0]).p); }, ok ? 0 : 230);   // not once 1問もどす has put it back face down
+  if (!ok || isSpell(it.type) || it.type === 'dform' || it.type === 'j2e' || it.type === 'use') setTimeout(() => { if (Q?.cur === it && Q.answered) playWord(c.w, (c.s[it.si] || c.s[0]).p, false, (c.s[it.si] || c.s[0]).m); }, ok ? 0 : 230);   // not once 1問もどす has put it back face down
   haptic(ok);
-  srSay(near ? `おしい。つづりは ${c.w}。正しく入力して次へ` : ok ? `正解。${RATE_NAME[it.tier] || ''}` : `不正解。正解は ${right ? right.text : c.w}`);
+  srSay(near ? `おしい。つづりは ${c.w}。正しく入力して次へ` : ok ? `正解。${RATE_NAME[it.tier] || ''}` : `不正解。正解は ${right ? right.text : flashOut && !it.flip ? asked : c.w}`);
 }
 let hapEl = null;
 function haptic(ok){
@@ -10173,7 +10268,7 @@ function undoAnswer(){
   if (h.first === null && !h.practice) {
     // the answer had scheduled the card: put its record back, stamped so a sync doesn't bring the answer back
     setProg(it.c, h.prog ? {...h.prog, u: Date.now()} : {st:0, last: Date.now()});
-    if (h.bump) bumpDaily(Object.fromEntries(Object.entries(h.bump).map(([k, v]) => [k, -v])));
+    if (h.bump) bumpDaily(Object.fromEntries(Object.entries(h.bump).map(([k, v]) => [k, -v])), h.day ?? dayIdx());
     if (h.xk === 'drill') xpDrilled(it.c, -1);   // drilled again, it earns its 1 again
     if (h.run) runSet(h.run);   // 連続正解 as it was before this answer
     if (h.rt && RT[h.rt]?.length) { RT[h.rt].pop(); try { localStorage.setItem('tangoloop.rt', JSON.stringify(RT)); } catch(e) {} }
@@ -10188,9 +10283,10 @@ function undoAnswer(){
   }
   Object.assign(it, {first: h.first, ok: h.ok, ms: h.ms, after: h.after, grade: h.grade, tier: h.tier, tries: h.tries, gaveUp: h.gaveUp, type: h.type, check: h.check});
   Object.assign(Q, {queue: h.queue, cleared: h.cleared, combo: h.combo, maxCombo: h.maxCombo, done: false, revealed: null});
-  if (Q.won && !h.practice && todayStat().g && !goalReached()) { bumpDaily({g: -1, [XPK]: -XP.goal}); Q.won = false; }
-  if (Q.xpSet) { bumpDaily({[XPK]: -Q.xpSet}); Q.xpSet = 0; }   // the set's 5 XP: given again when it ends again
-  if (Q.pfKey) { bumpDaily({[Q.pfKey]: -1}); Q.pfKey = null; }   // the set's all-Perfect is counted again when it ends again   // only this set's goal, and only if the undone answer un-reaches it
+  if (Q.won && (Q.wonDay ?? dayIdx()) !== dayIdx()) Q.won = false;   // a goal of the day before stays that day's
+  else if (Q.won && !h.practice && todayStat().g && !goalReached()) { bumpDaily({g: -1, [XPK]: -XP.goal}); Q.won = false; }
+  if (Q.xpSet) { bumpDaily({[XPK]: -Q.xpSet}, Q.xpDay ?? dayIdx()); Q.xpSet = 0; }   // the set's 5 XP: given again when it ends again
+  if (Q.pfKey) { bumpDaily({[Q.pfKey]: -1}, Q.pfDay ?? dayIdx()); Q.pfKey = null; }   // the set's all-Perfect is counted again when it ends again   // only this set's goal, and only if the undone answer un-reaches it
   renderQ();
   toast(`「${it.c.w}」をやり直します`);
 }
@@ -10202,7 +10298,7 @@ function mistap(it = Q?.cur){
   if (hr?.run && hr === Q.hist.at(-1)) runAdd(hr.run, true);   // 連続正解: the miss didn't break the run after all (nothing answered since)
   const h = Q.hist?.findLast(x => x.it === it && x.bump && 'n' in x.bump), kh = h?.bump.kc ? 1 : 0;   // a 知ってる check that was really right
   const xd = h?.xk === 'rev' ? XP.rev - XP.miss : 0;   // its XP: a review's 正解 instead of its miss
-  bumpDaily({...(kh ? {c:1, rc: isReview(it.p0) ? 1 : 0, kh} : {c:1, rc: isReview(it.p0) ? 1 : 0}), ...(xd ? {[XPK]: xd} : {})});
+  bumpDaily({...(kh ? {c:1, rc: isReview(it.p0) ? 1 : 0, kh} : {c:1, rc: isReview(it.p0) ? 1 : 0}), ...(xd ? {[XPK]: xd} : {})}, h?.day ?? dayIdx());   // the day of its answer
   if (h) { h.bump.c++; if (isReview(it.p0)) h.bump.rc++; if (kh) h.bump.kh = (h.bump.kh || 0) + 1; if (xd) h.bump[XPK] = (h.bump[XPK] || 0) + xd; }
   const qi = Q.items.indexOf(it), pos = Q.queue.indexOf(qi); if (pos >= 0) Q.queue.splice(pos, 1);
   Q.cleared++;
@@ -10291,7 +10387,7 @@ function reveal(noProg = false){
   const it = Q.cur, c = it.c, today = dayIdx(), isNew = !isReview(it.p0);
   // a button says one thing: how it felt (まだムリ / あやしい / 覚えた / 知ってた), the answer to どれくらい覚えてた？. Not the days: those pulled the choice (they are on the results)
   const gb = (g, sub = '') => `<button class="grade g${g}" data-act="grade" data-g="${g}"><b>${GRADE_FEEL[g]}</b>${sub}</button>`;
-  const front = it.flip ? `<div class="w-line">${wordHTML(c, c.s[it.si] || c.s[0])}<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc(c.p)}" aria-label="発音を聞く">${QI.say}</button></div><div class="back-pron">${ipaHTML(c)}</div>` : '';
+  const front = it.flip ? `<div class="w-line">${wordHTML(c, c.s[it.si] || c.s[0])}<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc((c.s[it.si] || c.s[0]).p)}" data-m="${esc((c.s[it.si] || c.s[0]).m)}" aria-label="発音を聞く">${QI.say}</button></div><div class="back-pron">${ipaHTML(c)}</div>` : '';
   const back = c.isD || !S.settings.senseCards ? sensesHTML(c, -1, 'all') : c.isS ? `<div class="sback">${sensesGated(c.parent, c.si, false, noProg)}</div>` : sensesGated(c, 0, false, noProg);
   // a new word's back: 成り立ち・コア (a new meaning: how it links to the ones learned; a derivative: its affix)
   const ety = isNew && it.first === null ? (c.isD ? affixHTML(c) : c.isS ? linkHTML(c) : etyHTML(c)) : '';
@@ -10299,7 +10395,7 @@ function reveal(noProg = false){
   const wl = !it.flip && $('#qcard .w-line'); if (wl && pron) wl.insertAdjacentHTML('afterend', pron);   // the reading right under the word
   $('#qcard .qcard-in').insertAdjacentHTML('beforeend', `${front ? `<div class="back-front">${front}</div>` : ''}<div class="back-face">${back}${parentLine(c)}${ety}${it.flip ? scanCtxHTML(c, 'qscx') : ''}</div>`);
   const qp = $('#qcard .qpat'); if (qp && [...document.querySelectorAll('#qcard .back-face .pat')].some(x => x.firstChild?.textContent === qp.textContent)) qp.remove();   // the collocation once: under its meaning
-  if (it.flip) { fitWord(); if (!Q.timedOut) playWord(c.w, c.p); }   // the turned card: its word comes now, sized as on a front (a time-out: the miss plays it after the error tone)
+  if (it.flip) { fitWord(); if (!Q.timedOut) playWord(c.w, (c.s[it.si] || c.s[0]).p, false, (c.s[it.si] || c.s[0]).m); }   // the turned card: its word comes now, sized as on a front (a time-out: the miss plays it after the error tone)
   if (it.first !== null || it.sameDay) {
     // second look in this set (or today's check): the review date is already set, so only "again or got it" matters here
     $('#qbody').innerHTML = `<p class="g-q">どれくらい覚えてた？</p><div class="grades two">
@@ -10323,7 +10419,7 @@ function resWordHTML(it){
   const verdict = fresh ? GRADE_FEEL[it.first] || '覚えた' : it.ok ? '正解' : 'まちがい';
   const when = it.after ? `<span class="ivl">次は${ivlText(it.after.due - dayIdx())}</span>` : '';
   const no = (c.n && !c.isD) || obiTag(c) ? `<span class="no">${obiTag(c)}${c.n && !c.isD ? `No.${c.n}` : ''}</span>` : '';
-  const head = `<div class="fb-word"><div class="e-line">${wordHTML(c, s0, 'e-word')}<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc(pos0)}" aria-label="発音">${QI.say}</button>${no}</div><div class="e-pron">${ipaHTML(c)}</div></div>`;
+  const head = `<div class="fb-word"><div class="e-line">${wordHTML(c, s0, 'e-word')}<button class="say" data-act="say" data-w="${esc(c.w)}" data-p="${esc(pos0)}" data-m="${esc(s0?.m)}" aria-label="発音">${QI.say}</button>${no}</div><div class="e-pron">${ipaHTML(c)}</div></div>`;
   const pos = pos0 && !c.isD ? `<span class="pos">${esc(pos0)}</span>` : '';
   const mean = `<div class="cmp"><div class="cmp-row ok"><span class="cmp-l">意味</span><p class="cmp-t">${pos}<b>${c.isD ? `${esc(c.m)}` : esc(studyMain(c))}</b></p>${c.isD ? `<small>← <span lang="en">${esc(c.parent.w)}</span></small>` : ''}</div></div>`;
   const ux = it.type === 'use' ? useEx(c, it.si) : null;   // 語法: the question's own sentence, not the meaning's example
@@ -10355,14 +10451,14 @@ function renderResults(){
   if (!Q.opts.practice && !Q.timed) { Q.timed = true; bumpDaily({wt: Math.min(dur, n * 30000), wn: n}); }
   const learned = its.filter(x => !isReview(x.p0)).length, reviewed = its.filter(x => isReview(x.p0) && !x.sameDay).length;
   const before = streakInfo(), won = checkGoal(), st = won ? streakInfo() : before;
-  if (won) { Q.won = true; setTimeout(() => { if (Q?.won && Q.done) haptic(true); }, lessMotion() ? 0 : 600); }   // with the flame
+  if (won) { Q.won = true; Q.wonDay = today; setTimeout(() => { if (Q?.won && Q.done) haptic(true); }, lessMotion() ? 0 : 600); }   // with the flame
   const prac = !!Q.opts.practice, pct = Math.round(ok / n * 100);
   if (!Q.gaSent) { Q.gaSent = true; ga('set_complete', {questions: n, correct: ok, new_words: learned, reviews: reviewed, practice: prac ? 1 : 0}); }
   // 実績: an all-Perfect set and a day back after a break are counted, then what the records reach now is this set's (kept on Q:
   // drawing the results again, or 1問もどす and back, shows the same badges; one already stored is never shown twice)
   if (!prac) { achCount(its); Q.ach = [...(Q.ach || []), ...achGrant(false)]; }
   // XP: a set finished (not 練習 nor 苦手を特訓) earns 5, once; the set's XP is its answers', that and the goal's (when it was reached here)
-  if (!prac && !Q.opts.drill && !Q.xpSet) { Q.xpSet = XP.set; xpOpen(); bumpDaily({[XPK]: XP.set}); }
+  if (!prac && !Q.opts.drill && !Q.xpSet) { Q.xpSet = XP.set; Q.xpDay = dayIdx(); xpOpen(); bumpDaily({[XPK]: XP.set}); }
   if (!prac) grpSoon();   // 友達: this set's numbers to the groups
   const xpGain = prac ? 0 : (Q.hist || []).reduce((a, h) => a + (h.bump?.[XPK] || 0), 0) + (Q.xpSet || 0) + (Q.won ? XP.goal : 0);
   const xpNow = xpTotal(), ky1 = kyuOf(xpNow), ky0 = kyuOf(Math.max(0, xpNow - xpGain)), ke1 = keiOf(xpNow), ke0 = keiOf(Math.max(0, xpNow - xpGain)),
@@ -10607,6 +10703,7 @@ function swFlip(){ const m = $('#swmean'); if (m && !SW.busy) { if (m.classList.
 function swDecide(known){
   if (!SW || SW.busy || swOver()) return;
   stopCountdown();
+  if (!SW.hist.length && SW.deckIds?.length === 1) useIfNew(SW.deckIds[0]);   // 高速仕分け on a deck's page: before the first record
   const c = SW.cards[SW.i], prev = clone(prog(c)), now = Date.now();
   const np = known ? swKnown(prev, c, now) : {st:1, last:now, r:0, l:0, ...(prev?.wk ? {wk: prev.wk} : {})};   // a 苦手 mark from the 辞書 stays
   setProg(c, np); SW.hist.push({c, prev, known});
@@ -10677,7 +10774,7 @@ const kcLeft = s => s.ids.filter(id => kcE(id).g == null).length;   // to its lo
 function kcPut(id, o){ if (!S.kaiwa || typeof S.kaiwa !== 'object') S.kaiwa = {}; const e = kcE(id); S.kaiwa[id] = {...e, ...o, u: Math.max(Date.now(), (e.u || 0) + 1)}; save(); markDirty('kaiwa'); }
 /* two devices: per key, what was written later (n, k, nx), but never less than either side reached: the earlier g (a long one
    once open stays open), the best b, the later l. z: the day's reset or restore; what the other side wrote before it is let go */
-const KC_F = ['n', 'k', 'nx', 'g', 'b', 'l', 'u', 'z', 'r', 'x', 's', 'q', 'su', 'a'];   // from r on: 文法's (S.gram)
+const KC_F = ['n', 'k', 'nx', 'g', 'b', 'l', 'u', 'z', 'r', 'x', 's', 'q', 'su', 'a', 'h'];   // from r on: 文法's (S.gram)
 const kcClean = x => { const o = {}; if (x && typeof x === 'object') for (const f of KC_F) if (typeof x[f] === 'number' && isFinite(x[f])) o[f] = x[f]; return o.u ? o : null; };
 function kcJoin(a, b){   // a wins a tie
   if (!a || !b) return a || b;
@@ -10795,11 +10892,13 @@ function kcTestQ(q){
   const known = new Set(kcSeen().flatMap(x => x.talks.map(y => y.opts[0]))), w = shuffle(q.tx).sort((a, b) => known.has(b[0]) - known.has(a[0])).slice(0, 3);
   return {...q, opts: [q.opts[0], ...w.map(a => a[0])], ng: w.map(a => a[1])};
 }
+/* an expression done elsewhere since the test was left: its question in the conversation now its turn, unanswered. Same result if run again */
+function kcTstSync(){ const seen = {}; for (const a of KC_TST?.Q || []) if (a.x) { const j = seen[a.x.id] = (seen[a.x.id] ?? -1) + 1, n = kcE(a.x.id).n || 0; if (n !== a.n) { const i = (n + j) % a.x.talks.length, q = kcTestQ(a.x.talks[i]); Object.assign(a, {t: i, n, q, o: shuffle(q.opts), p: null}); } } }
 function kcTest(){
   if (!KC || performance.now() < (KC.lock || 0)) return;
   const xs = kcSeen(); if (xs.length < KC_TX) return toast(`あと${KC_TX - xs.length}つの表現をとくと開く`);
   kcHold();
-  if (KC_TST) { const Q = KC_TST.Q; KC_TST = null; const seen = {}; for (const a of Q) if (a.x) { const j = seen[a.x.id] = (seen[a.x.id] ?? -1) + 1, n = kcE(a.x.id).n || 0; if (n !== a.n) { const i = (n + j) % a.x.talks.length, q = kcTestQ(a.x.talks[i]); Object.assign(a, {t: i, n, q, o: shuffle(q.opts), p: null}); } }
+  if (KC_TST) { kcTstSync(); const Q = KC_TST.Q; KC_TST = null;
     const i = Q.findIndex(a => a.p === null); Object.assign(KC, {v: 'q', Q, i: i < 0 ? Q.length - 1 : i, s: null, mid: false, part: false, T: 1, see: false}); return kcQ(); }
   const used = {};
   const bag = shuffle([...xs, ...xs, ...(kcE('M').b == null ? [] : KAIWA.M)]).slice(0, KC_TN);
@@ -11362,10 +11461,11 @@ function parseImport(text){
   for (const raw of text.replace(/\r/g,'').split('\n')) {
     const line = raw.trim(); if (!line || line.startsWith('#')) continue;
     const f = (line.includes('\t') ? line.split('\t') : splitCSV(line)).map(clean);
+    while (f.length > 2 && f[0] && /^(?:no\.?|番号)?\s*[\d０-９]*\s*[.．)）]?$/i.test(f[0]) && (/[\d０-９]/.test(f[0]) || !(POS.includes(f[1]) || /[\u3040-\u30ff]/.test(f[1])))) f.shift();   // a sheet's number column (No. / 1 / 2 …); a bare "no" before its meaning (いいえ) is the word
     if (f.length < 2) continue;
     let w, p = '', m, e = '', j = '';
     if ((POS.includes(f[1]) || !f[1]) && f.length >= 3) [w, p, m, e = '', j = ''] = f; else [w, m, e = '', j = ''] = f;
-    if (!w || !m) continue;
+    if (!w || !m || !/[a-zａ-ｚ]/i.test(w)) continue;   // no English word: a header row (英単語, 意味)
     const s = parseSenseText(m, p); if (!s.length) continue;
     s[0].e = e; s[0].j = j;
     out.push({w, s});
@@ -11383,14 +11483,16 @@ const storeCard = c => c.ref ? {k:uid('c'), ref:c.ref, w:c.w, s:c.s.slice(0, 1).
 let IMP = {on: new Map(), mean: new Map(), file: '', last: null};
 const JA = /[\u3040-\u30ff\u3400-\u9fff]/;
 const JA_AT = /[\u3040-\u30fa\u30fc-\u30ff\u3400-\u9fff]|[～〜(（][\u3040-\u30fa\u30fc-\u30ff\u3400-\u9fff]/;
-const LIST_MARK = /^(?:\s*(?:no\.?\s*)?[\d０-９]+\s*[.．):）：\]、,，-]?|[\s・•●○◎◯■□☐✓✔*#>\-–—\u2460-\u2473])+\s*/i;   // 12. ／ No.3 ／ ① ／ ・
+const LIST_MARK = /^(?:\s*(?:no\.?\s*)?[\d０-９]+\s*[.．):）：\]、,，-]?|\s*[(（]\s*[\d０-９]+\s*[)）]|[\s・•●○◎◯■□☐✓✔*#>\-–—\u2460-\u2473])+\s*/i;   // 12. ／ No.3 ／ (3) ／ ① ／ ・
+const MEAN_MARK = /【|[［\[](?=\s*(?:[名動形副前接熟]\s*[\]］]|[～〜\u3040-\u30ff\u3400-\u9fff])|[^\]］]*[\u00c0-\u036f])|[「→⇒|\u2460-\u2473]/;   // abandon 【動】… ／ [動]… ／ [əbǽndən] ／ adapt → … ／ abolish ①…; not be [get] used to
 /* "12. abandon ～を捨てる" → {w:'abandon', m:'～を捨てる'} */
 function wordLine(s){
-  s = String(s || '').replace(LIST_MARK, ''); const at = s.search(JA_AT);
-  const m = at >= 0 ? s.slice(at).trim() : '';
+  s = String(s || '').replace(LIST_MARK, '').replace(/\s*[\[［][UC](?:\s*[,，\/・]\s*[UC])?[\]］]/g, ' '); let at = s.search(JA_AT); const mk = s.search(MEAN_MARK); if (mk >= 0 && (at < 0 || mk < at)) at = mk;   // [U] / [C]: dropped (ability [U] 能力)
+  const r = at >= 0 ? s.slice(at).trim() : '';
+  const m = JA.test(r) ? r.replace(/^[\s→⇒|]+/, '').replace(/^[【［\[]\s*([名動形副前接熟])\s*[】］\]]\s*/, '$1:').replace(/\s*[\u2460-\u2473]\s*/g, '／').replace(/^／+/, '').trim() : '';
   const w = (at >= 0 ? s.slice(0, at) : s).normalize('NFKC').replace(/[’‘`]/g, "'")
     .replace(/^\s*(?:no\.?\s*)?\d+\s*[.):\]、,-]?\s*/i, '').replace(/^[\s・•●○◎◯■□☐✓✔*#>\-–—]+/, '')
-    .replace(/\s+(?:v|vt|vi|n|adj|adv|prep|conj)\.(?=\s|$)/gi, ' ').replace(/[\s:;=,.\-–—]+$/, '').replace(/\s+/g, ' ').trim();
+    .replace(/\s+(?:v|vt|vi|n|adj|adv|prep|conj)\.(?=\s|$)/gi, ' ').replace(/\s+\((?:v|vt|vi|n|adj|adv|prep|conj|動|名|形|副|前|接)\.?\)(?=\s|$)/gi, ' ').replace(/[\s:;=,.\-–—]+$/, '').replace(/\s+/g, ' ').trim();
   if (!/^[a-z][a-z' .~()\/-]*$/i.test(w) || w.split(' ').length > 6) return null;
   return {w, m};
 }
@@ -11423,8 +11525,10 @@ function analyzeImport(text, deckId){
     const line = raw.trim(); if (!line || line.startsWith('#')) continue;
     const f = line.includes('\t') ? line.split('\t') : splitCSV(line);
     if (f.length >= 2 && f.slice(1).some(x => JA.test(x))) {
-      const it = parseImport(line)[0];
-      if (!it) a.bad++; else if (take('w:' + normW(it.w))) { a.list.push({own: it}); a.own++; }
+      const it = parseImport(line)[0], c = it && findBuiltin(it.w);
+      if (c && normW(c.w) === normW(it.w) && JSON.stringify(it.s.map(s => [s.p, s.m])) === JSON.stringify(parseSenseText(senseText(c).replace(/[\t\n]/g, ' '), c.p || '').map(s => [s.p, s.m]))) {   // a built-in word with the app's own meaning (TSVで書き出す): its card
+        if (take(c.deck + '|' + c.k, 'w:' + normW(c.w))) { a.list.push({c}); a.found++; if (status(prog(c)) === 'master') a.mastered++; }
+      } else if (!it) a.bad++; else if (take('w:' + normW(it.w))) { a.list.push({own: it}); a.own++; }
       continue;
     }
     for (const field of f) {
@@ -11472,6 +11576,14 @@ function impPreview(){
       ${a.unknown.map(x => { const k = esc(normW(x.w)); return `<div class="impx-row"><input type="checkbox" class="impx-on" data-w="${k}" ${impOn(x) ? 'checked' : ''} aria-label="${esc(x.w)}を追加"><b>${esc(x.w)}</b><input class="input impx-m" data-w="${k}" value="${esc(impMean(x))}" placeholder="意味（あとでもOK）" aria-label="${esc(x.w)}の意味"></div>`; }).join('')}</div>` : ''}`;
 }
 let impT = null;
+/* a chosen file: UTF-16 with its mark, UTF-8, else Shift_JIS (a .csv saved by Excel on a Japanese PC) */
+async function readTextFile(f){
+  const b = await f.arrayBuffer(), u = new Uint8Array(b);
+  if (u[0] === 0xFF && u[1] === 0xFE) return new TextDecoder('utf-16le').decode(b);   // Excel's 「Unicode テキスト」
+  if (u[0] === 0xFE && u[1] === 0xFF) return new TextDecoder('utf-16be').decode(b);
+  try { return new TextDecoder('utf-8', {fatal: true}).decode(b); } catch(e) {}
+  try { return new TextDecoder('shift_jis').decode(b); } catch(e) { return new TextDecoder().decode(b); }
+}
 async function offerFile(filename, text){
   if (IS_APP) {
     try { const f = new File([text], filename, {type: filename.endsWith('.json') ? 'application/json' : 'text/plain'}); if (navigator.canShare?.({files: [f]})) { await navigator.share({files: [f]}); return; } }
@@ -11638,6 +11750,24 @@ function dictFind(x){
 }
 const dictDeckId = () => Object.values(S.custom).filter(d => d && d.dict && !d.del && Array.isArray(d.cards))   // two devices may each have made one: the oldest, on every device
   .sort((a, b) => (a.created || 0) - (b.created || 0) || (a.id < b.id ? -1 : 1))[0]?.id || null;
+/* two devices each made one before logging in: the later one's words go into the oldest, and it is let go. Only when all its cards
+   are the app's own words (their records are not under this deck); a word of its own keeps its record here, so that deck stays */
+function dictOne(){
+  const ds = Object.values(S.custom).filter(d => d && d.dict && !d.del && Array.isArray(d.cards)).sort((a, b) => (a.created || 0) - (b.created || 0) || (a.id < b.id ? -1 : 1));
+  if (ds.length < 2) return false;
+  const to = ds[0], now = Date.now(); let act = S.settings.active, n = 0;
+  for (const d of ds.slice(1)) {
+    if (!d.cards.every(c => c && c.ref) || Object.keys(S.prog[d.id] || {}).length) continue;
+    const have = new Set(to.cards.map(cardId));
+    for (const c of d.cards) if (!have.has(c.ref)) { to.cards.push(c); have.add(c.ref); }
+    S.custom[d.id] = {id: d.id, del: true, upd: now, cards: []}; touchDeck(d.id);
+    act = act.map(x => x === d.id ? to.id : x); n++;
+  }
+  if (!n) return false;
+  touchDeck(to.id); act = [...new Set(act)];
+  if (!sameObj(act, S.settings.active)) { S.settings.active = act; S.settings.upd = now; markDirty('meta'); }
+  return true;
+}
 const dictName = id => S.custom[id]?.name || DICT_NAME;   // renamed or not
 const dictDeck = () => { const id = dictDeckId(); return id ? deckById(id) : null; };
 /* the entry's card in 「辞書で調べた単語」, if it is there */
@@ -11809,7 +11939,7 @@ function dictSheet(k, keep = false){
   // a derivative without a headword of its own: back to the word it comes from
   const par = e.heads.length ? [] : [...new Map([...e.ders.map(d => d.parent), ...e.fams.map(x => x.c)].map(x => [normW(x.w), x])).values()].slice(0, 2);
   const parHTML = par.map(x => `<button class="dpar" data-act="dictOpen" data-k="${esc(normW(x.w))}">← <b lang="en">${esc(x.w)}</b><span>（${esc(x.m)}）の派生語</span></button>`).join('');
-  const lab = g => g.cs.map(x => { const d = deckById(x.deck); return d ? `<span class="nw"><i style="--cv:var(--c-${bookOf(d).k})"></i>${esc(d.name)}${dictPlace(x) ? ` ${esc(dictPlace(x))}` : ''}</span>` : ''; }).join('');
+  const lab = g => g.cs.map(x => { const d = deckById(x.deck); return !d ? '' : d.builtin ? `<span class="nw"><i style="--cv:var(--c-${bookOf(d).k})"></i>${esc(d.name)}${dictPlace(x) ? ` ${esc(dictPlace(x))}` : ''}</span>` : `<span class="dgl"><i style="--cv:var(--c-${bookOf(d).k})"></i>${esc(d.name)} <span class="nw">${esc(dictPlace(x))}</span></span>`; }).join('');
   const mean = gs.length > 1 ? gs.map(g => `<div class="dgrp"><div class="dgrp-h">${lab(g)}</div>${sensesHTML(g.c, -1, 'all')}</div>`).join('') : sensesHTML(gs[0].c, -1, 'all');
   const ety = e.heads.map(etyHTML).find(Boolean) || (main.isD ? affixHTML(main) : '');
   const fam = new Map(), addF = (w, ps) => { const fk = normW(w); if (fk !== k && !fam.has(fk) && D.map.has(fk) && !par.some(x => normW(x.w) === fk)) fam.set(fk, {w, p: ps}); };
@@ -12780,7 +12910,7 @@ const ACT = {
   secGo: t => { if (locked()) return; const d = deckById(route.deck), x = d && deckSections(d)[+t.dataset.i]; if (!x) return;
     const c = $('#sheetroot .ch[aria-checked="true"]')?.dataset.c || 'auto';
     if (c === 'weak' && plusNeed('drill')) return;   // before secStart: the block's sheet closes, the purchase sheet stays up
-    secStart(d, x, c); closeSheet(); },
+    useIfNew(d.id); secStart(d, x, c); closeSheet(); },
   secList: t => { route.sec = +t.dataset.i; route.dtab = 'list'; route.filter = 'all'; route.cat = ''; route.q = ''; route.limit = 150; closeSheet(); render();
     const y = dtabsY(); if (y) scrollTo(0, y); },
   deckMenu: t => { const d = deckById(t.dataset.id); if (d) deckMenu(d); },
@@ -12820,13 +12950,10 @@ const ACT = {
   // past today's goal: keep going with new words (and whatever reviews are left)
   studyMore: () => { if (locked()) return; startQuiz({extraNew: true, noChecks: true, deckIds: Q?.opts?.deckIds, flash: Q?.opts?.flash}); },
   swipe: () => startSwipe(),
-  // a deck never started goes into use here, or its reviews would reach neither the home nor the reminder. One dropped with records
-  // stays dropped: a deck you made keeps the records of its references under the built-in deck, so S.prog alone can't tell
-  studyDeck: t => { const id = t.dataset.id, d = deckById(id); if (d && !S.settings.active.includes(id) && !Object.keys(S.prog[id] || {}).length && !deckStats(d).r) setSetting('active', [...S.settings.active, id]);
+  studyDeck: t => { const id = t.dataset.id; useIfNew(id);
     const k = counts([id]); startQuiz({deckIds: [id], extraNew: k.due === 0 && k.newToday === 0}); },
   // 新しい単語をやる: a full set of new words from this deck, even with reviews left or past the day's number
-  studyDeckNew: t => { if (locked()) return; const id = t.dataset.id, d = deckById(id); if (d && !S.settings.active.includes(id) && !Object.keys(S.prog[id] || {}).length && !deckStats(d).r) setSetting('active', [...S.settings.active, id]);
-    startQuiz({deckIds: [id], kind: 'new', extraNew: true}); },
+  studyDeckNew: t => { if (locked()) return; const id = t.dataset.id; useIfNew(id); startQuiz({deckIds: [id], kind: 'new', extraNew: true}); },
   swipeDeck: t => startSwipe([t.dataset.id]),
   // the first time a set is left half way: the answers are saved one by one, people think they are lost. Once a device, not a tip: no tipGap day
   quitQuiz: () => { const say = !!TUT && !TUT.tip?.quit && !!Q && !Q.done && !!Q.hist?.length && !Q.opts.practice; closeScreen();
@@ -12876,10 +13003,10 @@ const ACT = {
     if (!cards.length) return toast('対象の単語はありません'); startQuiz({cards: shuffle(cards).slice(0, S.settings.setSize)}); },
   studyPeeked: () => { if (PEEK_DR && plusNeed('drill')) return; const cards = [...PEEK].map(x => findCard(...x.split('\t'))).filter(c => c && !prog(c)?.sus); PEEK.clear(); PEEK_DR = false;
     if (!cards.length) { render(); return toast('対象の単語はありません'); } startQuiz({cards: shuffle(cards).slice(0, STEP_RANGE.setSize[1])}); },
-  say: t => { playWord(t.dataset.w, t.dataset.p, true);   // 🔊 after an answer: it moves on once the word has finished
-    if (Q?.answered && Q.timer) { clearTimeout(Q.timer); Q.timer = setTimeout(nextQ, (AUD_A[audioKey(t.dataset.w, t.dataset.p)]?.[2] || 800) + 300); } },
+  say: t => { playWord(t.dataset.w, t.dataset.p, true, t.dataset.m);   // 🔊 after an answer: it moves on once the word has finished
+    if (Q?.answered && Q.timer) { clearTimeout(Q.timer); Q.timer = setTimeout(nextQ, (AUD_A[audioKey(t.dataset.w, t.dataset.p, t.dataset.m)]?.[2] || 800) + 300); } },
   sayex: t => playExample(t.dataset.w),
-  lisPlay: () => { const it = Q?.cur; if (it?.type === 'lis' && !Q.answered && Q.lisArgs) { Q.lisTapped = true; if (Q.lisRun === it) playWord(it.c.w, Q.lisArgs[0], true); else lisStart(it, ...Q.lisArgs, true); } },
+  lisPlay: () => { const it = Q?.cur; if (it?.type === 'lis' && !Q.answered && Q.lisArgs) { Q.lisTapped = true; if (Q.lisRun === it) playWord(it.c.w, Q.lisArgs[0], true, (it.c.s[it.si] || it.c.s[0])?.m); else lisStart(it, ...Q.lisArgs, true); } },
   noSound: () => noSound(),
   quitSwipe: () => closeScreen(),
   repQ: () => { const it = Q?.cur; if (!it) return;
@@ -12957,14 +13084,14 @@ const ACT = {
   importSheet: t => { if (!plusNeed('deck')) importSheet(t.dataset.id || null); },
   importGo: async () => {
     let text = $('#imptext').value; const f = $('#impfile').files?.[0];
-    if (f) { try { text = (text ? text + '\n' : '') + (IMP.file || await f.text()); } catch(e) {} }
+    if (f) { try { text = (text ? text + '\n' : '') + (IMP.file || await readTextFile(f)); } catch(e) {} }
     const target = $('#imptarget').value;
     const items = importItems(analyzeImport(text || '', target === '__new' ? null : target));
     if (!items.length) { $('#impinfo').innerHTML = '<span style="color:var(--again-t)">取り込める単語がありませんでした。英単語を1行に1語ずつ貼るか、「英単語, 意味」の形にしてください。</span>'; return; }
     let id;
     if (target === '__new') id = createDeck(($('#impname').value || '取り込んだ単語帳').slice(0,40), items);
     else { id = target; S.custom[id].cards.push(...items.map(storeCard)); touchDeck(id); }
-    closeSheet(); route.tab = 'decks'; route.deck = id; route.scan = false; render(); toast(`${items.length}語を取り込みました`);
+    closeSheet(); ACT.openDeck({dataset: {id}}); toast(`${items.length}語を取り込みました`);
   },
   unref: t => { const d = S.custom[t.dataset.id]; if (!d) return; d.cards = d.cards.filter(x => x.ref !== t.dataset.ref); touchDeck(d.id); closeSheet(); render(); toast('外しました（学習記録は残ります）'); },
   exportDeck: t => { const d = deckById(t.dataset.id); offerFile(`${d.name}.txt`, [...d.cards, ...(d.todo || [])].map(c => [c.w,c.p,senseText(c),c.e,c.j].map(x => String(x||'').replace(/[\t\n]/g,' ')).join('\t')).join('\n')); },
@@ -13061,8 +13188,13 @@ const ACT = {
     let text = $('#rtext').value.trim(); const f = $('#rfile').files?.[0];
     if (f) { try { text = await f.text(); } catch(e) {} }
     try { const o = JSON.parse(text); if (o.app !== 'tangoloop' || !o.data) throw 0;
-      const bl = S.settings.grpBlock || [];   // who is blocked stays blocked, whatever the backup is from
+      const bl = S.settings.grpBlock || [], S0 = S;   // who is blocked stays blocked, whatever the backup is from
       S = normalize(o.data); if (bl.length) S.settings.grpBlock = [...new Set([...(S.settings.grpBlock || []), ...bl])]; S.settings.upd = Date.now(); const now = Date.now();
+      for (const id of Object.keys(S0.custom)) if (!S.custom[id]) { S.custom[id] = {id, del: true, upd: now, cards: []}; markDirty('prog_' + id); }   // made after the backup: let go, so the cloud's copy does not come back
+      for (const [deck, P] of Object.entries(S0.prog)) { const ks = Object.keys(P || {}); if (S.custom[deck]?.del || !ks.length) continue; const D = S.prog[deck] ||= {}; for (const k of ks) if (!D[k]) D[k] = {st: 0, last: now}; }   // studied after the backup: as resetGo
+      for (const [deck, P] of Object.entries(S.prog)) for (const [k, p] of Object.entries(P || {})) { const q = S0.prog[deck]?.[k]; if (q && p && typeof p === 'object' && !sameObj(p, q)) p.u = now; }   // changed here since the backup: u, so a sync doesn't bring the later record back
+      tabRst = JSON.stringify({uid: Sync.uid || null, at: now}); lsSet(RST_KEY, tabRst);
+      for (const deck of Object.keys(S0.notes)) if (!S.notes[deck]) markDirty('note_' + deck);
       for (const deck of Object.keys(S.prog)) markDirty('prog_'+deck);
       for (const id of Object.keys(S.custom)) { deckGone(id); S.custom[id].upd = now; markDirty('deck_'+id); }
       for (const deck of Object.keys(S.notes)) markDirty('note_'+deck);
@@ -13070,7 +13202,7 @@ const ACT = {
       if (S.dojo) markDirty('dojo');
       grKeep(null); if (S.gram) { for (const x of Object.values(S.gram)) if (x && typeof x === 'object') { x.u = x.z = now; if (x.su) x.su = now; } markDirty('gram'); }
       KC_MID = KC_TST = null; KC_LA = {}; if (S.kaiwa) { for (const x of Object.values(S.kaiwa)) if (x && typeof x === 'object') x.u = x.z = now; markDirty('kaiwa'); }
-      markDirty('meta', true); invalidateDecks(); saveNow(); closeSheet(); render(); toast('バックアップから戻しました');
+      markDirty('meta', true); invalidateDecks(); saveNow(); closeSheet(); applyZoom(); render(); toast('バックアップから戻しました');
     } catch(e) { $('#rinfo').innerHTML = '<span style="color:var(--again-t)">このアプリのバックアップとして読み取れませんでした。</span>'; }
   },
   resetSheet: () => openSheet(`<div class="sheet-h"><h3>学習記録をリセット</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
@@ -13078,13 +13210,16 @@ const ACT = {
     <button class="btn btn-danger btn-block" data-act="resetGo">リセットする</button><button class="btn btn-ghost btn-block" data-act="backup">バックアップをとる</button><button class="btn btn-ghost btn-block" data-act="closeSheet">やめる</button>`),
   resetGo: () => { const now = Date.now();
     for (const deck of Object.keys(S.prog)) { for (const k of Object.keys(S.prog[deck])) S.prog[deck][k] = {st:0, last:now}; markDirty('prog_'+deck); }
-    S.daily = {}; S.ach = {}; S.dojo = {}; KC_MID = KC_TST = null; KC_LA = {}; for (const k of Object.keys(S.kaiwa || {})) S.kaiwa[k] = {u: now, z: now}; grKeep(null); for (const k of Object.keys(S.gram || {})) S.gram[k] = {u: now, z: now}; markDirty('gram', true); S.settings.upd = now; markDirty('meta', true); markDirty('ach', true); markDirty('dojo', true); markDirty('kaiwa', true); saveNow(); closeSheet(); render(); toast('リセットしました'); },
+    S.daily = {}; S.ach = {}; S.dojo = {}; runSet({n: 0, b: 0}); KC_MID = KC_TST = null; KC_LA = {}; for (const k of Object.keys(S.kaiwa || {})) S.kaiwa[k] = {u: now, z: now}; grKeep(null); for (const k of Object.keys(S.gram || {})) S.gram[k] = {u: now, z: now}; markDirty('gram', true); S.settings.upd = now; markDirty('meta', true); markDirty('ach', true); markDirty('dojo', true); markDirty('kaiwa', true); saveNow(); closeSheet(); render(); toast('リセットしました'); },
 };
 document.addEventListener('click', e => {
+  if (Date.now() < TAPHOLD) { if (e.isTrusted) e.preventDefault(); return; }   // nor a switch, a link or a box under a sheet just closed
   // a settings row flips its switch wherever it is tapped, as in the iPhone's Settings
   if (!e.target.closest('[data-act],a,input,select,textarea,label,summary')) { const s = e.target.closest('.frow')?.querySelector('.switch'); if (s) { s.click(); return; } }
-  const t = e.target.closest('[data-act]'); if (!t || t.disabled || Date.now() < TAPHOLD) return;
-  const fn = ACT[t.dataset.act]; if (fn) { e.preventDefault(); fn(t, e); }
+  const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
+  const fn = ACT[t.dataset.act], inSheet = !!t.closest('#sheetroot');   // before fn: closing the sheet takes t out of the page
+  if (fn) { e.preventDefault(); fn(t, e); }
+  if (fn && inSheet && e.isTrusted && !sheetOpen()) TAPHOLD = Math.max(TAPHOLD, Date.now() + 350);   // a tap closed the sheet: its double tap's second tap does nothing on what was under it
 });
 document.addEventListener('touchstart', () => {}, {passive: true});   // iOS WebKit shows :active only on a page that listens for touches
 document.addEventListener('contextmenu', e => { const t = e.target.closest('.wrow'); if (!t) return; e.preventDefault(); const c = findCard(t.dataset.deck, t.dataset.k); if (c) cardSheet(c); });
@@ -13151,7 +13286,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'dkind') { const p = $('.k-dev-promo'); if (p) p.hidden = e.target.value !== 'promo'; }
   if (e.target.id === 'imptarget') { $('#impnamewrap').hidden = e.target.value !== '__new'; impPreview(); }
   if (e.target.id === 'exm' || e.target.id === 'exd' || e.target.id === 'exy') examSel(e.target.id === 'exm', 0, e.target.id === 'exy');
-  if (e.target.id === 'impfile') { const f = e.target.files?.[0]; IMP.file = ''; if (f) f.text().then(t => { IMP.file = t; impPreview(); }, () => impPreview()); else impPreview(); }
+  if (e.target.id === 'impfile') { const f = e.target.files?.[0]; IMP.file = ''; if (f) readTextFile(f).then(t => { IMP.file = t; impPreview(); }, () => impPreview()); else impPreview(); }
   if (e.target.id === 'imptext' && impT) { clearTimeout(impT); impT = null; impPreview(); }
   if (e.target.classList?.contains('impx-on')) { IMP.on.set(e.target.dataset.w, e.target.checked); impCount(); }
 });
@@ -13172,7 +13307,7 @@ document.addEventListener('submit', e => {
   if (f.id === 'devform') { devMake(); return; }
   if (f.id === 'dictform') { dictAddNew(); return; }
   if (f.id === 'newdeckform') { const items = importItems(analyzeImport($('#imptext')?.value || '', null));
-    const id = createDeck($('#dname').value.trim().slice(0,40) || '新しい単語帳', items); closeSheet(); route.tab = 'decks'; route.deck = id; route.scan = false; render(); toast(items.length ? `${items.length}語の単語帳をつくりました` : '単語帳をつくりました'); }
+    const id = createDeck($('#dname').value.trim().slice(0,40) || '新しい単語帳', items); closeSheet(); ACT.openDeck({dataset: {id}}); toast(items.length ? `${items.length}語の単語帳をつくりました` : '単語帳をつくりました'); }
   if (f.id === 'renameform') { const d = S.custom[f.dataset.id]; d.name = $('#rname').value.trim().slice(0,40) || d.name; touchDeck(d.id); closeSheet(); render(); }
   if (f.id === 'cardform') {
     const d = S.custom[f.dataset.deck]; const w = $('#cw').value.trim();
@@ -13182,9 +13317,11 @@ document.addEventListener('submit', e => {
     if (f.dataset.k) {
       const c = d.cards.find(x => x.k === f.dataset.k); const old = customSenses(c);
       for (const n of s.slice(1)) { const o = old.find(x => x.m === n.m); if (o) { n.e = o.e; n.j = o.j; } }
+      senseMove(d.id, c.k, old, s);
       Object.assign(c, {w, s}); delete c.m; delete c.p; delete c.e; delete c.j;
       touchDeck(d.id); closeSheet(); render(); toast('保存しました');
-    } else { d.cards.push(storeCard({w, s})); touchDeck(d.id); render(); if (plusLocked()) closeSheet(); else cardForm(d.id, null); toast(`「${w}」を追加しました`); }   // 極プラス over while it was open: this word is kept, the next goes through the way in (spec_scope 2)
+    } else if (d.cards.some(x => normW(x.w) === normW(w))) toast(`「${w}」はもう入っています`);
+    else { d.cards.push(storeCard({w, s})); touchDeck(d.id); render(); if (plusLocked()) closeSheet(); else cardForm(d.id, null); toast(`「${w}」を追加しました`); }   // 極プラス over while it was open: this word is kept, the next goes through the way in (spec_scope 2)
   }
 });
 /* tooltip for chart marks */
