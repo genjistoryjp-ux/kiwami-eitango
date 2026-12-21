@@ -4382,6 +4382,12 @@ function newLeftToday(){ dayCap(); return todayStat().aw ? 0 : Math.max(0, S.set
 /* 休み明けの日 (aw) keeps new words out of the goal, not out of reach: how many of the day's usual number can still be
    learned, for 「新しい単語もやる」 on the home and the results (0 on any other day) */
 const newHeld = c => todayStat().aw && !c.newToday ? Math.min(c.fresh + c.queued + c.dnew, Math.max(0, S.settings.newPerDay - (todayStat().nw || 0))) : 0;
+/* the way to new words when the main button starts something else (reviews, the next deck), on the home and the results: what is
+   left of today's number, then a set at a time past it; null when the decks have none left */
+function newWay(c){
+  const all = c.fresh + c.queued + c.dnew, n = newHeld(c) || c.newToday; if (!all) return null;
+  return n ? {label: `新しい単語もやる（${n}語）`, k: n} : {label: todayStat().nw ? 'さらに新しい単語をやる' : '新しい単語もやる', k: setN(all), main: todayStat().nw ? 'さらに新しい単語をやる' : '新しい単語をやる'};
+}
 function counts(ids=activeIds(), only){
   const P = pools(ids, only);
   const newLeft = newLeftToday();
@@ -6958,7 +6964,7 @@ function viewHome(){
   const nRecent = drillCards('recent', act).length, many = drillCards('many', act), nMany = many.length, nToday = todayCards(act).length, nMiss = nMany || drillCards('many', act, 1).length;
   const nWk = many.filter(c => prog(c).wk).length;   // put into 苦手 from the 辞書 (shown on day 1 too)
   const nd = act.length ? nextDeck(act, c) : null, heavy = total ? backlog(c, td) : '';
-  const moreNew = c.fresh + c.queued + c.dnew, held = newHeld(c), hit = stk.done, done = (td.rn || 0) + (td.nw || 0);
+  const moreNew = c.fresh + c.queued + c.dnew, nw = newWay(c), hit = stk.done, done = (td.rn || 0) + (td.nw || 0);
   if (TUT?.on && !TUT.d2 && today === TUT.d0 + 1 && tutOn()) { TUT.d2 = Date.now(); tutSave(); }   // a new learner came back on day 2 (kept for later)
   const tk = homeTip(c, act), db = tk === 'blk1' ? doneBlock(act) : null;   // めくるの一言 on the home, if any
   const day1 = !c.dueAll && !daysBefore(today);   // nothing studied before today: reviews start tomorrow
@@ -6968,7 +6974,7 @@ function viewHome(){
     : c.newToday ? {act: 'studyNew', main: '新しい単語を覚える', kind: 'new'}
     : c.dueAll ? {act: 'studyReview', more: 1, main: '復習の続きをやる', kind: 'more'}
     : sdWait ? {act: 'studyCheck', main: '今日のおさらい', kind: 'check'}
-    : moreNew && !nd ? {act: 'studyNew', main: 'もっと覚える', kind: 'moreNew'}
+    : moreNew && !nd ? {act: 'studyNew', main: nw.main, kind: 'moreNew'}
     : nd ? {act: 'nextDeck', id: nd.to.id, main: `${bookName(nd.to)}もはじめる`, kind: 'next'}
     : nToday ? {act: 'practiceToday', main: '今日の単語をもう一度', kind: 'today'} : null;
   const pv = go && go.kind !== 'next' ? setPreview(go.kind, act) : null, from = pv ? booksText(pv.decks) : '';
@@ -6999,7 +7005,7 @@ function viewHome(){
   // and, once the day's reviews are done but more are due (past the day's limit), 復習を続ける under 新しい単語を覚える
   const subAct = (act.length && sdWait && go && !/review|check/.test(go.kind) ? `<button class="k-sub-act" data-act="studyCheck"><span>今日のおさらい ${sdWait}語</span><span class="r">${aboutMin(Math.min(10, sdWait))}${K_ICO.chev}</span></button>` : '')
     + (go?.kind === 'new' && !c.due && c.dueAll ? `<button class="k-sub-act" data-act="studyReview" data-more="1"><span>復習を続ける（のこり${nLoc(c.dueAll)}語）</span><span class="r">${aboutMin(setN(c.dueAll))}${K_ICO.chev}</span></button>` : '')
-    + (held && go && /review|more$|check/.test(go.kind) ? `<button class="k-sub-act" data-act="goNew"><span>新しい単語もやる（${held}語）</span><span class="r">${aboutMin(held)}${K_ICO.chev}</span></button>` : '');
+    + (nw && go && !/new|moreNew/.test(go.kind) ? `<button class="k-sub-act" data-act="goNew"><span>${nw.label}</span><span class="r">${aboutMin(nw.k)}${K_ICO.chev}</span></button>` : '');
   const hero = `<section class="k-first"><article class="k-hero${heroCls}" aria-label="今日の学習"><div class="k-hero-top">${heroCovers(covers)}<div class="k-hero-txt">${title}</div></div>
     ${seg}<div class="k-hero-act">${play}${act.length ? `<button class="k-more" data-act="homeMore" aria-label="ほかのやり方">${K_ICO.more}</button>` : ''}</div>${subAct}</article>${!tr ? '' : `<button class="k-tmr" data-act="goFc"><span>明日の復習</span><b>${tr.tmr ? `<span class="num">${nLoc(tr.tmr)}</span>語` : 'なし'}</b>${K_ICO.chev}</button>`}</section>`;
   // 使っている単語帳: the deck new words come from now says when it is round once (変える: 1日の新しい単語), a later one can be
@@ -7049,12 +7055,10 @@ function viewHome(){
 /* the hero's ⋯: the other ways to go on (each only when it starts something), how questions are asked, the day's new words,
    and 高速仕分け */
 function homeMore(){
-  const c = counts(), moreNew = c.fresh + c.queued + c.dnew, n = S.settings.newPerDay;
+  const n = S.settings.newPerDay;
   const row = (act, ico, t, more = '') => `<button class="k-mrow" data-act="${act}"${more}>${ico}<span>${t}</span></button>`;
   const dir = (S.settings.dir || 'auto') !== 'auto' ? `、${DIR_LABEL[S.settings.dir]}` : '';
   openSheet(`<div class="sheet-h"><h3>ほかのやり方</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div><div class="k-menu">
-    ${c.due && moreNew ? row('goNew', K_ICO.newW, '新しい単語だけ先にやる') : ''}
-    ${!c.due && !c.newToday && c.dueAll && moreNew ? row('goNew', K_ICO.newW, 'もっと新しい単語を覚える') : ''}
     ${row('studyOpts', K_ICO.tune, `出題のしかた（いまは${isCardMode() ? 'カード' : '4択'}${dir}、1セット${S.settings.setSize}問）`)}
     ${row('paceSheet', K_ICO.cal, `1日の新しい単語を変える（いまは${n}語）`)}
     ${row('swipeGo', K_ICO.swipe, '知ってる単語をよける（高速仕分け）')}</div>`);
@@ -7317,15 +7321,16 @@ function listTab(d){
 }
 /* what 続きから (studyDeck) would start, as pickSet chooses it (with the おさらい startQuiz adds to reviews): where (its block, else
    the deck), what (復習, 新しい単語, 派生語, ほかの意味), how many. blk: the one block it starts in, for ▶ いま */
-function deckGo(d){
-  const k = counts([d.id]), cards = pickSet({deckIds: [d.id], extraNew: k.due === 0 && k.newToday === 0});
+function deckGo(d, nw = false){
+  const k = counts([d.id]), cards = pickSet(nw ? {deckIds: [d.id], kind: 'new', extraNew: true} : {deckIds: [d.id], extraNew: k.due === 0 && k.newToday === 0});
+  if (nw && !cards.length) return null;
   const have = new Set(cards), rev = cards.some(c => isReview(prog(c)));
-  const sd = !cards.length || rev ? sameDayWaiting([d.id]).filter(c => !have.has(c)).slice(0, cards.length ? 5 : 10).length : 0;
+  const sd = !nw && (!cards.length || rev) ? sameDayWaiting([d.id]).filter(c => !have.has(c)).slice(0, cards.length ? 5 : 10).length : 0;
   if (!cards.length && !sd) return null;
   const xs = deckSections(d), bs = new Set(cards.map(c => xs.find(x => x.all.has(c))).filter(Boolean)), blk = bs.size === 1 ? [...bs][0] : null;
   const kinds = !cards.length ? ['おさらい'] : rev ? ['復習'] : [cards.some(c => !c.isD && !c.isS) && '新しい単語', cards.some(c => c.isD) && '派生語', cards.some(c => c.isS) && 'ほかの意味'].filter(Boolean);
   const where = !cards.length ? '今日の' : blk && xs.length > 1 ? `${secLabel(blk)}の` : d.builtin ? `${bookName(d)}の` : '';   // a deck you made: its name is just above
-  return {n: cards.length + sd, blk, line: `${where}${kinds.join('と')}`};
+  return {n: cards.length + sd, blk, rev: rev || !cards.length, what: kinds[0] === '新しい単語' ? kinds[0] : kinds.join('と'), line: `${where}${kinds.join('と')}`};
 }
 /* a deck's page (S/decks): the band in the deck's colour — ‹, ✓ 使っている (＋ 使う) and ⋯, the big cover, the name and what it is,
    how far (覚えた % once round, else 学習済み %, and the bar), 続きから with what it starts, 高速仕分け (a deck you made: 単語を追加,
@@ -7334,7 +7339,7 @@ function deckGo(d){
 function viewDeck(){
   const d = deckById(route.deck), st = deckStats(d), on = S.settings.active.includes(d.id), xs = deckSections(d), cur = curSection(d), id = esc(d.id);
   const tabs = xs.length > 1, list = !tabs || route.dtab === 'list' || route.sec != null, dock = list ? deckDock(d) : '';   // a block picked for the list (route.sec) is shown in 単語一覧
-  const round = st.total > 0 && !cur, go = st.total ? deckGo(d) : null, here = go?.blk || null, mark = st.r ? 'いま' : 'ここから';
+  const round = st.total > 0 && !cur, go = st.total ? deckGo(d) : null, nw = go?.rev ? deckGo(d, true) : null, here = go?.blk || null, mark = st.r ? 'いま' : 'ここから';
   const use = on ? `<button class="k-hit44" data-act="toggleDeck" data-id="${id}" aria-pressed="true" aria-label="この単語帳を使っている（押すと、使うのをやめる）"><span class="k-using">${K_CHECK}使っている</span></button>`
     : `<button class="k-hit44" data-act="toggleDeck" data-id="${id}" aria-pressed="false" aria-label="この単語帳を使う（新しい単語がここからも出る）"><span class="k-using">${K_PLUS}使う</span></button>`;
   const back = `<button class="k-hit44 k-back" data-act="backDecks" aria-label="単語帳にもどる"><span class="k-circ">${K_BACK}</span></button>`;
@@ -7347,9 +7352,10 @@ function viewDeck(){
   // the white button: 続きから / この単語帳をはじめる, what it starts and how long (an empty deck you made: 単語を追加)
   const lk = !d.builtin && plusLocked();   // 単語を追加 / まとめて取りこむ: 極プラス's (spec_scope 4-1). 意味を入れる (editCard) is not, from 2026-11-17
   const sub = !st.total ? [lk ? '極プラスの機能' : '1語ずつ、英単語と意味を入れる'] : go ? [go.line, `${go.n}問、${aboutMin(go.n)}`] : ['いまは出題できる単語がない'];
-  const play = `<button class="k-play" data-act="${st.total ? 'studyDeck' : 'addCard'}" data-id="${id}">${K_ICO.play}<span class="k-play-t"><span class="k-play-main">${!st.total ? '単語を追加' : !st.r ? 'この単語帳をはじめる' : '続きから'}</span><span class="k-play-sub">${sub.map(l => `<span class="ln">${kPhrases(l)}</span>`).join('')}</span></span></button>`;
+  const play = `<button class="k-play" data-act="${st.total ? 'studyDeck' : 'addCard'}" data-id="${id}">${K_ICO.play}<span class="k-play-t"><span class="k-play-main">${!st.total ? '単語を追加' : !st.r ? 'この単語帳をはじめる' : !go ? '続きから' : go.rev ? '復習をやる' : `${go.what}をやる`}</span><span class="k-play-sub">${sub.map(l => `<span class="ln">${kPhrases(l)}</span>`).join('')}</span></span></button>`;
   const dsub = (act, t1, t2) => `<button class="k-dsub" data-act="${act}" data-id="${id}"><span class="t"><span class="t1">${t1}</span><span class="t2">${t2}</span></span>${K_ICO.chev}</button>`;
-  const subs = (st.n ? dsub('swipeDeck', '高速仕分け', '知ってる単語をよける') : '')
+  const subs = (nw ? dsub('studyDeckNew', `${nw.what}をやる`, `${nw.line}、${nw.n}問、${aboutMin(nw.n)}`) : '')
+    + (st.n ? dsub('swipeDeck', '高速仕分け', '知ってる単語をよける') : '')
     + (d.builtin ? '' : (st.total ? dsub('addCard', '単語を追加', lk ? '極プラスの機能' : '1語ずつ、英単語と意味を入れる') : '') + dsub('importSheet', 'まとめて取りこむ', lk ? '極プラスの機能' : '英単語のリストやファイルから'));
   const todo = d.todo?.length ? `<div class="sec k-pad dk-todo"><div class="sec-h"><h2>意味がまだの単語</h2><span class="sub">${d.todo.length}語。押して意味を入れると出題されます</span></div>
     <div class="fchips">${d.todo.map(c => `<button class="fchip" data-act="editCard" data-deck="${id}" data-k="${esc(c.k)}"><b>${esc(c.w)}</b></button>`).join('')}</div></div>` : '';
@@ -10416,18 +10422,18 @@ function renderResults(){
   const sub = (act, label, k, x = {}) => ({act, label, k, ...x});
   const fromSet = cs => { const by = new Map(); for (const c of cs) { const id = c.deck || c.parent?.deck; by.set(id, (by.get(id) || 0) + 1); } return [...by].sort((a, b) => b[1] - a[1]).map(([id]) => deckById(id)).filter(Boolean); };
   const revTail = k => `、復習はのこり${k}語`;
-  const held = newHeld(more), heldSub = held ? [sub('goNew', `新しい単語もやる（${held}語）`, held)] : [];   // 休み明け: new words are not in the goal, but one tap away
+  const nw = newWay(more), nwSub = nw ? [sub('goNew', nw.label, nw.k)] : [];   // new words one tap away under whatever else comes first
   const nextBtn = () => {
     if (hasMore && goOn) return {main: go('studyReview', '復習の続きをやる', 'more', setN(revMore), revTail(revMore), {more: 1}), subs: [sub('goNew', `新しい単語へ ${setN(more.newToday)}問`, setN(more.newToday))]};
     if (hasMore) return {main: more.due ? go('studyReview', reviewed ? '復習の続きをやる' : '復習をはじめる', 'review', nextN, before.done ? `、今日あと${rem}問` : !streakInfo().done ? `、終えると連続${before.n + 1}日` : revTail(more.due))
         : go('goNew', '新しい単語へ', 'new', nextN, before.done ? `、今日あと${rem}問` : !streakInfo().done ? `、終えると連続${before.n + 1}日` : ''),
-      subs: revMore ? [sub('studyReview', `復習を続ける（のこり${revMore}語）`, setN(revMore), {more: 1})] : more.due ? heldSub : []};
+      subs: revMore ? [sub('studyReview', `復習を続ける（のこり${revMore}語）`, setN(revMore), {more: 1})] : more.due ? nwSub : []};
     // the goal reached: reviews still left come first (the next deck below them), then the next deck, then more new words
     const ndGo = nd && {act: 'nextDeck', id: nd.to.id, main: `${bookName(nd.to)}もはじめる`, decks: [nd.to], k: setN(S.settings.setSize),
       lines: [`${bookName(nd.to)}の最初から${setN(S.settings.setSize)}語`, nd.left ? `${bookName(nd.from)}の新しい単語は、のこり${nd.left}語` : `${bookName(nd.from)}は、ひととおり学習した`]};
-    if (more.dueAll) return {main: go('studyMore', '復習の続きをやる', 'more', setN(more.dueAll), revTail(more.dueAll)), subs: nd ? [sub('nextDeck', `${bookName(nd.to)}もはじめる`, setN(S.settings.setSize), {id: nd.to.id})] : heldSub};
-    if (nd) return {main: ndGo, subs: []};
-    if (more.fresh + more.queued + more.dnew) return {main: go('studyMore', 'もっと覚える', 'moreNew', S.settings.setSize), subs: []};
+    if (more.dueAll) return {main: go('studyMore', '復習の続きをやる', 'more', setN(more.dueAll), revTail(more.dueAll)), subs: nd ? [sub('nextDeck', `${bookName(nd.to)}もはじめる`, setN(S.settings.setSize), {id: nd.to.id}), ...nwSub] : nwSub};
+    if (nd) return {main: ndGo, subs: nwSub};
+    if (nw) return {main: go('studyMore', nw.main, 'moreNew', nw.k), subs: []};
     return {main: null, subs: []};
   };
   let plan, note = '';   // note: a line in the hero when a block or 苦手 is all done
@@ -12818,6 +12824,9 @@ const ACT = {
   // stays dropped: a deck you made keeps the records of its references under the built-in deck, so S.prog alone can't tell
   studyDeck: t => { const id = t.dataset.id, d = deckById(id); if (d && !S.settings.active.includes(id) && !Object.keys(S.prog[id] || {}).length && !deckStats(d).r) setSetting('active', [...S.settings.active, id]);
     const k = counts([id]); startQuiz({deckIds: [id], extraNew: k.due === 0 && k.newToday === 0}); },
+  // 新しい単語をやる: a full set of new words from this deck, even with reviews left or past the day's number
+  studyDeckNew: t => { if (locked()) return; const id = t.dataset.id, d = deckById(id); if (d && !S.settings.active.includes(id) && !Object.keys(S.prog[id] || {}).length && !deckStats(d).r) setSetting('active', [...S.settings.active, id]);
+    startQuiz({deckIds: [id], kind: 'new', extraNew: true}); },
   swipeDeck: t => startSwipe([t.dataset.id]),
   // the first time a set is left half way: the answers are saved one by one, people think they are lost. Once a device, not a tip: no tipGap day
   quitQuiz: () => { const say = !!TUT && !TUT.tip?.quit && !!Q && !Q.done && !!Q.hist?.length && !Q.opts.practice; closeScreen();
