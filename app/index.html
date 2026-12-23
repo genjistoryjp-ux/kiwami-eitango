@@ -544,7 +544,7 @@ input[type=range]{accent-color:var(--accent);width:130px}
 .back-face{display:flex;flex-direction:column;gap:8px;align-items:center;border-top:1px dashed var(--line);margin-top:12px;padding-top:14px;width:100%}
 /* swipe */
 .swarea{position:relative;margin-top:26px;height:min(56vh,380px);touch-action:none}
-.swcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;text-align:center;user-select:none;cursor:grab;will-change:transform}
+.swcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;text-align:center;-webkit-user-select:none;user-select:none;cursor:grab;will-change:transform}
 .swcard.next{transform:scale(.95) translateY(14px);opacity:.7;pointer-events:none}
 .swcard.fly{transition:transform var(--dur-2) var(--ease-in),opacity var(--dur-2) var(--ease-in)}   /* the next card comes at 200ms */
 .swcard.snap{transition:transform var(--dur-2) var(--ease-out)}
@@ -777,12 +777,12 @@ input[type=range]{accent-color:var(--accent);width:130px}
 .spell input.ng{font-size:18px}
 .spell input.near{border-color:var(--hard);background:var(--hard-soft)}
 /* おしい (one letter off): the letter that differs is marked on both words; the sheet rides on the keyboard while the word is typed once more */
-.fb.near{border-top-color:var(--hard);bottom:var(--kb,0px);max-height:min(66%,560px,calc(100% - 56px - var(--kb,0px)))}
-.fb.near:has(#fbmore:not([hidden])){max-height:calc(100% - 64px - var(--kb,0px))}
+.fb.near{border-top-color:var(--hard);bottom:var(--kb,0px);max-height:min(66%,560px,calc(100% - 56px - var(--kb,0px) - var(--vt,0px)))}
+.fb.near:has(#fbmore:not([hidden])){max-height:calc(100% - 64px - var(--kb,0px) - var(--vt,0px))}
 .fb.near .fb-head{color:var(--hard-t)}
 .mk.n{background:var(--hard-soft);color:var(--hard-t)}
 .cmp .cw{font-family:var(--f-word);font-size:18px;letter-spacing:.02em}
-.cw mark{background:var(--hard-soft);color:var(--hard-t);font-weight:700;border-radius:3px;padding:0 1px;text-decoration:underline 2px;text-underline-offset:3px}
+.cw mark{background:var(--hard-soft);color:var(--hard-t);font-weight:700;border-radius:3px;padding:0 1px;text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .cw mark.gap{display:inline-block;width:2px;height:1em;padding:0;margin:0 2px;vertical-align:-2px;background:var(--hard)}
 .retype{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .retype input{min-width:0;font-family:var(--f-word);font-size:22px;text-align:center;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);outline:none}
@@ -874,7 +874,7 @@ input[type=range]{accent-color:var(--accent);width:130px}
 .ob-hd .ob-logo{width:40px;height:40px;border-radius:11px;font-size:22px}
 .ob-lead{text-align:center;font-size:13.5px;color:var(--muted);line-height:1.7}
 .ob-lead b{display:block;color:var(--ink)}
-.sheet:has(.ob){max-height:calc(100% - 28px - env(safe-area-inset-top,0px) - var(--kb,0px))}   /* the welcome takes nearly the whole screen, so both choices sit above the start buttons */
+.sheet:has(.ob){max-height:calc(100% - 28px - env(safe-area-inset-top,0px) - var(--kb,0px) - var(--vt,0px))}   /* the welcome takes nearly the whole screen, so both choices sit above the start buttons */
 .ob .fchart{max-height:110px}
 .ob .fchart text{font-size:13px}   /* held to 110px tall (scale ~0.92), so 13 viewBox units ~ 12px on screen */
 .ob-opt{min-height:46px;padding:8px 12px;flex-wrap:wrap;column-gap:10px;row-gap:0}
@@ -890,7 +890,7 @@ input[type=range]{accent-color:var(--accent);width:130px}
 .ob-go .btn-big{flex-direction:column;gap:0;line-height:1.3}   /* the label on one line, 最大50語 under it (side by side both broke: 始め／る) */
 .ob-go .btn-big small{margin-left:0}
 .ob-k,.ob-g,.ob-d,.ob:has(:is([value="talk"],[value="gram"],[value="dict"]):checked) .ob-w{display:none}   /* 何からやる？: each has its own start */
-.sheet:has(.ob){display:flex;flex-direction:column;min-height:min(var(--obh,0px),calc(100% - 28px - env(safe-area-inset-top,0px) - var(--kb,0px)))}
+.sheet:has(.ob){display:flex;flex-direction:column;min-height:min(var(--obh,0px),calc(100% - 28px - env(safe-area-inset-top,0px) - var(--kb,0px) - var(--vt,0px)))}
 .sheet:has(.ob) > .sheet-in{flex:1 0 auto;width:100%;display:flex;flex-direction:column} .sheet-in > .ob{flex:1 0 auto} .ob > .ob-go{margin-top:auto}
 .ob-pv{flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:var(--fill)}
 .ob-pv p{margin:0;font-size:13.5px;color:var(--ink-2)}
@@ -901,7 +901,7 @@ input[type=range]{accent-color:var(--accent);width:130px}
 .ob-links .link{min-height:44px;padding:0 4px}
 /* the first run (2026-12-22): a choice of a few is 設定's (one groove, the chosen one on white), the decks one group of rows with ✓ on
    the chosen one; the bar at the bottom is cut off by a hairline */
-.ob{gap:16px}
+.ob{gap:12px}
 .ob-lead{line-height:1.5}
 .ob-f{gap:0}
 .ob-f legend,.ob-lab{margin-bottom:8px;font-size:var(--fs-name);font-weight:700;color:var(--ink);font-feature-settings:"palt"}
@@ -910,7 +910,7 @@ input[type=range]{accent-color:var(--accent);width:130px}
 .ob .ob-chip small{color:var(--ink-2)}
 .ob .ob-chip:has(input:checked){background:var(--seg-on);box-shadow:inset 0 0 0 1px var(--hair);font-weight:700;color:var(--ink)}
 .ob-dk{border-radius:var(--r-card);background:var(--fill);padding:0 14px}
-.ob .ob-opt{position:relative;display:grid;grid-template-columns:27px minmax(0,1fr) 20px;gap:0 12px;min-height:52px;padding:7px 0;border:0;border-radius:0;background:none}
+.ob .ob-opt{position:relative;display:grid;grid-template-columns:27px minmax(0,1fr) 20px;gap:0 12px;min-height:44px;padding:4px 0;border:0;border-radius:0;background:none}
 .ob .ob-opt:has(input:checked){background:none}
 .ob .ob-opt + .ob-opt,.ob-dk .ob-more{margin-top:0;border-top:1px solid var(--hair)}
 .ob .ob-opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -1102,9 +1102,9 @@ input[type=range]{accent-color:var(--accent);width:130px}
 #app:has(:where(#view:not(.list-off)) .ctadock) ~ #toastroot .toast{bottom:calc(132px + var(--kb,0px) + env(safe-area-inset-bottom,0px))}   /* a page with a bottom dock (home, deck page): above its button (58 + 10 + 54 = 122px), not on it */
 /* while studying or sorting, notices sit over the header row (between × and 1問もどす), clear of the timer bar, the speed label and the answers;
    one without a button lets taps through; their button is a full-height tap target */
-#screen:not([hidden]) ~ #toastroot .toast{top:calc(8px + env(safe-area-inset-top,0px));bottom:auto;max-width:calc(100% - 112px);font-size:13.5px;line-height:1.4}
+#screen:not([hidden]) ~ #toastroot .toast{top:calc(8px + var(--vt,0px) + env(safe-area-inset-top,0px));bottom:auto;max-width:calc(100% - 112px);font-size:13.5px;line-height:1.4}
 #screen:not([hidden]) ~ #toastroot .toast:not(:has(.toast-btn)){pointer-events:none}
-#sheetroot:has(#acctask) ~ #toastroot .toast{top:calc(8px + env(safe-area-inset-top,0px));bottom:auto}   /* off the question's buttons */
+#sheetroot:has(#acctask) ~ #toastroot .toast{top:calc(8px + var(--vt,0px) + env(safe-area-inset-top,0px));bottom:auto}   /* off the question's buttons */
 .toast-btn{min-height:44px;margin:-10px -16px -10px 0;padding:0 14px;border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--bg) 16%,transparent)}
 .toast{animation-name:toastin;width:max-content}   /* its own width, centred (left:50% alone would cap it at half the screen) */
 .toast>span{min-width:0;white-space:pre-line;overflow-wrap:anywhere}   /* a line break in the message is kept; a long name wraps */
@@ -1164,8 +1164,8 @@ input[type=range]{accent-color:var(--accent);width:130px}
 html{touch-action:manipulation}
 /* a settings row flips its switch wherever it is tapped */
 .frow:has(.switch){cursor:pointer;-webkit-user-select:none;user-select:none}
-/* sheets: pulled down by the grab bar or the header to close; they sit on the on-screen keyboard (--kb, set from visualViewport) */
-.sheet{bottom:var(--kb,0px);max-height:calc(90% - var(--kb,0px))}
+/* sheets: pulled down by the grab bar or the header to close; they sit on the on-screen keyboard (--kb, set from visualViewport; --vt: how far iPhone has pushed the page up for it, taken off their height so the top never goes under the clock) */
+.sheet{bottom:var(--kb,0px);max-height:calc(90% - var(--kb,0px) - var(--vt,0px))}
 .sheet.drag{transition:none;animation:none;-webkit-user-select:none;user-select:none}
 .grab,.sheet-h{touch-action:none}
 .grab{position:relative}
@@ -1402,9 +1402,10 @@ html.nar .wt-lv{gap:4px} html.nar .wt-lv .chip{padding-inline:0} html.nar .wt-lv
 /* dark: no see-through fade (the sheet would show through the paper); the rows fade into the white paper, which ends on a clean edge */
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .wtn-pv{-webkit-mask-image:none;mask-image:none;border-bottom:1px solid var(--hair);border-radius:6px} :root:not([data-theme="light"]) .wtn-pv::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(255,255,255,0),#fff)} }
 :root[data-theme="dark"] .wtn-pv{-webkit-mask-image:none;mask-image:none;border-bottom:1px solid var(--hair);border-radius:6px}:root[data-theme="dark"] .wtn-pv::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.n13 .k-next > .k-chev{width:20px;height:20px;margin:0;color:var(--ink-3);fill:none}
 .wtn-t{margin:0 0 16px;font-size:var(--fs-body);line-height:1.7;color:var(--ink);word-break:auto-phrase}
 .scan-h{gap:4px}:is(.scan-h,.k-fr-bar) .k-circ{background:var(--fill);color:var(--ink)}
-.scan-wrap{max-width:560px;margin:0 auto;padding:8px max(var(--pad),env(safe-area-inset-left,0px)) 200px}
+.scan-wrap{max-width:560px;margin:0 auto;padding:8px max(var(--pad),env(safe-area-inset-right,0px)) 200px max(var(--pad),env(safe-area-inset-left,0px))}
 .scan-card{display:grid;gap:12px}.scan-wrap .k-sec-h{padding:0}.scan-wrap .scan-card > .k-sec-h{margin-bottom:-8px}
 .scan-lead{margin:4px 0;font-size:15px;line-height:1.6;word-break:auto-phrase}.scan-s{margin:0;font-size:var(--fs-sub);color:var(--ink-2);line-height:1.5;word-break:auto-phrase}
 .scan-err{margin:0;padding:10px 12px;border-radius:10px;background:var(--again-soft);color:var(--again-t);font-size:13px;line-height:1.55}
@@ -1428,9 +1429,9 @@ html.nar .wt-lv{gap:4px} html.nar .wt-lv .chip{padding-inline:0} html.nar .wt-lv
 .sw.s-master{background:var(--accent-soft);background:color-mix(in srgb,var(--accent) 26%,transparent)}
 .sw.s-learn{background:var(--accent-soft);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .sw.s-weak{background:var(--again-soft);background:color-mix(in srgb,var(--again) 22%,transparent);color:var(--again-t)}
-.sw.s-in{text-decoration:underline solid;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.sw.s-in{text-decoration-line:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
 .scan-bar .in{background:none;box-shadow:inset 0 0 0 2px var(--accent)}.sw.scan-chip.s-in{text-decoration:none;border-color:var(--accent);border-width:2px}
-.sw.s-new{text-decoration:underline dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.sw.s-new{text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .sw.on{background:var(--ink);color:var(--bg);text-decoration:none}
 .scan-idi{margin:0 0 22px}.scan-idi .num{margin-left:6px;font-size:var(--fs-name);color:var(--ink-2)}.scan-chips{display:flex;flex-wrap:wrap;gap:8px}
 .sw.scan-chip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;margin:0;border-radius:999px;border:1px solid var(--line);font-family:var(--f-en);font-size:15px}
@@ -1442,6 +1443,8 @@ html.nar .wt-lv{gap:4px} html.nar .wt-lv .chip{padding-inline:0} html.nar .wt-lv
 .scpeek{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0;min-height:30px;font-size:14px}.scpeek b{font-family:var(--f-en);font-size:17px;white-space:nowrap;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}.scpeek .dst{flex:none}
 .scpeek .m{flex:1 0 100%;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.5;color:var(--ink-2)}.scpeek>.link{flex:none;margin-left:auto;padding:4px 0}.scpeek .m .link{font-size:14px;padding:4px 0}
 #app:has(.scdock) ~ #toastroot .toast{bottom:calc(70px + var(--scd,130px) + var(--kb,0px) + env(safe-area-inset-bottom,0px))}   /* above the dock (its height: --scd) */
+.kbon .sheet :is(input,textarea){scroll-margin:12px}   /* the box in use, brought into sight, does not touch the keyboard */
+.kbon #screen[hidden] ~ #toastroot .toast{bottom:calc(10px + var(--kb,0px))}   /* typing: the tabs and the docks are under the keyboard. Not over a question: there it hangs from the top */
 .scan-picks{display:grid;gap:8px}.scanpk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .scm-done .link{margin-left:8px;font-size:13px}
 .scmean{flex:1 0 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;align-items:center}.scmean::-webkit-scrollbar{display:none}
@@ -1511,7 +1514,7 @@ a.k-logo{text-decoration:none}a.k-logo:focus-visible{outline:2px solid var(--blu
 #view.v2.home > .k-top,#view.v2.home > .iab{margin-left:max(var(--pad),env(safe-area-inset-left,0px));margin-right:max(var(--pad),env(safe-area-inset-right,0px))}
 .k-sec{margin-top:var(--sec-gap)}
 .k-first{margin-top:12px}
-.k-sec-h{display:flex;align-items:center;padding:0 max(var(--pad),env(safe-area-inset-left,0px));margin-bottom:4px;min-height:44px}
+.k-sec-h{display:flex;align-items:center;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));margin-bottom:4px;min-height:44px}
 .k-sec-h.has-sub{flex-direction:column;align-items:flex-start;justify-content:center;margin-bottom:10px}
 .k-sec-h.has-sub .k-sec-t > button{min-height:28px}   /* the heading and its line share one 44px+ row */
 .k-sec-t{display:flex;align-items:center;gap:2px;margin:0;font-size:var(--fs-sec);font-weight:800;letter-spacing:.01em;line-height:1.25;font-feature-settings:"palt"}
@@ -1520,7 +1523,7 @@ a.k-logo{text-decoration:none}a.k-logo:focus-visible{outline:2px solid var(--blu
 .k-sec-s{font-size:var(--fs-sub);color:var(--ink-2);line-height:1.35;font-feature-settings:"palt"}
 .k-ph{display:inline-block}
 /* ヒーロー: what the button starts sets its cover and its colour (2 decks or more: the covers stacked, app blue) */
-.k-hero{--hero-bg:var(--blue-hero);margin:0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--hero-bg);color:var(--on-blue);border-radius:var(--r-hero);padding:18px}
+.k-hero{--hero-bg:var(--blue-hero);margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--hero-bg);color:var(--on-blue);border-radius:var(--r-hero);padding:18px}
 .k-hero.book-kiso{--hero-bg:var(--h-kiso)} .k-hero.book-hyojun{--hero-bg:var(--h-hyojun)} .k-hero.book-hatten{--hero-bg:var(--h-hatten)}
 .k-hero.book-juku{--hero-bg:var(--h-juku)} .k-hero.book-tagi{--hero-bg:var(--h-tagi)} .k-hero.book-theme{--hero-bg:var(--h-theme)}
 .k-hero.book-chu{--hero-bg:var(--h-chu)} .k-hero.book-my{--hero-bg:var(--h-my)}
@@ -1570,7 +1573,7 @@ a.k-logo{text-decoration:none}a.k-logo:focus-visible{outline:2px solid var(--blu
 .k-sub-act svg,.k-foot svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .k-hero-none{margin-top:10px;font-size:var(--fs-body);color:rgba(255,255,255,.88)}
 /* 棚: a row of covers that scrolls sideways, the last one always cut at the edge */
-.k-shelf{display:flex;align-items:flex-start;gap:var(--shelf-gap);overflow-x:auto;padding:0 max(var(--pad),env(safe-area-inset-left,0px));scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.k-shelf{display:flex;align-items:flex-start;gap:var(--shelf-gap);overflow-x:auto;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
 .k-shelf::-webkit-scrollbar{display:none}
 .k-shelf > *{flex:none;scroll-snap-align:start}
 .k-shelf::after{content:"";flex:none;width:4px}
@@ -1626,14 +1629,14 @@ a.k-logo{text-decoration:none}a.k-logo:focus-visible{outline:2px solid var(--blu
 .k-next .k-bar-n{width:auto}
 .k-book{width:88px}
 /* めくるの一言: only on a day it has something to say, at the very bottom (no "palt" in its line) */
-.k-say{display:flex;align-items:flex-end;gap:6px;padding:0 max(var(--pad),env(safe-area-inset-left,0px))}
+.k-say{display:flex;align-items:flex-end;gap:6px;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-say .mekuru{width:70px;height:70px;flex:none;margin-bottom:-2px}
 .k-mk-btn{flex:none;display:block;border-radius:50%}
 .k-say .k-bubble,.k-say.tut .tb{flex:1;min-width:0;margin:0;padding:11px 14px;border:0;border-radius:var(--r-bubble) var(--r-bubble) var(--r-bubble) 6px;background:var(--fill);color:var(--ink);font-size:var(--fs-body);font-weight:400;line-height:1.5;text-wrap:pretty}
 .k-say.tut .tb::before{display:none}
 .k-say.tut .tb b.tk{font-weight:700}
 /* the notes the home keeps (ログインで守っとこ, ホーム画面に入れとこ), quiet on the white page */
-.k-note{margin:var(--sec-gap) max(var(--pad),env(safe-area-inset-left,0px)) 0}
+.k-note{margin:var(--sec-gap) max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-note:empty{display:none}
 /* under the hero, one group: what waits today in 会話 and 文法, 明日の復習, the friends' week (.k-grp's rows) */
 .k-first > .k-grp{margin-top:12px}
@@ -1652,11 +1655,12 @@ a.k-logo{text-decoration:none}a.k-logo:focus-visible{outline:2px solid var(--blu
 .nudge.ask .go{display:flex;flex-wrap:wrap;gap:0 24px;font-size:var(--fs-body)}
 /* ⋯ のシート: a line icon and one line a row */
 /* 単語を足す: a sheet of one height (the list inside it scrolls), so nothing moves while a word is typed */
-.sheet:has(.ad){height:min(720px,calc(90% - var(--kb,0px)));overflow:hidden}
-.sheet:has(.lst){height:calc(90% - var(--kb,0px));overflow:hidden}
-.kbup .sheet:has(.ad){height:calc(100% - var(--kb,0px) - 8px - env(safe-area-inset-top,0px));max-height:none} .kbup .ad-foot{display:none}
-.kbup .sheet:has(.lst){height:auto;max-height:calc(100% - var(--kb,0px) - 8px - env(safe-area-inset-top,0px));overflow-y:auto} .kbup .sheet:has(.lst) .sheet-in{height:auto} .kbup .lst .lst-b{flex:none;overflow:visible}
+.sheet:has(.ad){height:min(720px,calc(90% - var(--kb,0px) - var(--vt,0px)));overflow:hidden}
+.sheet:has(.lst){height:calc(90% - var(--kb,0px) - var(--vt,0px));overflow:hidden}
+.kbup .sheet:has(.ad){height:calc(100% - var(--kb,0px) - var(--vt,0px) - 8px - env(safe-area-inset-top,0px));max-height:none} .kbup .ad-foot{display:none}
+.kbup .sheet:has(.lst){height:auto;max-height:calc(100% - var(--kb,0px) - var(--vt,0px) - 8px - env(safe-area-inset-top,0px));overflow-y:auto} .kbup .sheet:has(.lst) .sheet-in{height:auto} .kbup .lst .lst-b{flex:none;overflow:visible}
 .kbup .ob-go,.kbup .sheet form .btn-primary[type=submit]{position:static}
+@media (hover:none) and (pointer:coarse) and (max-width:700px){.kbon .sheet{box-shadow:0 -1px 0 var(--sheet-edge),0 -10px 40px rgba(0,0,0,.18),0 14vh 0 var(--surface),0 28vh 0 var(--surface),0 42vh 0 var(--surface),0 56vh 0 var(--surface)}}   /* iPhone's bar over the keyboard is see-through: what is typed in goes on under it. Where iPhone has pushed the page up, nothing fixed is drawn that far down: there the page itself is cut (visualViewport, below) */
 .sheet:is(:has(.ad),:has(.lst)) .sheet-in{height:100%;padding-bottom:12px}
 .ad,.lst{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
 .ad > *,.lst > *{flex:none}
@@ -1761,19 +1765,19 @@ p.ai-err{margin:0;font-size:13.5px;line-height:1.6;color:var(--again-t)}
 .k-pad{padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
 .k-chev{width:20px;height:20px;flex:none;color:var(--ink-3);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 /* the shelf: the big title, the 辞書's box, then shelves of different shapes (2 big covers a row, 4 in a row, rows, tiles) */
-.k-page-h{display:flex;align-items:center;min-height:44px;padding:12px max(var(--pad),env(safe-area-inset-left,0px)) 0}
+.k-page-h{display:flex;align-items:center;min-height:44px;padding:12px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-page-t{margin:0;font-size:var(--fs-page);font-weight:800;letter-spacing:.01em;line-height:1.2;font-feature-settings:"palt"}
 /* 友達: the ranking card, its rows, the invite code, the stamps; the home's line under the hero */
 .k-fr-say{margin-top:14px}
 .tab[data-tab="friends"]{position:relative}
 .tab.has-new::after{content:"";position:absolute;top:5px;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 2px var(--bg)}
-.k-fr-pts{margin:16px max(var(--pad),env(safe-area-inset-left,0px)) 0;padding:14px 16px 14px 34px;border-radius:var(--r-card);background:var(--fill);font-size:var(--fs-body);line-height:1.6;color:var(--ink)}
+.k-fr-pts{margin:16px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));padding:14px 16px 14px 34px;border-radius:var(--r-card);background:var(--fill);font-size:var(--fs-body);line-height:1.6;color:var(--ink)}
 .k-fr-pts li+li{margin-top:6px}
-.k-fr-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:10px;margin:18px max(var(--pad),env(safe-area-inset-left,0px)) 0}
+.k-fr-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:10px;margin:18px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-fr-acts.one{grid-template-columns:1fr}
 .k-fr-acts .btn{min-height:48px;padding:0 10px;font-feature-settings:"palt"}
 /* the way in: what a group looks like (three places, no names), one line of what it is, the one button */
-.k-fr-in{margin:14px max(var(--pad),env(safe-area-inset-left,0px)) 0;padding:12px 16px 16px;border-radius:var(--r-hero);background:var(--fill)}
+.k-fr-in{margin:14px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));padding:12px 16px 16px;border-radius:var(--r-hero);background:var(--fill)}
 .k-fr-in .k-fr-list{margin:0}
 .k-fr-in .k-fr-row{min-height:54px;padding:6px 0}
 .k-fr-in .k-fr-row .b{flex:1;min-width:0}
@@ -1782,11 +1786,11 @@ p.ai-err{margin:0;font-size:13.5px;line-height:1.6;color:var(--again-t)}
 .k-fr-in .d{margin:6px 0 0;font-size:var(--fs-body);line-height:1.6;color:var(--ink-2);word-break:auto-phrase;text-wrap:pretty}
 .k-fr-in .btn{width:100%;min-height:50px;margin-top:16px;font-size:var(--fs-name)}
 .k-fr-in .btn + .btn{margin:6px 0 -8px;background:none;color:var(--blue)}
-.k-fr-gs{display:flex;gap:8px;overflow-x:auto;padding:12px max(var(--pad),env(safe-area-inset-left,0px)) 2px;scrollbar-width:none}
+.k-fr-gs{display:flex;gap:8px;overflow-x:auto;padding:12px max(var(--pad),env(safe-area-inset-right,0px)) 2px max(var(--pad),env(safe-area-inset-left,0px));scrollbar-width:none}
 .k-fr-gs::-webkit-scrollbar{display:none}
 .k-fr-gs button{flex:none;height:36px;max-width:60vw;padding:0 14px;border-radius:var(--r-pill);background:var(--fill);font-size:var(--fs-sub);font-weight:700;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .k-fr-gs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
-.k-fr-card{margin:14px max(var(--pad),env(safe-area-inset-left,0px)) 0}
+.k-fr-card{margin:14px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-fr-h{display:flex;align-items:flex-start;gap:8px}
 .k-fr-h .t{flex:1;min-width:0}
 .k-fr-h h2{margin:0;font-size:var(--fs-sec);font-weight:800;line-height:1.25;overflow-wrap:anywhere;font-feature-settings:"palt"}
@@ -1808,18 +1812,18 @@ p.ai-err{margin:0;font-size:13.5px;line-height:1.6;color:var(--again-t)}
 html.nar .k-fr-row .nm small{display:none} html.nar .k-fr-row{gap:10px}
 .k-fr-row .v{flex:none;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
 .k-fr-row .v small{margin-left:2px;font-size:var(--fs-min);font-weight:700;color:var(--ink-2)}
-.k-fr-inv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px max(var(--pad),env(safe-area-inset-left,0px)) 0;padding:12px 14px;border-radius:var(--r-card);background:var(--fill)}
+.k-fr-inv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));padding:12px 14px;border-radius:var(--r-card);background:var(--fill)}
 .k-fr-inv.in{container-type:inline-size;margin:4px 0 0}
 .k-fr-inv>div{flex:1 0 auto;min-width:0}
 .k-fr-inv .l{margin:0;font-size:var(--fs-min);color:var(--ink-2);font-weight:700}
 .k-fr-inv .c{margin:2px 0 0;font-size:18px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
-.k-fr-last{margin:18px max(var(--pad),env(safe-area-inset-left,0px)) 0;padding:14px 16px;border-radius:var(--r-card);background:#FBF3E2;color:#3D2E0E}
+.k-fr-last{margin:18px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));padding:14px 16px;border-radius:var(--r-card);background:#FBF3E2;color:#3D2E0E}
 .k-fr-last .h{margin:0;font-size:var(--fs-min);font-weight:800;color:#8A6416;letter-spacing:.04em}
 .k-fr-last .t{margin:4px 0 0;font-size:var(--fs-name);font-weight:700}
 .k-fr-last .s{margin:2px 0 0;font-size:var(--fs-sub);color:#6B5420}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k-fr-last{background:#2E2513;color:#F3E6C8}:root:not([data-theme="light"]) .k-fr-last .h{color:#E3B65A}:root:not([data-theme="light"]) .k-fr-last .s{color:#D9C597}}
 :root[data-theme="dark"] .k-fr-last{background:#2E2513;color:#F3E6C8}:root[data-theme="dark"] .k-fr-last .h{color:#E3B65A}:root[data-theme="dark"] .k-fr-last .s{color:#D9C597}
-.k-fr-sp{list-style:none;margin:0 max(var(--pad),env(safe-area-inset-left,0px));padding:0}
+.k-fr-sp{list-style:none;margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));padding:0}
 .k-fr-sp li{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--hair);font-size:var(--fs-body)}
 .k-fr-sp li:last-child{border-bottom:0}
 .k-fr-sp .t{flex:1;min-width:0}
@@ -1830,7 +1834,7 @@ html.nar .k-fr-row .nm small{display:none} html.nar .k-fr-row{gap:10px}
 .k-fr-nums .l{margin:0;font-size:var(--fs-min);color:var(--ink-2)}
 .k-fr-stamps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .k-fr-nums.wk{margin-bottom:4px}
-.k-fr-bar{display:flex;align-items:center;gap:4px;min-height:44px;padding:4px max(var(--pad),env(safe-area-inset-left,0px)) 0}
+.k-fr-bar{display:flex;align-items:center;gap:4px;min-height:44px;padding:4px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-fr-bar p{margin:0;font-size:var(--fs-sub);font-weight:700;color:var(--ink-2);font-feature-settings:"palt"}
 .k-fr-old{margin-top:4px}
 .k-sec .k-fr-danger{margin-top:16px}
@@ -1908,7 +1912,7 @@ html.nar .k-fr-row .nm small{display:none} html.nar .k-fr-row{gap:10px}
 #view.dk .dsearch input::placeholder{color:var(--ink-2);font-size:var(--fs-body);font-weight:500}
 #view.dk .dsug{position:static;margin:8px 0 12px;border:0;border-radius:var(--r-card);background:var(--card-bg);box-shadow:0 0 0 1px var(--line-card)}
 #view.dk #dictres:not(:empty){padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
-.k-empty{margin:0 max(var(--pad),env(safe-area-inset-left,0px));padding:14px 16px;border-radius:var(--r-card);background:var(--fill);color:var(--ink-2);font-size:var(--fs-body);line-height:1.6}
+.k-empty{margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));padding:14px 16px;border-radius:var(--r-card);background:var(--fill);color:var(--ink-2);font-size:var(--fs-body);line-height:1.6}
 /* 使っている単語帳: 2 big covers a row (165 at 375; they shrink with the column, so 320px and 文字「大」 keep 2) */
 .k-lib{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,165px));justify-content:space-between;column-gap:13px;row-gap:22px;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-lib-it{display:block;min-width:0;text-align:left;container-type:inline-size}
@@ -1946,7 +1950,7 @@ html.nar .k-fr-row .nm small{display:none} html.nar .k-fr-row{gap:10px}
 .k-dh{background:var(--hero-bg);color:var(--on-blue);padding:calc(10px + env(safe-area-inset-top,0px)) max(var(--pad),env(safe-area-inset-right,0px)) 16px max(var(--pad),env(safe-area-inset-left,0px))}
 /* the band under the clock: what scrolls goes behind it, and on a deck's page it is the page's own colour, the header going up behind it */
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:17}
-.k-dh{margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.k-dh{margin-top:calc(-1 * env(safe-area-inset-top,0px))} @media (min-width:561px) and (hover:none) and (pointer:coarse){.k-dh{box-shadow:0 0 0 100vmax var(--hero-bg);clip-path:inset(0 -100vmax)}}
 .k-dpage::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--hero-bg);z-index:17}
 .k-dh-top{display:flex;align-items:center;justify-content:space-between;gap:8px;height:44px}
 .k-dh-r{display:flex;align-items:center;gap:2px;margin-right:-4px}
@@ -2035,7 +2039,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area
 .k-quit .q1{font-size:var(--fs-body);font-weight:500}
 .k-quit .q2{font-size:var(--fs-min)}
 #view.dk .dk-list{margin-top:14px}
-#view.dk .dk-todo{margin-top:20px}
+#view.dk .dk-todo{margin-top:20px} .dk-todo .sec-h{flex-wrap:wrap;gap:0 8px} .dk-todo h2{white-space:nowrap}
 /* 単語一覧, the 辞書's results, the parts kept from before: the new page's fills, pills and hairlines */
 :is(#view.dk,.sheet.v2) .btn{border-radius:var(--r-pill)}
 :is(#view.dk,.sheet.v2) .btn-primary{background:var(--blue-hero);color:var(--on-blue)}
@@ -2140,6 +2144,8 @@ html.nar .dacts .btn{padding:0 8px;font-size:var(--fs-body)} html.nar .dacts .bt
 .study.v2 .qcard-in>:first-child,.study.v2 .qcard-in>:last-child{margin-top:0;margin-bottom:0}
 .study.v2 .qcard-in::before{content:"";flex:2 1 0}
 .study.v2 .qcard-in::after{content:"";flex:3 1 0}
+/* スペル on a phone: iPhone pushes the page up by the keyboard's height, so the meaning stands right above the letters, not in the middle of the space */
+@media (hover:none) and (pointer:coarse){.study.v2:is(.t-spell,.t-dspell) .qcard-in::before{flex:1 1 0}.study.v2:is(.t-spell,.t-dspell) .qcard-in::after{flex:0 0 0}}
 .study.v2 .qcard.leave{display:none}   /* nothing turns over: the next question is simply there */
 .study.v2 .qpos{display:flex;align-items:center;justify-content:center;gap:8px;min-height:24px}
 .study.v2 .pos,.fb.v2 .pos,.sw.v2 .swcard .pos{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border:0;border-radius:var(--r-set);background:var(--fill);color:var(--ink-2);font-size:var(--fs-sub);font-weight:700;line-height:1;flex:none;font-family:var(--f-ui)}
@@ -2305,7 +2311,7 @@ html.nar .dacts .btn{padding:0 8px;font-size:var(--fs-body)} html.nar .dacts .bt
 .fb.v2.ng{top:calc(78px + env(safe-area-inset-top,0px))}
 .fb.v2.ng,.fb.v2.near{box-shadow:0 -1px 0 var(--sheet-edge)}
 .fb.v2:has(#fbmore:not([hidden])){max-height:calc(100% - 78px - env(safe-area-inset-top,0px))}
-.fb.v2.near,.fb.v2.near:has(#fbmore:not([hidden])){bottom:var(--kb,0px);max-height:calc(100% - 78px - env(safe-area-inset-top,0px) - var(--kb,0px))}
+.fb.v2.near,.fb.v2.near:has(#fbmore:not([hidden])){bottom:var(--kb,0px);max-height:calc(100% - 78px - env(safe-area-inset-top,0px) - var(--kb,0px) - var(--vt,0px))}
 .fb.v2 .fb-in{flex:1 1 auto;min-height:0;max-width:560px;gap:0;padding:0 0 calc(22px + env(safe-area-inset-bottom,0px))}
 .fb.v2 .grab{display:block;flex:none;width:36px;height:5px;margin:7px auto 0;border-radius:3px;background:var(--grab)}
 .fb.v2 .fb-sc{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;padding:10px max(20px,env(safe-area-inset-right,0px)) 2px max(20px,env(safe-area-inset-left,0px))}
@@ -2864,14 +2870,14 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-big .unit{font-size:var(--fs-hero-unit);margin-left:2px}
 .k-big .of{font-family:var(--f-ui);font-size:var(--fs-body);font-weight:500;color:var(--ink-2);margin-left:6px}
 /* the three numbers under the title (the profile's row) */
-.k-pst{display:grid;grid-template-columns:1fr 1fr 1fr;margin:12px max(var(--pad),env(safe-area-inset-left,0px)) 0}
+.k-pst{display:grid;grid-template-columns:1fr 1fr 1fr;margin:12px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-pst > div{min-width:0;padding-left:14px;border-left:1px solid var(--hair)}
 .k-pst > div:first-child{padding-left:0;border-left:0}
 .k-pst .n{font-family:var(--f-en);font-size:var(--fs-hero-unit);font-weight:800;line-height:1.2;white-space:nowrap;font-feature-settings:"palt"}
 .k-pst .n small{font-family:var(--f-ui);font-size:var(--fs-body);font-weight:700;margin-left:2px}
 .k-pst .l{word-break:keep-all;font-size:var(--fs-sub);color:var(--ink-2);margin-top:1px;font-feature-settings:"palt"}
 /* 連続記録: the top bar's ring, 108px */
-.k-stk{display:flex;align-items:center;gap:18px;padding:0 max(var(--pad),env(safe-area-inset-left,0px))}
+.k-stk{display:flex;align-items:center;gap:18px;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-stk-ring{width:108px;height:108px;flex:none;position:relative}
 .k-stk-ring > svg{width:100%;height:100%;display:block}
 .k-stk-ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -2887,7 +2893,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-stk-t .l.fl svg{width:16px;height:16px;flex:none;color:var(--orange);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
 .k-stk-t .l.fl.lit{color:var(--ink)}
 /* the month: Sunday first, the days done joined by a band */
-.k-cal{margin:14px max(var(--pad),env(safe-area-inset-left,0px)) 0}
+.k-cal{margin:14px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-cal-h{display:flex;align-items:center;justify-content:space-between;height:44px}
 .k-cal-m{display:flex;align-items:baseline;gap:8px;font-size:var(--fs-name);font-weight:700;font-feature-settings:"palt"}
 .k-cal-m span{font-size:var(--fs-sub);font-weight:500;color:var(--ink-2)}
@@ -2911,7 +2917,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-cal-lg .sw{width:22px;height:14px;border-radius:7px;background:var(--orange-track)}
 .k-cal-lg svg{width:16px;height:16px}
 /* お休みチケット: the ones held in ink, the empty places faint */
-.k-tkt{margin:14px max(var(--pad),env(safe-area-inset-left,0px)) 0;padding-top:12px;border-top:1px solid var(--hair)}
+.k-tkt{margin:14px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));padding-top:12px;border-top:1px solid var(--hair)}
 .k-tkt .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .k-tkt .n{font-size:var(--fs-name);font-weight:700;font-feature-settings:"palt"}
 .k-tkt .ic{display:flex;gap:6px;flex:none}
@@ -2919,7 +2925,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-tkt .hv{color:var(--ink)} .k-tkt .em{color:var(--track)}
 .k-tkt .s{font-size:var(--fs-sub);color:var(--ink-2);line-height:1.4;margin-top:2px;font-feature-settings:"palt"}
 /* 覚えた単語: the one stacked bar on the page, its key, then meanings and derivatives (numbers only, no bars) */
-.k-wd{padding:0 max(var(--pad),env(safe-area-inset-left,0px))}
+.k-wd{padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-sbar{display:flex;height:10px;border-radius:5px;background:var(--step-todo);overflow:hidden;margin-top:14px}
 .k-sbar i{display:block;height:100%}
 .k-sbar .k{background:var(--blue)} .k-sbar .l{background:var(--blue-2)}
@@ -2929,7 +2935,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-lg span::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
 .k-lg .k::before{background:var(--blue)} .k-lg .l::before{background:var(--blue-2)} .k-lg .m::before{background:var(--track)}
 .k-lg b{color:var(--ink);font-weight:700;font-family:var(--f-en)}
-.k-wd2{display:grid;grid-template-columns:1fr 1fr;margin:18px max(var(--pad),env(safe-area-inset-left,0px)) 0;border-top:1px solid var(--hair)}
+.k-wd2{display:grid;grid-template-columns:1fr 1fr;margin:18px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));border-top:1px solid var(--hair)}
 .k-wd2 > div{min-width:0;padding-top:14px}
 .k-wd2 > div:first-child{padding-right:16px}
 .k-wd2 > div + div{padding-left:16px;border-left:1px solid var(--hair)}
@@ -2938,7 +2944,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-wd2 .n small{font-size:var(--fs-sub);font-weight:600;color:var(--ink-2);margin-left:2px}
 .k-wd2 .s{font-size:var(--fs-min);color:var(--ink-2);margin-top:4px;line-height:1.4;font-feature-settings:"palt"}
 /* each deck started: the card-sized cover, its name and line, the home card's bar, its words */
-.k-dks{padding:0 max(var(--pad),env(safe-area-inset-left,0px))}
+.k-dks{padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-dk{display:flex;gap:14px;width:100%;padding:12px 0;text-align:left}
 .k-dk:first-child{padding-top:4px}
 .k-dk:last-child{padding-bottom:0}
@@ -2950,7 +2956,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-dk .k-bar{background:var(--step-todo)}
 .k-dk .r{display:block;font-size:var(--fs-min);color:var(--ink-2);margin-top:6px;line-height:1.45;font-feature-settings:"palt"}
 /* これからの復習: one bar a day on the left 313px, the scale's figures in the 30px on the right (as Screen Time) */
-.k-fc{padding:0 max(var(--pad),env(safe-area-inset-left,0px))}
+.k-fc{padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-fc .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .k-fc .top .k-big .n{font-size:32px}
 .k-fc .top .k-big .pre{font-size:var(--fs-name)}
@@ -2985,7 +2991,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-av.me{width:44px;height:44px}
 .k-face.k-av{width:36px;height:36px}
 /* the profile's head (S/stats .prof) */
-.k-prof{padding:18px max(var(--pad),env(safe-area-inset-left,0px)) 0}
+.k-prof{padding:18px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-prof .top{display:flex;align-items:center;gap:14px}
 .k-prof .info{flex:1;min-width:0}
 .k-prof .nm{margin:0;font-size:var(--fs-sec);font-weight:800;line-height:1.25;font-feature-settings:"palt";overflow-wrap:anywhere}
@@ -3001,7 +3007,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-prof-edit svg{width:17px;height:17px;color:var(--ink)}
 .k-prof .k-pst{margin:16px 0 0;padding-top:13px;border-top:1px solid var(--hair)}
 /* 実績: 4 columns; got = its kind's colour and brush letter, not yet = a dashed ring, faint */
-.k-bdg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 4px;padding:0 max(var(--pad),env(safe-area-inset-left,0px))}
+.k-bdg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 4px;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-bd{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
 .k-bd .md{width:64px;height:64px;border-radius:50%;background:var(--m,var(--blue));position:relative;display:grid;place-items:center;flex:none}
 .k-bd .md::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid rgba(255,255,255,.42)}
@@ -3032,7 +3038,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-wd2.top0{margin-top:0;border-top:0}
 .k-wd2.top0 > div{padding-top:2px}
 /* the 20 weeks: a column a week, Sunday on top */
-.k-heat{margin:16px max(var(--pad),env(safe-area-inset-left,0px)) 0}
+.k-heat{margin:16px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-heat .g{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:3px}
 .k-heat i{display:block;min-width:0;aspect-ratio:1;border-radius:3px;background:var(--step-todo)}
 .k-heat .l1{background:var(--hm-1)} .k-heat .l2{background:var(--hm-2)} .k-heat .l3{background:var(--hm-3)} .k-heat .l4{background:var(--hm-4)}
@@ -3044,7 +3050,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-heat .key i:first-child{margin-left:3px} .k-heat .key i:last-child{margin-right:3px}
 .k-heat .ft .key:only-child{margin-left:auto}
 /* 記録 (2026-12-22): every fact that is no picture is one row, as in 設定 but on the white page: its name, its number at the right end */
-.k-vals{margin:0 max(var(--pad),env(safe-area-inset-left,0px))}
+.k-vals{margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-vals .k-srow{min-height:48px;padding:10px 0}
 .k-vals .val{color:var(--ink-2)}
 .k-vals .val b,.k-pick .val b{margin-right:2px}
@@ -3078,7 +3084,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-dks.in .k-bar-row{margin-top:6px}
 .k-dks.in .k-bar-n{width:auto;min-width:74px}
 /* 得意・苦手: 苦手な単語 and 文法 under one heading, each a small heading that opens all of it */
-.k-sub-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 max(var(--pad),env(safe-area-inset-left,0px))}
+.k-sub-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-sub-h .k-sec-t{font-size:var(--fs-cta)}
 .k-sec-h.k-sub-h .k-sec-t{font-size:var(--fs-sec)}
 .k-sub-h .c{display:flex;gap:10px;font-size:var(--fs-sub);color:var(--ink-2);white-space:nowrap;font-feature-settings:"palt"}
@@ -3087,7 +3093,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-sub-h .c b{margin-left:1px;font-family:var(--f-en);font-weight:700;color:var(--ink)}
 .kst .k-sec-h + .k-sub-h{margin-top:-6px}
 .kst .kc-xl + .k-sub-h,.kst .k-wks + .k-sub-h{margin-top:12px}
-.k-wks{padding:0 max(var(--pad),env(safe-area-inset-left,0px))}
+.k-wks{padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .k-wks .wrow{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;min-height:48px;padding:10px 0;border-top:1px solid var(--hair);word-break:auto-phrase}
 .k-wks .wrow:first-child{border-top:0}
 .k-wks .wword{font-family:var(--f-en);font-weight:700;font-size:var(--fs-name)}
@@ -3132,7 +3138,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-pf-save{margin-top:22px}
 @media (max-width:360px){ .k-av.md{width:44px;height:44px} .k-pf-icons .k-av.md{width:min(44px,100%);height:auto} .k-pf-icons button{min-height:52px} }
 /* the settings' first row (S/settings .me) */
-.k-merow{display:flex;align-items:center;gap:12px;width:calc(100% - 2 * max(var(--pad),env(safe-area-inset-left,0px)));min-height:64px;margin:12px max(var(--pad),env(safe-area-inset-left,0px)) 0;padding:10px 14px;background:var(--fill);border-radius:var(--r-card);text-align:left;color:var(--ink)}
+.k-merow{display:flex;align-items:center;gap:12px;width:calc(100% - max(var(--pad),env(safe-area-inset-left,0px)) - max(var(--pad),env(safe-area-inset-right,0px)));min-height:64px;margin:12px max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));padding:10px 14px;background:var(--fill);border-radius:var(--r-card);text-align:left;color:var(--ink)}
 .k-merow .k-face{width:44px;height:44px;font-size:18px;flex:none}
 .k-merow .txt{flex:1;min-width:0;display:flex;flex-direction:column}
 .k-merow .nm{font-size:var(--fs-name);font-weight:700;line-height:1.4;font-feature-settings:"palt";overflow-wrap:anywhere}
@@ -3143,9 +3149,9 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-merow + .k-srow{border-top:1px solid var(--hair)}
 /* the results: the badges this set earned, then めくる glad */
 .rs-ach{margin-top:22px}
-.rs-ach-md{display:flex;justify-content:center;gap:4px 10px;flex-wrap:wrap;padding:0 max(var(--pad),env(safe-area-inset-left,0px))}
+.rs-ach-md{display:flex;justify-content:center;gap:4px 10px;flex-wrap:wrap;padding:0 var(--pad)}   /* inside the result screen, which keeps clear of a side bar itself */
 .rs-ach-md .k-bd{width:80px}
-.rs-ach-more{margin:10px max(var(--pad),env(safe-area-inset-left,0px)) 0;text-align:center;font-size:var(--fs-sub);color:var(--ink-2);font-feature-settings:"palt"}
+.rs-ach-more{margin:10px var(--pad) 0;text-align:center;font-size:var(--fs-sub);color:var(--ink-2);font-feature-settings:"palt"}
 .rs-ach .k-say{margin-top:14px}
 .rs-ach-sec{display:table;margin:0 auto 14px;padding:6px 14px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-sub);font-weight:800;line-height:1.3;font-feature-settings:"palt"}   /* ひみつの称号を見つけた！ */
 .dj-ach{margin-top:22px}
@@ -3325,7 +3331,7 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
    #view.v2.kcf: groups of rows on --fill (corner 16), the one big card 1日の新しい単語, a folding heading, the rows' controls
    (stepper, switch, a choice of 2-4, a value and ›) with their right edges on one line; リセット alone at the bottom, the logo */
 .kcf .k-first,.k-first{margin-top:12px}
-.k-grp{margin:0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--fill);border-radius:var(--r-card);padding:0 14px}
+.k-grp{margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--fill);border-radius:var(--r-card);padding:0 14px}
 .k-grp + .k-grp,.k-goal + .k-grp{margin-top:12px}
 .k-srow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:11px 0;text-align:left;color:var(--ink);text-decoration:none}
 .k-srow + .k-srow{border-top:1px solid var(--hair)}
@@ -3365,10 +3371,10 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .k-opts.size button:nth-child(1){font-size:var(--fs-min)}
 .k-opts.size button:nth-child(3){font-size:var(--fs-cta)}
 /* 1日の新しい単語: the one big card */
-.k-goal{margin:0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--fill);border-radius:var(--r-card);padding:18px 14px}
+.k-goal{margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--fill);border-radius:var(--r-card);padding:18px 14px}
 /* 志望校 (homeUniv, univInfo, univSheet): the share in big type, the bar (中学 grey, the app blue, a mark at 90%), the words to 90% */
-.k-uv{display:flex;flex-direction:column;align-items:stretch;width:auto;margin:0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--fill);border-radius:var(--r-card);padding:14px 16px 16px;text-align:left;color:var(--ink)}
-button.k-uv{width:calc(100% - 2 * max(var(--pad),env(safe-area-inset-left,0px)))}
+.k-uv{display:flex;flex-direction:column;align-items:stretch;width:auto;margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--fill);border-radius:var(--r-card);padding:14px 16px 16px;text-align:left;color:var(--ink)}
+button.k-uv{width:calc(100% - max(var(--pad),env(safe-area-inset-left,0px)) - max(var(--pad),env(safe-area-inset-right,0px)))}
 .k-uv.in{margin:4px 0 0;width:auto}
 .k-uv-nm{display:flex;align-items:center;gap:2px;font-size:var(--fs-name);font-weight:700;line-height:1.45;font-feature-settings:"palt"}
 .k-uv-nm .k-chev{margin-left:auto}
@@ -3386,7 +3392,7 @@ button.k-uv{width:calc(100% - 2 * max(var(--pad),env(safe-area-inset-left,0px)))
 .k-uv-next b{font-size:var(--fs-name);color:var(--blue)}
 .k-uv-how{display:block;margin-top:6px;font-size:var(--fs-sub);color:var(--ink-2);line-height:1.55;font-feature-settings:"palt"}
 .k-uv-wait{display:block;margin-top:6px;font-size:var(--fs-sub);color:var(--ink-2);line-height:1.5}
-.k-uv-ask{display:flex;align-items:center;gap:4px;margin:0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--fill);border-radius:var(--r-card);padding:4px 6px 4px 16px}
+.k-uv-ask{display:flex;align-items:center;gap:4px;margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--fill);border-radius:var(--r-card);padding:4px 6px 4px 16px}
 .k-uv-ask-main{flex:1;min-width:0;display:flex;flex-direction:column;padding:10px 0;text-align:left;color:var(--ink)}
 .k-uv-ask-main .t{display:flex;align-items:center;gap:2px;font-size:var(--fs-name);font-weight:700;color:var(--blue)}
 .k-uv-ask-main .s{font-size:var(--fs-sub);color:var(--ink-2);line-height:1.45;margin-top:1px}
@@ -3532,7 +3538,7 @@ a.k-pl-s b{color:var(--blue)}
 .k-pl-price > b small{margin-left:1px;font-family:inherit;font-size:var(--fs-body);font-weight:700;color:var(--ink-2)}
 .k-pl-why .k-srow .lab{font-weight:400;line-height:1.6}
 /* 1.2's notice on the home (spec_scope ch.8): a plain card, no price, no button to buy */
-.k-news{margin:var(--sec-gap) max(var(--pad),env(safe-area-inset-left,0px)) 0;padding:14px 16px 6px;border-radius:var(--r-card);background:var(--fill);font-size:var(--fs-body);line-height:1.65;font-feature-settings:"palt";word-break:auto-phrase}
+.k-news{margin:var(--sec-gap) max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));padding:14px 16px 6px;border-radius:var(--r-card);background:var(--fill);font-size:var(--fs-body);line-height:1.65;font-feature-settings:"palt";word-break:auto-phrase}
 .k-news-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px -8px 2px 0}
 .k-news-t{margin:0;font-size:var(--fs-name);font-weight:700;line-height:1.4}
 .k-news p{margin:0 0 8px}
@@ -4912,10 +4918,10 @@ function trimSprites(){
 }
 /* plays durMs of a sprite from startMs and resolves true once it has finished (false: nothing played).
    tap: the learner pressed 🔊, so it sounds even in マナーモード */
-async function playClip(name, startMs, durMs, tap=false){
+async function playClip(name, startMs, durMs, tap=false, max=0){   // max: ms to wait for the sound (it goes on loading, for the next tap)
   if (tap) loudOn();   // still inside the tap, where an <audio> may start
   try {
-    const buf = await sprite(name), ctx = audioCtx();
+    const buf = await (max ? Promise.race([sprite(name), new Promise((_, no) => setTimeout(() => no(new Error('slow')), max))]) : sprite(name)), ctx = audioCtx();
     if (ctx.state !== 'running') {   // waking up: wait a moment; an automatic word isn't kept to play at some later tap
       await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 300))]).catch(() => {});
       if (ctx.state !== 'running' && !tap) return false;
@@ -4947,10 +4953,10 @@ function exClip(text){
   }
   return exMap.get(exKey(text));
 }
-function playExample(text){
+function playExample(text, el){   // el: its 🔊; gone by the time a weak signal gives up, nothing is said
   const e = exClip(text);
   if (!e) { speak(text, true); return Promise.resolve(false); }
-  return playClip(sprName('e', e[0]), e[1], e[2], true).catch(() => { speak(text, true); return false; });
+  return playClip(sprName('e', e[0]), e[1], e[2], true, 5000).catch(() => { if (!el || el.isConnected) speak(text, true); return false; });
 }
 /* the sprites of the next couple of words, decoded ahead so a question's word plays at once (only a few: see SPRITE_BYTES) */
 function prefetchAudio(cards, n=2){
@@ -5250,7 +5256,7 @@ async function pull(){
       // a new device that just logged in keeps the account's settings instead of pushing its own fresh defaults
       if (data.settings && (first || ru > lu)) {
         const ob = S.settings.onboarded, mine = S.settings.active.filter(x => (S.custom[x] && !rDecks.has(x)) || (first && Object.keys(S.prog[x] || {}).length));   // decks made on this device, unknown to the account; on the first sync also the ones studied here
-        const pf = first ? ['nick', 'icon', 'goal'].filter(k => S.settings[k] && !data.settings[k]).map(k => [k, S.settings[k]]) : [];   // the welcome's nickname, kept when the account has none
+        const pf = first ? ['nick', 'icon', 'goal', 'univ', 'univNm', 'examDays'].filter(k => S.settings[k] && !data.settings[k === 'univNm' ? 'univ' : k]).map(k => [k, S.settings[k]]) : [];   // the welcome's nickname and the 志望校 with its day, kept when the account has none
         S.settings = fixMode({...DEF, ...clone(data.settings)}); if (ob) S.settings.onboarded = true;
         if (pf.length) { for (const [k, v] of pf) S.settings[k] = v; S.settings.upd = Date.now(); Sync.dirty.add('meta'); }
         if (mine.length) { S.settings.active = [...new Set([...S.settings.active, ...mine])]; S.settings.upd = Date.now(); Sync.dirty.add('meta'); }
@@ -5345,6 +5351,8 @@ document.addEventListener('visibilitychange', () => {
 });
 /* started without a signal: connect, and send what waited, as soon as the network is back */
 addEventListener('online', () => {
+  const uf = Object.keys(univFail); for (const k of uf) delete univFail[k];   // the home's 志望校 card waited for this
+  if (uf.length && route.tab === 'home' && $('#screen').hidden && !sheetOpen()) render();
   if (Auth.failed) { initFirebase(); return; }
   if (!Sync.col) return;
   for (const b of Object.values(Sync.bad)) if (!b.fatal) b.at = 0;
@@ -5488,7 +5496,7 @@ function delAcctSheet(){
   const pw = u.providerData[0]?.providerId === 'password';
   const fnd = IS_APP && plusFounder();   // the app: the perk that opens 極プラス there goes with the account (built without a key: never, plusFounder)
   openSheet(`<div class="sheet-h"><h3>アカウントを削除</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
-    <p class="small">アカウントと、そこに保存した学習記録・ユーザーID${IS_APP ? fnd ? '・創設メンバー特典' : '' : '・特典'}を消します。自分で作った友達グループは解散し、入っているグループからは抜けます。消したアカウントは元に戻せません。${fnd ? '創設メンバー特典は、消すと元に戻せません。極プラスの機能は、購入しないと使えなくなります。' : ''}</p>
+    <p class="small">アカウントと、そこに保存した学習記録・ユーザーID${IS_APP ? fnd ? '・創設メンバー特典' : Acct.perks.some(p => p.kind === 'founder') ? '・創設メンバーのしるし' : '' : '・特典'}を消します。自分で作った友達グループは解散し、入っているグループからは抜けます。消したアカウントは元に戻せません。${fnd ? '創設メンバー特典は、消すと元に戻せません。極プラスの機能は、購入しないと使えなくなります。' : ''}</p>
     ${plusIap() ? '<p class="small">アプリで購入した極プラスは、アカウントを消しても解約されません。自動更新のままのときは、料金が Apple を通じて続けて請求されます。やめるときは、iPhoneの「設定」→ いちばん上の自分の名前 →「サブスクリプション」で解約してください。</p>' : ''}<p class="small muted">この端末の記録は残ります。消すときは「学習記録をリセット」を使ってください。</p>
     ${pw ? '<div class="field"><label for="dpass">確認のため、パスワードを入れてください</label><input class="input" id="dpass" type="password" autocomplete="current-password"></div>' : ''}
     <div id="derr" class="small" style="color:var(--again-t)"></div>
@@ -7114,9 +7122,17 @@ addEventListener('popstate', e => {
 });
 /* the on-screen keyboard: sheets ride on top of it (on iPhone a fixed bottom edge stays under the keyboard). Left alone while pinch-zoomed */
 if (window.visualViewport) {
-  const vv = visualViewport, kb = () => { const h = vv.scale > 1.01 ? 0 : Math.max(0, innerHeight - vv.height - vv.offsetTop) / (S.settings.zoom || 1), r = document.documentElement;
-    const was = r.classList.contains('kbup'); r.style.setProperty('--kb', h + 'px'); r.classList.toggle('kbup', h > 80);
-    if (!was && h > 80 && document.activeElement?.closest?.('.sheet')) document.activeElement.scrollIntoView({block: 'nearest'}); };   // kbup: the sheets give the room left to what is typed (CSS)
+  /* how high the room of the fixed things is: on iPhone innerHeight gets smaller with the keyboard once the page is scrolled to its end. Measured by its shape, so the text size (zoom) does not matter */
+  const vv = visualViewport, ruler = document.documentElement.appendChild(document.createElement('i')); ruler.style.cssText = 'position:fixed;top:0;bottom:0;left:0;width:100px;visibility:hidden;pointer-events:none';
+  const room = z => { const b = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName) && ruler.getBoundingClientRect(); return Math.max(innerHeight, b && b.width ? b.height / b.width * 100 * z : 0); };
+  let high = 0;   // the keyboard's height at the last look
+  const kb = () => { const z = S.settings.zoom || 1, on = vv.scale <= 1.01, all = room(z), h = on ? Math.max(0, all - vv.height - vv.offsetTop) / z : 0, r = document.documentElement, up = on && all - vv.height > 80, top = up ? Math.max(0, vv.offsetTop) : 0;
+    const was = r.classList.contains('kbup'); r.style.setProperty('--kb', h + 'px'); r.style.setProperty('--vt', top / z + 'px'); r.classList.toggle('kbup', h > 80); r.classList.toggle('kbon', up);
+    /* pushed up, the page goes on below the end of a sheet or a question, and shows through iPhone's keyboard: cut there (a share of its height, so the text size does not matter) */
+    const lay = top && ($('#sheetroot .backdrop') || (!$('#screen').hidden && $('#screen'))), a = lay && $('#app').getBoundingClientRect(), cut = a ? (a.bottom - lay.getBoundingClientRect().bottom) / a.height * 100 : 0;
+    $('#app').style.clipPath = cut > 0 ? `inset(0 0 ${Math.min(100, cut).toFixed(3)}% 0)` : '';
+    const taller = (up ? all - vv.height : 0) > high + 1; high = up ? all - vv.height : 0;   // the sheet has just got lower (pushed up or not): the box in use stays in it
+    if ((taller || (!was && h > 80)) && document.activeElement?.closest?.('.sheet')) document.activeElement.scrollIntoView({block: 'nearest'}); };   // kbup: the sheets give the room left to what is typed (CSS)
   vv.addEventListener('resize', kb); vv.addEventListener('scroll', kb);
 }
 
@@ -8848,8 +8864,8 @@ function fcBlock(fc, pl, more = ''){
       <div class="k-xl" aria-hidden="true">${xl.map(([i, t]) => `<span${i ? ` style="left:calc(3.5px + (100% - 7px) * ${i / 28})"` : ' class="l0"'}>${t}</span>`).join('')}</div></div>${more}</section>`;
 }
 function fcPick(ch, x){
-  const v = ch.dataset.fc.split(',').map(Number), N = v.length, r = ch.getBoundingClientRect(), gap = (r.width - 7) / (N - 1);
-  const i = Math.max(0, Math.min(N - 1, Math.round((x - r.left - 3.5) / gap))), d0 = +ch.dataset.d0;
+  const v = ch.dataset.fc.split(',').map(Number), N = v.length, r = ch.getBoundingClientRect(), w0 = ch.offsetWidth, gap = (w0 - 7) / (N - 1);   // offset px: before iOS 26.4 the rect leaves 文字の大きさ (zoom) out, x never does
+  const i = Math.max(0, Math.min(N - 1, Math.round((x / (S.settings.zoom || 1) - r.left * w0 / r.width - 3.5) / gap))), d0 = +ch.dataset.d0;
   const wd = '日月火水木金土'[new Date((d0 + i) * DAY).getUTCDay()];
   const day = i === 0 ? '今日' : i === 1 ? '明日' : i === 2 ? 'あさって' : `${mdLabel(d0 + i)}（${wd}）`;
   const tip = ch.querySelector('.fc-tip'), bx = ch.querySelectorAll('.bars i');
@@ -8857,7 +8873,7 @@ function fcPick(ch, x){
   tip.innerHTML = `${day}<b>${nLoc(v[i])}</b>語`;
   tip.style.display = 'block';
   const c = 3.5 + i * gap, w = tip.offsetWidth;
-  tip.style.left = `${Math.max(0, Math.min(r.width - w, c - w / 2)).toFixed(1)}px`;
+  tip.style.left = `${Math.max(0, Math.min(w0 - w, c - w / 2)).toFixed(1)}px`;
 }
 document.addEventListener('pointerdown', e => { const ch = e.target.closest?.('.k-chart[data-fc]'); if (ch) fcPick(ch, e.clientX); }, {passive: true});
 document.addEventListener('pointermove', e => { const ch = e.target.closest?.('.k-chart[data-fc]');
@@ -9399,6 +9415,7 @@ const UNIV_RG = ['北海道・東北', '関東', '中部', '近畿', '中国・�
 let univF = {t: '', r: ''};
 function univSheet(keep = false, plus = keep && !!$('#sheetroot .k-uv-pick[data-plus]')){   // plus: opened from the purchase sheet's 志望校を選ぶ (kept when drawn again)
   const u = univStore(), cur = S.settings.univ || '';
+  if (!keep) delete univFail['/univ/list.json'];   // opened again: asked again at once (drawn again after a failure: not)
   if (!u.list || Date.now() - (u.at || 0) > UNIV_WEEK)
     univGet('/univ/list.json', l => { u.list = l; u.at = Date.now(); }, univListDone);
   const tl = {国立: '国立大学', 公立: '公立大学', 私立: '私立大学'};
@@ -9446,7 +9463,7 @@ function viewSettings(){
       kGo('rulesSheet', '復習日の決まり方を見る')]),
     kGroup([kVeil('思い出してから、選択肢を見る'), kSw('spell', 'スペル入力を出す'), kSw('autoNext', '正解したら自動で次へ')]),
     kGroup([kSw('senseCards', '意味を1つずつ覚える'), kSw('deriv', '派生語も出題する'),
-      kGo('pickSheet', '新しい単語の順番', activeIds().length > 1 ? 'ランダムにすると、使っている単語帳がまざる' : '', pickLabel('order'), ' data-k="order"'), kGo('pickSheet', '苦手に入る単語', '', pickLabel('drillMin'), ' data-k="drillMin"')])].join('') : ''}</section>`;
+      kGo('pickSheet', '新しい単語の順番', activeIds().length > 1 ? 'ランダムだと、単語帳がまざる' : '', pickLabel('order'), ' data-k="order"'), kGo('pickSheet', '苦手に入る単語', '', pickLabel('drillMin'), ' data-k="drillMin"')])].join('') : ''}</section>`;
   const inst = !IS_WEB ? '' : isStandalone() ? `<div class="k-srow">${kTxt('ホーム画面に追加', 'ホーム画面から開いている')}</div>`
     : installEvt ? kGo('install', 'ホーム画面に追加', 'アイコンから1タップで開ける') : kGo('instSheet', 'ホーム画面に追加', 'アイコンから1タップで開ける');
   const saveRow = kGo('saveSheet', '記録の保存先', '', Auth.user ? 'アカウント' : 'この端末');
@@ -9475,7 +9492,7 @@ function viewSettings(){
   ${kSec('アプリについて', kGroup([kGo('showOnboard', 'アプリのしくみ'), IS_WEB ? kGo('privacySheet', '記録とプライバシー') : '',
     `<a class="k-srow" href="https://forms.gle/56xaeGjnA7WYgS3V6" target="_blank" rel="noopener">${kTxt('お問い合わせ')}${K_CHEV}</a>`,
     IS_WEB ? `<a class="k-srow" href="/?home">${kTxt('極のサイト', '英単語の意味と入試データ')}${K_CHEV}</a>` : '']))}
-  <section class="k-sec">${kGroup([`<button class="k-srow danger" data-act="resetSheet">${kTxt('学習記録をリセット', kPhrases('覚えた単語と連続日数が消える、単語帳は残る'))}</button>`])}</section>
+  <section class="k-sec">${kGroup([`<button class="k-srow danger" data-act="resetSheet">${kTxt('学習記録をリセット', kPhrases('覚えた単語、会話と文法の記録、連続日数が消える。単語帳は残る'))}</button>`])}</section>
   <footer class="k-cfoot"><span class="k-logo" aria-hidden="true">${BRAND ? `<i style="--brand:url(${BRAND})"></i>` : '極'}</span><p>極（きわみ）</p></footer>`;
 }
 /* the value rows' sheets: one row a choice, ✓ on the one chosen */
@@ -9505,7 +9522,7 @@ function rulesSheet(){
 function privacySheet(){
   const acct = !!FIREBASE, stay = IS_WEB && !IS_APP ? 'ブラウザで開くアプリでは、下の「アクセス解析」のとおり、答えた単語と正誤の数字は送る' : plusCan() ? '学習記録は、どこにも送らない' : 'どこにも送らない';   // the app that sells sends something when the purchase sheet opens (the 極プラスの購入 row, spec 6-9): never the learning record
   const rows = [
-    ['保存するもの', `学習記録（どの単語にいつ答えて、合っていたか）、設定、自作の単語帳とメモ。${acct ? 'ログイン中は、メールアドレスと名前も' : ''}`],
+    ['保存するもの', `学習記録（単語、会話問題、文法の問題にいつ答えて、合っていたか。読んだ講義と付けた印も）、設定、自作の単語帳とメモ。${acct ? 'ログイン中は、メールアドレスと名前、ユーザーID、ニックネームとアイコンも' : ''}`],
     ['保存先と、見られる人', acct ? 'ログインしないと、この端末の中だけ（' + stay + '）。ログインすると、アカウント（GoogleのFirebase）にも保存する。ほかの人からは見えない（運営者が不具合を調べるときに見ることはある）。友達のグループに入ると、そのグループの人にだけ、ニックネーム・アイコン・今週の数字（XP、解いた問題、連続日数）と、記録タブの記録（級、覚えた単語の数、目標、学習時間、正答数、学習した日と学習カレンダー、単語帳の進み、称号など）が見える'
       : 'この端末の中だけ（' + stay + '）'],
     acct ? ['集計', 'アカウントの記録を、だれのものかわからない形にまとめて、出題の改善に使うことがある'] : null,
@@ -12987,7 +13004,7 @@ function dictResHTML(){
 /* a word the app doesn't have: look it up outside (a new tab), then add it with the meaning found */
 function dictMissHTML(x, full){
   const term = x.q || x.jt, u = encodeURIComponent(term);
-  const links = `<div class="btn-row dm-ext"><a class="btn btn-ghost" href="https://ejje.weblio.jp/content/${u}" target="_blank" rel="noopener noreferrer" aria-label="Weblioで調べる（別のタブ）">Weblio<span class="dm-x">で調べる</span>${I.ext}</a><a class="btn btn-ghost" href="https://eow.alc.co.jp/search?q=${u}" target="_blank" rel="noopener noreferrer" aria-label="英辞郎で調べる（別のタブ）">英辞郎<span class="dm-x">で調べる</span>${I.ext}</a></div>`;
+  const links = `<div class="btn-row dm-ext"><a class="btn btn-ghost" href="https://ejje.weblio.jp/content/${u}" target="_blank" rel="noopener noreferrer" aria-label="Weblioで調べる（${IS_APP ? 'Safariで開く' : '別のタブ'}）">Weblio<span class="dm-x">で調べる</span>${I.ext}</a><a class="btn btn-ghost" href="https://eow.alc.co.jp/search?q=${u}" target="_blank" rel="noopener noreferrer" aria-label="英辞郎で調べる（${IS_APP ? 'Safariで開く' : '別のタブ'}）">英辞郎<span class="dm-x">で調べる</span>${I.ext}</a></div>`;
   const head = x.ja ? `「${esc(x.jt)}」という意味の単語は、極にはまだ載っていません` : `<b lang="en">${esc(x.raw)}</b>は、極にはまだ載っていません`;
   const kana = x.ja && /^[ぁ-ゟァ-ヿ]+$/.test(x.jt) ? '<p class="dm-s">漢字に変換すると見つかるかも</p>' : '';   // すてる → 捨てる
   // a locked learner: in either shape only the way in, which opens the purchase sheet (no form drawn: spec_scope 4-1)
@@ -13200,7 +13217,7 @@ const scanAgo = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.ge
 function viewScan(){
   const x = scanState(), home = x.home || !x.text || x.edit; SCAN_CC = null;
   const head = `${topbar()}<header class="k-page-h scan-h"><button class="k-hit44 k-back" data-act="scanClose" aria-label="${home && x.text && !x.edit ? '長文にもどる' : 'もどる'}"><span class="k-circ">${K_BACK}</span></button><h1 class="k-page-t">長文の単語</h1></header>`;
-  if (x.busy != null) return `${head}<div class="scan-wrap"><div class="scan-card scan-busy"><div class="scan-spin" aria-hidden="true"></div><p id="scanbusy" role="status">${esc(x.msg || '読み取りの準備をしています…')}</p><p class="scan-s">${kPhrases('はじめての時だけ、読み取り用のデータをダウンロードするので、少し時間がかかります')}</p><button class="btn btn-ghost" data-act="scanStop">やめる</button></div></div>`;
+  if (x.busy != null) return `${head}<div class="scan-wrap"><div class="scan-card scan-busy"><div class="scan-spin" aria-hidden="true"></div><p id="scanbusy" role="status">${esc(x.msg || '読み取りの準備をしています…')}</p><p class="scan-s">${kPhrases(IS_APP ? 'はじめての時は、少し時間がかかります' : 'はじめての時だけ、読み取り用のデータをダウンロードするので、少し時間がかかります')}</p><button class="btn btn-ghost" data-act="scanStop">やめる</button></div></div>`;
   if (x.edit) return `${head}<div class="scan-wrap"><div class="scan-card"><div class="k-sec-h"><h2 class="k-sec-t"><label for="scantext">読み取った英文を直す</label></h2></div>
     <textarea class="input textarea scan-ta" id="scantext" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(x.draft ?? x.text)}</textarea>
     <div class="btn-row"><button class="btn btn-primary" data-act="scanUse">この英文で調べる</button><button class="btn btn-ghost" data-act="scanCancel">やめる</button></div></div></div>`;
@@ -13394,7 +13411,7 @@ function scanMissSheet(ws, said = '', undo = false){
   const lk = plusLocked();   // words the app has not, with meanings typed in: 極プラス's (spec_scope 4-1); the rest of the sheet as it was
   openSheet(`<div class="sheet-h"><h3>極にない単語</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
     ${said ? `<p class="scm-done">${esc(said)}${undo ? `<button class="link" data-act="scanUndo">元に戻す</button>` : ''}</p><p class="bs-note">${kPhrases('ここの単語は、極にまだ載っていません。')}</p>` : ''}<p class="bs-note">${kPhrases(lk ? '極にない単語に意味を入れて足すのは、極プラスの機能です。' : `意味を入れた単語だけ、「${SCAN_NAME}」に入ります。`)}</p>
-    <div class="scmiss">${ws.map(w => `<div class="scm-row"><div class="scm-w"><b lang="en">${esc(w)}</b><a class="link" href="https://ejje.weblio.jp/content/${encodeURIComponent(w)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(w)} をWeblioで調べる（別のタブ）">Weblioで調べる${I.ext}</a></div>
+    <div class="scmiss">${ws.map(w => `<div class="scm-row"><div class="scm-w"><b lang="en">${esc(w)}</b><a class="link" href="https://ejje.weblio.jp/content/${encodeURIComponent(w)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(w)} をWeblioで調べる（${IS_APP ? 'Safariで開く' : '別のタブ'}）">Weblioで調べる${I.ext}</a></div>
       ${lk ? '' : `<input class="input scm" data-w="${esc(w)}" placeholder="意味（例：思いがけない発見）" aria-label="${esc(w)} の意味">`}</div>`).join('')}</div>
     ${lk ? `<button class="btn btn-ghost btn-block" data-act="plusGate" data-why="deck">極プラスについて${I.right}</button>` : `<button class="btn btn-primary btn-block" data-act="scanAddOwn">${I.plus}意味を入れた単語を入れる</button>`}`, true);
 }
@@ -13880,7 +13897,7 @@ function wtOpen(id){
    wtnDraw: the home is drawn again when it closes: a sync that came in under it shows, and a home line of めくる set aside is there again */
 const WTN_KEY = 'kiwami.wtnews';
 let wtnDraw = false;
-const wtNewsOk = () => !lsGet(WTN_KEY) && route.tab === 'home' && $('#screen').hidden && !sheetOpen() && document.visibilityState !== 'hidden';
+const newsAt = () => route.tab === 'home' && $('#screen').hidden && !sheetOpen() && document.visibilityState !== 'hidden', wtNewsOk = () => !lsGet(WTN_KEY) && newsAt();
 function wtNews(){
   lsSet(WTN_KEY, JSON.stringify({t: Date.now()})); if (!lsGet(WTN_KEY)) return;   // a device that cannot keep the mark never sees it (so never twice)
   wtnDraw = true; if (tutCur?.home) tutCur = null;
@@ -13908,9 +13925,24 @@ async function wtNewsPic(){
     big.width = big.height = 0;
   } catch(e) { box()?.remove(); }
 }
+/* 1.3's news, in the iPhone app alone (the site's learners had 会話 and 文法 before it): once a device, before 単語テスト's, on its terms.
+   It says where 設定 went too, so that toast is not needed after it */
+const N13_KEY = 'kiwami.news13';
+const news13Ok = () => IS_APP && !lsGet(N13_KEY) && !!KAIWA.X?.length && GR_ALL.length > 0;
+function news13(){
+  lsSet(N13_KEY, JSON.stringify({t: Date.now()})); if (!lsGet(N13_KEY)) return;
+  const nq = KAIWA.X.reduce((n, x) => n + x.talks.length, 0) + KAIWA.M.length + KAIWA.L.reduce((n, l) => n + l.blanks.length, 0), mv = !lsGet(SETMV_KEY); if (mv) lsSet(SETMV_KEY, '1');
+  wtnDraw = true; if (tutCur?.home) tutCur = null;
+  const row = (tab, ser, kj, k, name, sub) => `<li><button class="k-row k-next" data-act="n13Go" data-tab="${tab}"><span class="k-cover s-mini" style="--bk:var(--c-${k})" aria-hidden="true"><span class="ser">${ser}</span><span class="kj">${kj}</span><span class="obi">基礎</span></span>
+    <span class="k-row-t"><span class="k-row-name">${name}</span><span class="k-row-sub">${kPhrases(sub)}</span></span>${K_CHEV}</button></li>`;
+  openSheet(`<div class="sheet-h"><h3><small class="wtn-k">新しい機能<span class="sr-only">：</span></small>会話問題と文法</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
+    <ul class="k-rows n13">${row('prac', '会話', '話', 'chu', '会話問題', `会話の空所に入る返事を選ぶ、${nLoc(nq)}問`)}${row('gram', '文法', '基', 'kiso', '文法', `講義を読んで問題で確かめる、${nLoc(GR_ALL.reduce((n, p) => n + grN(p), 0))}問`)}</ul>
+    <p class="bs-note wt-note">「学習」からいつでも開けます${mv ? '<br>設定は「記録」の右上に移りました' : ''}</p>`);
+}
 const WT_ACT = {
   wtOpen: t => wtOpen(t.dataset.id),
   wtNewsGo: () => wtOpen(),
+  n13Go: t => { wtnDraw = false; closeSheet(); ACT.tab(t); },
   wtSrc: t => { WT.src = t.dataset.v; wtSheet(); },
   wtN: t => { WT.n = +t.dataset.v; wtSheet(); },
   wtDir: t => { WT.dir = t.dataset.v; wtSheet(); },
@@ -14107,7 +14139,7 @@ const ACT = {
     if (!cards.length) { render(); return toast('対象の単語はありません'); } startQuiz({cards: shuffle(cards).slice(0, STEP_RANGE.setSize[1])}); },
   say: t => { playWord(t.dataset.w, t.dataset.p, true, t.dataset.m);   // 🔊 after an answer: it moves on once the word has finished
     if (Q?.answered && Q.timer) { clearTimeout(Q.timer); Q.timer = setTimeout(nextQ, (AUD_A[audioKey(t.dataset.w, t.dataset.p, t.dataset.m)]?.[2] || 800) + 300); } },
-  sayex: t => playExample(t.dataset.w),
+  sayex: t => playExample(t.dataset.w, t),
   lisPlay: () => { const it = Q?.cur; if (it?.type === 'lis' && !Q.answered && Q.lisArgs) { Q.lisTapped = true; if (Q.lisRun === it) playWord(it.c.w, Q.lisArgs[0], true, (it.c.s[it.si] || it.c.s[0])?.m); else lisStart(it, ...Q.lisArgs, true); } },
   noSound: () => noSound(),
   quitSwipe: () => closeScreen(),
@@ -14549,10 +14581,11 @@ function start(data){
   if (de) { DICT_HIST = []; dictRecent(de); dictSheet(de.k); }
   else if (!S.settings.onboarded && !dq) onboard();
   else if (!dq && lsGet(AI_KEY)) aiBack();   // the browser let this page go while its learner was with the AI
+  else if (!dq && news13Ok()) setTimeout(() => { if (news13Ok() && newsAt()) news13(); }, 500);
   else if (!dq && !lsGet(WTN_KEY)) setTimeout(() => { if (wtNewsOk()) wtNews(); }, 500);   // 単語テスト's news: the conditions are checked again then
-  if (!S.settings.onboarded && !hasProgress() && !lsGet(WTN_KEY)) lsSet(WTN_KEY, JSON.stringify({t: Date.now(), new: 1}));   // nothing on record yet: nothing is new to them
+  if (!S.settings.onboarded && !hasProgress()) for (const k of [WTN_KEY, N13_KEY]) if (!lsGet(k)) lsSet(k, JSON.stringify({t: Date.now(), new: 1}));   // nothing on record yet: nothing is new to them
   const mv = !lsGet(SETMV_KEY), up = lsGet('kiwami.updated'); if (up) lsSet('kiwami.updated', '');
-  if (mv && !hasProgress()) lsSet(SETMV_KEY, '1');   // a new learner never saw 設定 in the tab bar
+  if (mv && !hasProgress() && !S.settings.onboarded) lsSet(SETMV_KEY, '1');   // a new learner never saw 設定 in the tab bar
   else if (mv) setTimeout(() => { if (route.tab !== 'home' || !$('#screen').hidden || sheetOpen()) return; lsSet(SETMV_KEY, '1'); toast('設定は「記録」の右上に移りました', {label: '設定を開く', act: 'setOpen'}, 7000); }, 900);
   if (up && (!mv || !hasProgress())) setTimeout(() => $('#sheetroot .wtn-k') || toast('新しい版になりました'), 600);   // the news says it
 }
