@@ -1740,10 +1740,14 @@ p.ai-err{margin:0;font-size:13.5px;line-height:1.6;color:var(--again-t)}
 .lst-c .chip{min-height:40px;min-width:40px;justify-content:center;padding:0 12px;border:0;border-radius:var(--r-pill);background:var(--fill);color:var(--ink);font-size:14px;font-weight:700}
 .lst-c .chip[aria-pressed="true"]{background:var(--blue);color:var(--bg)}
 .lst-c .chip b{font-family:var(--f-word);font-weight:600;margin-right:.25em}
-.imp-how{margin:0;padding-left:1.2em;font-size:13.5px;line-height:1.7;color:var(--muted)}
-.link.imp-ex{justify-self:start;align-self:flex-start;min-height:44px;font-size:14px}
+.imp-how{font-size:13.5px;line-height:1.6;color:var(--muted)} .imp-how p{margin:0}
+.imp-how dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:10px 0;padding:12px 14px;border-radius:12px;background:var(--fill)}
+.imp-how dt{font-weight:700;color:var(--ink)} .imp-how dd{margin:0} .imp-how code{display:block;font-family:var(--f-word);font-size:15px;font-weight:600;color:var(--ink)}
+.imp-foot{margin:0 -4px;padding:8px 4px calc(14px + env(safe-area-inset-bottom,0px));background:var(--surface)} html:not(.kbup) .imp-foot{position:sticky;bottom:0;z-index:2} .sheet:has(.imp-foot),.sheet.sheet:has(.imp-foot) .sheet-in{padding-bottom:0}
+.imp-ex{display:flex;flex-wrap:wrap;gap:0 18px} .imp-ex .link{min-height:44px;font-size:14px}
 .cf-2{display:grid;grid-template-columns:minmax(76px,.6fr) minmax(0,1.4fr);gap:10px}
-.dk-kin .nudge{margin-top:12px}
+.dk-kin .nudge{margin-top:12px} .dk-kin .go{align-items:center;gap:18px;margin-top:8px}
+.dk-kin .k-news-go:first-child{padding:0 22px;border-radius:var(--r-pill);background:var(--blue);color:var(--bg)} .dk-kin .k-news-go:first-child .k-chev{display:none}
 #view.dk .wrow.kid{padding-left:22px}
 .k-menu{display:flex;flex-direction:column}
 #fcsec{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 64px)}
@@ -4471,18 +4475,19 @@ function customDeck(d){
   for (const {of, b, c} of rows) { const h = of && hs.get(of); if (h && h !== c) late.push([b, c, h]); else put(b, c); }
   for (const [b, c, h] of late) put(b, c, h);
   const words = cards.flatMap(c => [c, ...kids.get(c)]), kin = new Map(), gate = new Map();
-  const fam = c => (c.fam || []).map(f => f.card).filter(x => x && !seen.has(x));
-  for (const h of cards) { const K = kids.get(h), n = K.length, W = new Set(K.map(c => normW(c.w))), L = [...K, ...fam(h).filter(x => !W.has(normW(x.w)) || prog(x))];   // the same derivative typed in by hand: once
-    kin.set(h, [...L, ...K.flatMap(fam).filter(x => !W.has(normW(x.w)) || prog(x))]); if (n) L.forEach((x, i) => gate.set(x, {h, prev: L.slice(0, i), own: i < n})); }   // a listed derivative that is a headword of the app's brings its own (after it: appGate)
+  const own1 = late.length > 2 && late.length * 5 >= d.cards.length;   // a list with derivatives of its own (a fifth of it or more) is a whole book: the app adds none to it, but those learned already keep coming
+  const had = x => prog(x)?.st > 0, fam = c => (c.fam || []).map(f => f.card).filter(x => x && !seen.has(x) && (!own1 || had(x)));
+  for (const h of cards) { const K = kids.get(h), n = K.length, W = new Set(K.map(c => normW(c.w))), L = [...K, ...fam(h).filter(x => !W.has(normW(x.w)) || had(x))];   // the same derivative typed in by hand: once
+    kin.set(h, [...L, ...K.flatMap(fam).filter(x => !W.has(normW(x.w)) || had(x))]); if (n) L.forEach((x, i) => gate.set(x, {h, prev: L.slice(0, i), own: i < n})); }   // a listed derivative that is a headword of the app's brings its own (after it: appGate)
   return {id:d.id, name:d.name, desc:d.desc || '自作の単語帳', tag:'MY', builtin:false, cards, dcards: cards.flatMap(c => kin.get(c)),
-    scards:[...words.filter(c => c.deck !== d.id).flatMap(c => c.sc || []), ...senseCards(own)], todo, direct, refs: words.length - own.length, words, kin, gate, hset: new Set(cards)};
+    scards:[...words.filter(c => c.deck !== d.id).flatMap(c => c.sc || []), ...senseCards(own)], todo, direct, refs: words.length - own.length, words, kin, gate, own1, hset: new Set(cards)};
 }
-/* every word a deck lists (the derivatives of a deck you made too), and the ones studied now (設定 派生語も出題する) */
-const deckWords = d => d.words || d.cards;
-const studyWords = d => d.words && S.settings.deriv ? d.words : d.cards;
+/* every word a deck lists: the derivatives of a deck you made too. They are studied whatever 設定 派生語も出題する says (that is for the app's) */
+const deckWords = d => d.words || d.cards, studyWords = deckWords;
 /* the derivatives that come with a headword in this deck; own: only the ones its own list names */
 const famCards = (d, c) => d.kin ? d.kin.get(c) || [] : (c.fam || []).map(f => f.card).filter(Boolean);
 const ownKin = (d, c) => d.gate?.size ? famCards(d, c).filter(x => d.gate.get(x)?.own) : [];
+const liveKin = (d, c) => S.settings.deriv ? famCards(d, c) : ownKin(d, c);   // the ones asked
 /* retired decks: TOEIC no longer fits a 受験 app, so it is shown only to someone who already uses it (records kept) */
 const RETIRED = new Set(['toeic']);
 const usesDeck = id => (S.settings.active || []).includes(id) || Object.keys(S.prog[id] || {}).length > 0;
@@ -4519,7 +4524,7 @@ const deckPct = d => pctOf(deckLearned(d), studyWords(d).length);
 const secStudied = x => learnedIn(x.heads);
 function secExtra(x){
   const live = c => !prog(c)?.sus, d = [], s = [];
-  for (const c of x.heads) { const kin = S.settings.deriv ? famCards(x.d, c) : []; d.push(...kin.filter(live));
+  for (const c of x.heads) { const kin = liveKin(x.d, c); d.push(...kin.filter(live));
     if (S.settings.senseCards) for (const y of [c, ...kin]) (y.sc || []).forEach(m => live(m) && s.push(m)); }
   const dk = learnedIn(d), sk = learnedIn(s), ms = cs => cs.filter(c => status(prog(c)) === 'master').length;
   return {dLeft: d.length - dk, sLeft: s.length - sk, dT: d.length, sT: s.length, all: dk === d.length && sk === s.length, dM: ms(d), sM: ms(s)};
@@ -4561,8 +4566,8 @@ function cardsOf(ids, withD=false){
   const out = [], seen = ids.some(id => deckById(id)?.refs) ? new Set() : null;
   const add = arr => { if (!seen) { out.push(...arr); return; } for (const c of arr) if (!seen.has(c)) { seen.add(c); out.push(c); } };
   for (const id of ids) { const d = deckById(id); if (!d) continue; add(withD === 'w' ? deckWords(d) : d.cards); if (withD !== true) continue;
-    if (S.settings.deriv) add(d.dcards);
-    if (S.settings.senseCards) add(S.settings.deriv || !d.gate?.size ? d.scards : d.scards.filter(x => d.hset.has(x.parent))); }
+    if (S.settings.deriv) add(d.dcards); else if (d.gate?.size) add(d.words.filter(x => !d.hset.has(x)));
+    if (S.settings.senseCards) add(d.scards); }
   return out;
 }
 const prog = c => S.prog[c.deck]?.[c.k];
@@ -7375,7 +7380,7 @@ const tipsRows = () => { const a = activeIds().length, r = remGet();
   return `${kSec('覚え方を変える', kGroup([IS_APP ? (r.on ? kGo('remindSheet', '毎日のリマインダー', '', r.t) : kGo('remindToggle', '毎日のリマインダー', '', 'オフ')) : icsOK() ? kGo('icsSheet', 'カレンダーで毎日知らせる') : '',
     kVeil('先に答えを思い出してから、タップで選択肢を見る'), kGo('revSheet', '復習の量を変える', '多いときは減らす、忘れにくくしたいときは増やす'),
     kGo('paceSheet', '1日の新しい単語を変える'), kGo('studyOpts', '出題のしかたを変える', '4択かカードか、英→日か日→英か、1セットの問題数、制限時間'),
-    kSw('deriv', '派生語も出題する', 'オフにすると、見出し語が早く進む')]))}
+    kSw('deriv', '派生語も出題する', decks().some(d => d.gate?.size) ? 'オフにしても、自分の単語帳の派生語は出る' : 'オフにすると、見出し語が早く進む')]))}
   ${kSec('見る・はぶく', kGroup([kGo('goFc', '明日の復習の数を見る', 'ホームの「明日の復習」からも見られる'), a ? kGo('swipeGo', '知ってる単語をよける', 'スワイプで仕分けて、知らない単語から始める') : '',
     a ? kGo('goDeck', '範囲を決めてやる', '小テストの前に、100語ずつ選んでやる') : '', a ? kGo('goDeck', '赤シートで確かめる', '隠して見て、思い出せない単語だけ学習する', '', ' data-t="red"') : '']))}
   ${kSec('単語を足す', kGroup([kGo('newDeck', '学校の単語テストの範囲を入れる', plusLocked() ? '極プラスの機能' : '探して足すか、プリントの写真から AI でつくる'), kGo('scanOpen', '解いた長文から単語を入れる', '写真に撮って、知らない単語だけ入れる'),
@@ -7773,20 +7778,20 @@ function filterCards(d){
     if (route.filter === 'recent' && !missedLast(p)) return false;
     if (route.filter === 'sus' && !p?.sus) return false;
     if (route.cat && (c.cat || c.parent?.cat) !== route.cat) return false;
-    if (q && !(c.w.toLowerCase().includes(q) || c.s.some(s => s.m.includes(q)) || (!c.isD && String(c.n) === q))) return false;
+    if (q && !(c.w.toLowerCase().includes(q) || c.s.some(s => s.m.includes(q)) || (d.gate?.size ? c === d.cards[q - 1] : !c.isD && String(c.n) === q))) return false;
     return true;
   });
 }
 function wordRows(d){
-  const list = filterCards(d), today = dayIdx(), tree = d.gate?.size > 0 && route.filter === 'all' && !route.q.trim();
+  const list = filterCards(d), today = dayIdx(), tree = d.gate?.size > 0 && route.filter === 'all' && !route.q.trim(), nos = tree && new Map(d.cards.map((c, i) => [c, i + 1]));   // tree: the headwords numbered, their derivatives under them
   const act = activeIds().filter(id => id !== d.id).map(deckById), alone = c => !c.isD && act.some(x => x.builtin ? x.id === c.deck : x.hset.has(c));   // a headword in another deck in use: it comes as one
   if (!list.length) return `<div class="empty">${d.cards.length ? '条件に合う単語はありません。' : 'まだ単語がありません。上の「単語を足す」から入れられます。'}</div>`;
   const rows = list.slice(0, route.limit).map(c => {
     const p = prog(c), s = status(p);
     const due = p?.sus ? '出題しない' : isReview(p) ? (p.due <= today ? '復習' : `次 ${mdLabel(p.due)}`) : s === 'learn' ? '学習待ち' : '';
-    const g = c.isS ? null : d.gate?.get(c) || (c.isD && !d.direct?.has(c) ? appGate(c) : null), kid = tree && !!g?.own, h = g ? g.h : c.isD ? c.parent : null;   // kid: under its headword, as the list has them
+    const g = c.isS ? null : d.gate?.get(c) || (c.isD && !d.direct?.has(c) ? appGate(c) : null), kid = tree && !!g?.own, no = tree && !kid ? nos.get(c) : c.n && !c.isD && d.builtin ? c.n : 0, h = g ? g.h : c.isD ? c.parent : null;   // kid: under its headword, as the list has them
     return `<button class="wrow${kid ? ' kid' : ''}" data-act="card" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">
-      <span class="wdot ${isLeech(p) ? 'leech' : s}"></span><span class="wword" lang="en">${c.n && !c.isD && d.builtin ? `<span class="wno">${c.n}</span>` : ''}${esc(c.w)}${p?.wk ? '<span class="dtag">苦手</span>' : ''}${h && !kid ? `<span class="wfrom">← ${esc(h.w)}</span>` : ''}${!c.isD && c.s.length > 1 ? `<span class="wsn" lang="ja">意味${learnedSenses(c)}/${c.s.length}</span>` : ''}${patHTML(c.pat, 'wpat')}</span><span class="wmean"${route.red ? ' aria-hidden="true"' : ''}>${esc(allMeanings(c))}</span><span class="wdue">${due || (g && S.settings.deriv && !alone(c) && !gateOpen({...g, prev: g.prev.filter(x => x.isD || !alone(x))}) ? (!isReview(prog(g.h)) ? '見出し語<wbr>の後' : !settled(prog(g.h)) ? '見出し語の<wbr>復習後' : '前の派生語<wbr>の後') : '')}</span></button>`;
+      <span class="wdot ${isLeech(p) ? 'leech' : s}"></span><span class="wword" lang="en">${no ? `<span class="wno">${no}</span>` : ''}${esc(c.w)}${p?.wk ? '<span class="dtag">苦手</span>' : ''}${h && !kid ? `<span class="wfrom">← ${esc(h.w)}</span>` : ''}${!c.isD && c.s.length > 1 ? `<span class="wsn" lang="ja">意味${learnedSenses(c)}/${c.s.length}</span>` : ''}${patHTML(c.pat, 'wpat')}</span><span class="wmean"${route.red ? ' aria-hidden="true"' : ''}>${esc(allMeanings(c))}</span><span class="wdue">${due || (g && (S.settings.deriv || g.own) && !alone(c) && !gateOpen({...g, prev: g.prev.filter(x => x.isD || !alone(x))}) ? (!isReview(prog(g.h)) ? '見出し語<wbr>の後' : !settled(prog(g.h)) ? '見出し語の<wbr>復習後' : '前の派生語<wbr>の後') : '')}</span></button>`;
   }).join('');
   return rows + (list.length > route.limit ? `<div class="more"><button class="link" data-act="more">さらに表示（残り${list.length - route.limit}語）</button></div>` : '');
 }
@@ -7840,7 +7845,8 @@ function blockInfo(x, d){
   const t = x.heads.length, k = secStudied(x), ex = secExtra(x), H = d.builtin ? '見出し語' : '単語';
   const tot = t + ex.dT + ex.sT, got = k + ex.dT - ex.dLeft + ex.sT - ex.sLeft, all = k === t && ex.all;
   const toM = tot - secMastered(x) - ex.dM - ex.sM, rb = all && !toM;   // 虹色★: every card of the block 覚えた, not just learned once
-  const rest = !got ? `${nLoc(tot)}語` : `のこり${nLoc(tot - got)}語`;   // the three kinds (見出し語, 派生語, ほかの意味) are told apart in the block's sheet
+  const two = d.gate?.size > 0 && ([['見出し語', t - k], ['派生語', got ? ex.dLeft : ex.dT]].filter(p => p[1]).map(([n, v]) => `${n}${nLoc(v)}語`).join('、') || (ex.sLeft ? `ほかの意味${nLoc(ex.sLeft)}` : ''));   // a deck of yours with derivatives: how many of each; both done, the other meanings
+  const rest = two ? (got ? `のこり ${two}` : two) : !got ? `${nLoc(tot)}語` : `のこり${nLoc(tot - got)}語`;   // the three kinds (見出し語, 派生語, ほかの意味) are told apart in the block's sheet
   return {t, k, ex, f: tot ? got / tot : 0, all, rb, toM, sub: rb ? (ex.dT || ex.sT ? '派生語とほかの意味まで、全部覚えた' : '全部覚えた')
     : all ? `全部学習済み、全部覚えるまであと${toM}` : rest};
 }
@@ -7875,7 +7881,7 @@ function listTab(d){
       <button class="sheetbtn" data-act="red" aria-pressed="${route.red}">赤シート</button></div>
     ${route.red ? '<p class="small muted">タップで意味をのぞく</p>' : ''}
     ${blk ? `<div class="blkrow"><button class="blkchip num" data-act="sec" data-i="${blk.i}" aria-label="${secSay(blk)} だけの表示をやめる">${secLabel(blk)}${I.close}</button>${blk === curSection(d) ? '<span>ここから</span>' : ''}</div>` : ''}
-    <div class="chips filter">${f('all','すべて')}${f('new','未学習','')}${f('learn','学習中','learn')}${f('master','覚えた','master')}${f('leech', `${min}回以上まちがえた`,'leech')}${f('recent','前回まちがえた')}${d.dcards.length ? f('deriv', `派生語 ${d.dcards.length}`) : ''}${f('sus','出題しない')}</div>
+    <div class="chips filter">${f('all','すべて')}${f('new','未学習','')}${f('learn','学習中','learn')}${f('master','覚えた','master')}${f('leech', `${min}回以上まちがえた`,'leech')}${f('recent','前回まちがえた')}${d.dcards.length ? f('deriv', `派生語 ${nLoc(d.dcards.length)}`) : ''}${f('sus','出題しない')}</div>
     ${catChips(d)}
     <div class="words ${route.red ? 'redsheet' : ''}" id="wordlist">${wordRows(d)}</div>
   </div>`;
@@ -7918,7 +7924,8 @@ function viewDeck(){
   const use = on ? `<button class="k-hit44" data-act="toggleDeck" data-id="${id}" aria-pressed="true" aria-label="この単語帳を使っている（押すと、使うのをやめる）"><span class="k-using">${K_CHECK}使っている</span></button>`
     : `<button class="k-hit44" data-act="toggleDeck" data-id="${id}" aria-pressed="false" aria-label="この単語帳を使う（新しい単語がここからも出る）"><span class="k-using">${K_PLUS}使う</span></button>`;
   const back = `<button class="k-hit44 k-back" data-act="backDecks" aria-label="単語帳にもどる"><span class="k-circ">${K_BACK}</span></button>`;
-  const meta = `${DECK_WHAT[d.id] ? `${DECK_WHAT[d.id]}の` : ''}<span class="num">${nLoc(st.total)}</span>語`;
+  const nk = d.gate?.size ? d.words.length - d.cards.length : 0, na = nk && S.settings.deriv && !d.own1 ? d.dcards.length - nk : 0;   // na: the app's own that come too (its blocks count both)
+  const meta = nk ? `<span class="nw">見出し語<span class="num">${nLoc(d.cards.length)}</span>語、</span><span class="nw">派生語<span class="num">${nLoc(nk)}</span>語</span>${na > 0 ? `<span class="nw">、極の派生語<span class="num">${nLoc(na)}</span>語</span>` : ''}` : `${DECK_WHAT[d.id] ? `${DECK_WHAT[d.id]}の` : ''}<span class="num">${nLoc(st.total)}</span>語`;
   // how far: the hero's big line and its bar (覚えた, 学習中, まだ in the same proportions as their labels)
   const segs = [['mem', st.m, `覚えた${st.m}語`], ['lrn', st.r - st.m, `学習中${st.r - st.m}語`], ['yet', st.total - st.r, `まだ${st.total - st.r}語`]].filter(x => x[1] > 0);
   const stLine = round ? `${K_ICO.redo}一周して、いまは復習中` : cur && tabs ? `いま ${secLabel(cur)}` : '';
@@ -7980,7 +7987,7 @@ function secExtraCards(x){
   const out = [], live = y => !prog(y)?.sus, todo = y => live(y) && !isReview(prog(y));
   for (const c of x.heads) {
     if (!isReview(prog(c))) continue;
-    const kin = S.settings.deriv ? famCards(x.d, c) : [], ms = y => S.settings.senseCards ? (y.sc || []).find(todo) : null;
+    const kin = liveKin(x.d, c), ms = y => S.settings.senseCards ? (y.sc || []).find(todo) : null;
     const y = ms(c) || kin.find(todo) || kin.filter(k => isReview(prog(k))).map(ms).find(Boolean); if (y) out.push(y);
   }
   return out;
@@ -9019,7 +9026,7 @@ const kVeil = sub => {
 /* a choice of 2-4: the one chosen on a white pill (on: the value shown as chosen, e.g. an older saved value's nearest) */
 const kOpts = (k, opts, lab, sub, on = S.settings[k], cls = '') => `<div class="k-srow chc"><span class="lab">${lab}</span>${kSub(sub)}<div class="k-opts${cls}" role="group" aria-label="${lab}">${opts.map(([v, l]) => `<button aria-pressed="${on === v}" data-act="set" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div></div>`;
 /* what a set of new words holds: 混ぜる (meanings and derivatives take turns with headwords) or 見出し語だけ; not shown when neither is studied */
-const newMixRow = () => { const w = [S.settings.senseCards && 'ほかの意味', S.settings.deriv && '派生語'].filter(Boolean).join('と'); if (!w) return '';
+const newMixRow = () => { const w = [S.settings.senseCards && 'ほかの意味', (S.settings.deriv || activeIds().some(id => deckById(id)?.gate?.size)) && '派生語'].filter(Boolean).join('と'); if (!w) return '';
   return kOpts('newMix', [['mix', `${S.settings.senseCards ? 'ほかの意味' : '派生語'}もまぜる`], ['head', '見出し語だけ']], '新しい単語に出すもの', headFirst() ? `${w}は、見出し語のあとに出る` : `覚えた単語の${w}もまざる`, headFirst() ? 'head' : 'mix'); };
 const kGo = (act, lab, sub, val = '', more = '') => `<button class="k-srow" data-act="${act}"${more}>${kTxt(lab, sub)}${val ? `<span class="val"><span class="vt">${val}</span>${K_CHEV}</span>` : K_CHEV}</button>`;
 const kGroup = rows => `<div class="k-grp">${rows.filter(Boolean).join('')}</div>`;
@@ -10665,8 +10672,8 @@ function opensNext(it, np){
   const c = it.c, fresh = x => !!x && !prog(x)?.sus && !isReview(prog(x));
   const sx = S.settings.senseCards && !c.isD ? (c.isS ? c.parent.sc?.[c.si] : c.sc?.[0]) : null;   // meaning si+2 (a headword: the 2nd)
   const sense = fresh(sx) && senseUnlocked(sx) ? `${sx.si + 1}つ目の意味` : '';
-  const h = c.isS || !S.settings.deriv ? null : fromOf(c) || c, ds = h ? (Q?.opts?.deckIds || activeIds()).map(deckById).filter(d => d?.gate?.size) : [];
-  const deriv = !!h && ((h.fam || []).some(f => f.card && f.card !== c && fresh(f.card) && !ds.some(d => d.gate.has(f.card)) && derivUnlocked(f.card)) || ds.some(d => famCards(d, h).some(x => x !== c && fresh(x) && d.gate.has(x) && gateOpen(d.gate.get(x)))));
+  const h = c.isS ? null : fromOf(c) || c, all = h ? (Q?.opts?.deckIds || activeIds()).map(deckById).filter(Boolean) : [], ds = all.filter(d => d.gate?.size);
+  const deriv = !!h && ((S.settings.deriv && (h.fam || []).some(f => f.card && f.card !== c && fresh(f.card) && !ds.some(d => d.gate.has(f.card)) && all.some(d => d.builtin ? d.id === h.deck : famCards(d, h).includes(f.card)) && derivUnlocked(f.card))) || ds.some(d => liveKin(d, h).some(x => x !== c && fresh(x) && d.gate.has(x) && gateOpen(d.gate.get(x)))));
   return sense || deriv ? '＋' + [sense, deriv ? '派生語' : ''].filter(Boolean).join('と') : '';
 }
 /* a right 4択 answer stays on the question (inlineOK), also when it opens the next meaning or a derivative (the badge says so).
@@ -12374,9 +12381,10 @@ function kinFind(rows){
 /* the 品詞 of a word whose list doesn't give it: the one the app (known: its senses of the word) has for this meaning, else read from the
    Japanese (～する 動, ～な 形, ～に 副) */
 function posOf(w, m, known = []){
-  const cut = t => String(t || '').replace(/[（(［\[][^）)］\]]*[）)］\]]|[～〜\s]/g, '').split(/[、,，;；\/／。・]/).filter(Boolean), a = cut(m), hit = known.find(x => x.p && cut(x.m).some(y => a.includes(y))); if (hit) return hit.p;
+  const cut = t => String(t || '').replace(/[（(［\[][^）)］\]]*[）)］\]]|[～〜\s]/g, '').split(/[、,，;；\/／。・]/).filter(Boolean), bare = t => t.replace(/^[をにがとへで](?=.)/, ''), a = cut(m), at = y => known.find(x => x.p && cut(x.m).some(z => bare(z) === bare(y)))?.p;   // を要求する = 要求する
   const x = a[0] || '', g = posGuess(w.trim().toLowerCase(), x), ps = known.map(k => k.p).filter(Boolean);
-  return !ps.length || ps.includes(g) ? g : ps[0];
+  if (at(x)) return at(x);   // the first meaning decides: object 反対する、物体 is 動
+  return !ps.length || ps.includes(g) ? g : a.slice(1).map(at).find(Boolean) || ps[0];
 }
 function posGuess(w, x){
   if (!x) return '';
@@ -12456,13 +12464,13 @@ const KID = '\ue000', KID_W = '\ue001', KID_OF = '\ue002', KID_END = '\ue003', N
 const KID_MARK = /^("?(?:(?:no\.?\s*)?[\d０-９]{1,4}\s*[.．)）:：,，]?\s*)?[\s"・•●○◎◯■□☐✓✔★☆※◆◇▲△▼▽♦*\-–—]*)(?:[→⇒➡►▶└┗├┣↳╰⤷]+|[(（\[［【〔]\s*派(?:生語?)?\s*[)）\]］】〕]|派(?:生語?)?(?=[\s:：.．]))[\s:：.．─━-]*(?:派(?:生語?)?[\s:：.．]+)?(?=(?:[(（\[［【〔]?[名動形副前接熟](?:詞|容詞|置詞|続詞|語)?[)）\]］】〕]?\s*[:：]?\s*)?[(（"]?[a-z])/i, KID_T = /^(?:見出し語?|派生語?|[見派親子])$/;
 /* a file without a heading row whose 品詞 comes after the meaning (create,創り出す,動) or that says 見出し語 / 派生語 in a column: what each column is */
 function colGuess(rows){
-  const R = rows.filter(r => r.f.length > 2), n = Math.max(0, ...R.map(r => r.f.length)); if (!R.length || n > 9 || R.length < rows.length * .3) return null;
+  const R = rows.filter(r => r.f.length > 2 || (r.f.length === 2 && r.f.some(x => /^(?:見出し語?|派生語?)$/.test(x)))), n = Math.max(0, ...R.map(r => r.f.length)); if (!R.length || n > 9 || R.length < rows.length * .3 || (n === 2 && rows.some(r => !R.includes(r) && JA.test(r.s)))) return null;   // headword,見出し語 in a list of words and meanings
   const all = (i, ok) => { const a = R.map(r => r.f[i]).filter(Boolean); return a.length && a.every(ok) ? a.length : 0; }, full = i => R.filter(r => r.f[i]).length >= R.length * .6, most = (i, ok) => R.filter(r => ok(r.f[i] || '')).length > R.length * .8;
   const k = Array(n).fill(''), en = x => /[a-z]/i.test(x) && !JA.test(x), t = R.length > 1 ? k.findIndex((_, i) => all(i, x => KID_T.test(x)) && R.some(r => /[派子]/.test(r.f[i] || '')) && (full(i) || all(i, x => /^(?:見出し語?|派生語?|派)$/.test(x)))) : -1; if (t >= 0) k[t] = 't';
-  const w = k.findIndex((x, i) => !x && most(i, en)), m = k.findIndex((x, i) => !x && i > w && most(i, y => JA.test(y) && posMany(y) === null)); if (w < 0 || m < 0) return null;
+  const w = k.findIndex((x, i) => !x && most(i, en)), m = k.findIndex((x, i) => !x && i > w && most(i, y => JA.test(y) && posMany(y) === null)); if (w < 0 || (m < 0 && t < 0)) return null;
   const p = k.findIndex((x, i) => !x && i > w && i !== m && full(i) && all(i, y => posMany(y) !== null) > (R.length > 1 ? 1 : 0) && (R.length > 1 || R.some(r => /^[名動形副]/.test(r.f[i])))); if (t < 0 && !(p > m)) return null;   // word, 品詞, meaning: read as always
-  k[w] = 'w'; k[m] = 'm'; if (p >= 0) k[p] = 'p';
-  for (let i = w + 1; i < n; i++) if (!k[i] && all(i, () => true)) { if (!k.includes('e') && most(i, y => !y || en(y))) k[i] = 'e'; else if (k.includes('e') && !k.includes('j')) k[i] = 'j'; else return null; }
+  k[w] = 'w'; if (m >= 0) k[m] = 'm'; if (p >= 0) k[p] = 'p';
+  for (let i = w + 1; i < n; i++) if (!k[i] && all(i, () => true)) { if (m < 0) return null; if (!k.includes('e') && most(i, y => !y || en(y))) k[i] = 'e'; else if (k.includes('e') && !k.includes('j')) k[i] = 'j'; else return null; }
   return k;
 }
 /* 名 creation 創造, [名]creation 創造 → creation 名 創造; 【見出し語】create, 《重要》create → create */
@@ -12477,40 +12485,57 @@ function kidSplit(s){
   return a.every(p => ja ? JA.test(p) && (wordLine(p)?.w || '').length > 2 : /^[(（]?[a-z][a-z' ~()-]*$/i.test(p.trim()) && p.trim().split(/\s+/).length < 5) ? a : [s];
 }
 function listLines(text){
-  const out = [], rows = []; let col = null, by = false;
+  const out = [], rows = []; let col = null, by = false, hk = null;
   text = String(text || '').replace(/\r/g, '').replace(/(^|[,\t])"((?:[^"]|""){1,400})"(?=[,\t\n]|$)/gm, (x, a, q, at, all) => { const z = all[at + x.length] || '\n', t = q.trim(); if (!q.includes('\n')) return x;
     if (!a && z === '\n') return t.replace(/""/g, '"').split(/\s*\n\s*/).reduce((o, l) => { if (o.length && !/[a-z]/i.test(l)) { const p = o.pop(); o.push(p + (/^[^\u3040-\u9fff]*[名動形副前接熟]?$/.test(p) ? ' ' : '／') + l); } else o.push(l); return o; }, []).join('\n'); const y = t.replace(/\s*\n\s*/g, '／'); return a === '\t' || z === '\t' ? a + y.replace(/""/g, '"') : `${a}"${y}"`; });   // a cell of two lines (Alt+Enter); alone on its line, it is the list itself (create / 創り出す under each other: one word)
+  const titles = f => f.map(x => LIST_COL.find(c => c[1].test(x.replace(/[（(].*$/, '').trim()))?.[0] || ''), en = x => /[a-z]/i.test(x) && !JA.test(x), LAB = /^(?:単語|熟語|見出し語?|派生語?)$/, tc = []; let kinds = false;
+  for (const l of new Set(text.split('\n'))) { const f = (l.includes('\t') ? l.split('\t') : /[|｜]/.test(l) ? l.replace(/^\s*[|｜]/, '').split(/[|｜]/) : splitCSV(l)).map(x => x.trim()), k = titles(f);   // tc: in how many rows (not headings) each column says 見出し語, 派生語, 熟語 …
+    if (!(k.includes('w') && k.includes('m')) && f.some((x, i) => en(x) && !k[i])) { f.forEach((x, i) => { if (LAB.test(x)) tc[i] = (tc[i] || 0) + 1; }); if (/^見出し語?$/.test(f[0])) kinds = true; } }   // cells copied from a table: 派生語 and a tab is its 種類 cell, not a mark before the word
   for (const raw of text.split('\n')) {
     let s = raw.trim(); if (!s || /^(?:`{2,}|~{3})/.test(s)) continue;
     s = s.replace(/\*\*|__|`/g, '').replace(/〜|~(?=[\u3040-\u30ff\u3400-\u9fff])/g, '～').replace(/[^\S\t]*[\/\[][^\/\]\t\u3040-\u9fff]*[ˈˌəɪʊɛæɑɔʌθðʃʒŋɚɝɡː\u00e0-\u00f6\u00f8-\u00ff\u0300-\u036f][^\/\]\t\u3040-\u9fff]*[\/\]][^\S\t]*/g, ' ').trim(); if (!/[^|｜\s:+\-–—=_*]/.test(s)) continue;
     const bar = (s.match(/[|｜]/g) || []).length;
     if (bar > 1 || (bar && !/^[|｜]/.test(s))) s = s.replace(/^[|｜]\s*|\s*[|｜]$/g, '').split(/\s*[|｜]\s*/).join('\t');
     else if (/^[^,\t\u3040-\u30ff\u4e00-\u9fff]{1,60}，/.test(s)) s = s.replace(/，/g, ',');   // abandon，捨てる
+    const gap = raw[0] === '\t' && !hk ? tc[0] > 1 && s.split('\t').some(x => JA.test(x) && LIST_COL[0][1].test(x.trim())) : raw[0] === '\t' && (r => r.length === hk.length && [hk.indexOf('w'), hk.indexOf('d')].some(j => /[a-z]/i.test(r[j] || '') && !JA.test(r[j])))(raw.split('\t')); if (gap) s = '\t' + s;   // its first cell is blank
     let kid = ''; const cells = () => (s.includes('\t') ? s.split('\t') : splitCSV(s)).map(x => x.trim());
-    if (KID_MARK.test(s)) { s = s.replace(KID_MARK, '$1'); kid = KID; } else if (/^(?:\t| {2,}|\u3000)/.test(raw) && !/^\s*[\d０-９(（]/.test(raw)) kid = KID_W;
-    const mark = /^(?:no\.?\s*)?[\d０-９.．)）\s・•●○◎]*([★☆※◆◇▲△▼▽♦])/i.exec(s)?.[1] || (LEAD.test(s) ? '品' : ''), s0 = s; s = leadPos(s); const f = cells(), k = f.map(x => LIST_COL.find(c => c[1].test(x.replace(/[（(].*$/, '').trim()))?.[0] || '');
+    if (!((kinds || hk?.[0] === 't') && /^派生?語?\s*\t/.test(s)) && KID_MARK.test(s)) { s = s.replace(KID_MARK, '$1'); kid = KID; } else if (!gap && /^(?:\t| {2,}|\u3000)/.test(raw) && !/^\s*[\d０-９(（]/.test(raw)) kid = KID_W;
+    const mark = /^(?:no\.?\s*)?[\d０-９.．)）\s・•●○◎]*([★☆※◆◇▲△▼▽♦])/i.exec(s)?.[1] || (LEAD.test(s) ? '品' : ''), s0 = s; s = leadPos(s); const f = cells(), k = titles(f);
     if (!f[0] && f.slice(1).some(x => /[a-z]/i.test(x) && !JA.test(x))) kid ||= KID_W;
     if (k.filter(x => x === 'w').length === 2 && k.indexOf('m') === k.lastIndexOf('m')) { const i = f.findIndex(x => /^見出し語?$/.test(x)); if (i >= 0) k[i] = 'o'; }   // 見出し語, 単語, 意味
-    rows.push({s, f, kid, mark, s0, k: k.includes('w') && k.includes('m') ? k : k.includes('d') && k.includes('m') && k.includes('o') ? k.map(x => x === 'd' ? 'w' : x) : null});
+    if (!f[0] && k.includes('w') && tc[0] > 1) k[0] = 't';   // its 種類 column has no title
+    const data = !(k.every(Boolean) && k.includes('w') && JA.test(f[k.indexOf('m')] || '') && new Set(k).size === k.length) && f.some((x, i) => LAB.test(x) && (hk?.[i] === 't' || tc[i] > 1)) && f.some((x, i) => /[a-z]/i.test(x) && !JA.test(x) && (/^[a-z]/.test(x) || (k[i] && k[i] !== 'p')));   // 見出し語, term, 名, 用語: a row of a table with a 種類 column, though its words look like a heading
+    rows.push({s, f, kid, mark, s0, k: data ? null : k.includes('w') && (k.includes('m') || (JA.test(s) && k.some(x => 'tpdo'.includes(x || '-')) && f.every((x, i) => !x || (k[i] && (!rows.length || JA.test(x))) || /^(?:no\.?|番号|#)$/i.test(x)))) ? k : k.includes('d') && k.includes('m') && k.includes('o') ? k.map(x => x === 'd' ? 'w' : x) : null}); hk = rows.at(-1).k || hk;
   }
+  const under = i => { const e = rows.findIndex((x, j) => j > i && x.k); return rows.slice(i + 1, e < 0 ? undefined : e).map(x => x.f); };
+  rows.forEach((r, i) => { const k = r.k; if (!k || k.includes('m')) return; const R = under(i), p = k.indexOf('p'), t = k.indexOf('t');   // a heading without 意味: only when its rows are so (英単語,品詞 over create,【動】創り出す is not)
+    if (R.some(x => x.slice(k.length).some(Boolean) || (p >= 0 && JA.test(x[p] || '') && posMany(x[p]) === null) || ['d', 'o'].some(c => k.includes(c) && JA.test(x[k.indexOf(c)] || '') && !/[a-z]/i.test(x[k.indexOf(c)]))) || (t >= 0 && !R.some(x => KID_T.test(x[t] || '') || /派|deriv/i.test(x[t] || '')))) r.k = null; });
   const head = rows.some(r => r.k), g = head ? null : colGuess(rows);
+  const near = (a, b) => !!a && kin(a.toLowerCase(), b.toLowerCase()) > 0;
+  const kindGap = (R, c) => { const i = c.indexOf('t'), w = c.indexOf('w'), T = i < 0 ? [] : R.map(f => f[i] || '').filter(Boolean), H = x => /^(?:見出し語?|見|親)$/.test(x); if (!T.length) return null;   // a blank 種類: a headword when only the derivatives are marked; with both (merged cells) its spelling says ('?'; '??': mostly blank, all the headwords and then all the derivatives)
+    if (T.some(x => /派|^子$|deriv/i.test(x))) return !T.some(H) ? '' : R.filter(f => !f[i] && en(f[w] || '')).length > T.length ? '??' : '?'; if (!T.every(H)) return null;
+    let h = '', n = 0, y = 0; for (const f of R) if (f[i]) h = f[w] || ''; else if (en(f[w] || '')) { n++; if (near(h, f[w])) y++; } return y * 2 >= n ? KID : '?'; };   // only the headwords are marked: the others are derivatives when most look it (big, large, huge do not)
+  const most = rows.filter(r => LAB.test(r.f[0])).length > rows.length * .8;
+  let tb = g ? kindGap(rows.map(r => r.f), g) : null, hw = '', hs = [];   // hw: the headword above; hs: those before it (all the headwords, then all the derivatives: only the app's own pairs)
+  const above = w => { const h = hs.find(h => kin(h.toLowerCase(), w.toLowerCase()) > (tb === '??' ? 0 : 1)); return h ? KID_OF + h + KID_END : ''; };
   let up = null;   // up: the headword a blank cell of a merged column stands for ('' none yet, null: a blank says it is a headword)
   const ja = rows.filter(r => JA.test(r.s)).length > rows.length * .5, kome = rows.filter(r => r.mark === '※').length < rows.length * .5;   // kome: ※ is not just this list's bullet
   rows.forEach((r, i) => { let {s, f, kid, k} = r;
     if (r.mark && !kid && !k && (/^[^\u3040-\u30ff\u3400-\u9fff]*[a-z]\s*(?:[名動形副前接熟代]\s*)?は(?=[^\u3040-\u309f]|後)/i.test(s) || (r.mark === '※' && kome && /^[^\u3040-\u30ff\u3400-\u9fff]*[a-z]\s*[がもをにのとで](?=[^\u3040-\u309f]|後)/i.test(s)) || (ja && !JA.test(s) && f.length < 2 && /^[^a-z]*[A-Z]/.test(s) && !rows[i + 1]?.kid && /^[^\u3040-\u30ff\u3400-\u9fff]*[a-z]/i.test(rows[i + 1]?.s || '')))) return out.push(NOTE + r.s0);   // ※create は重要, ◆ Food, 名詞 Nouns: a note or a heading, not a word
     if (k) { const two = k.indexOf('w') !== k.lastIndexOf('w'); col = k.join() === 'w,m' || two ? null : k;   // two columns on the page (No. 単語 意味 No. 単語 意味): listCols
-      const w = k.indexOf('w'), d = k.indexOf('d'), n = {}; by = false; up = null;
+      const w = k.indexOf('w'), d = k.indexOf('d'), n = {}; by = false; up = null; tb = kindGap(under(i), k); hw = '';
       const o = k.indexOf('o'); if (o >= 0 && !two) for (let j = i + 1, was = new Set(); j < rows.length && !rows[j].k; j++) { const x = rows[j].f, y = normW(offJa(x[o] || '')); if (!y || !x[w]) continue; if (y === normW(x[w])) up = ''; else if (was.has(y)) { up = null; break; } was.add(y); }   // give, give / (blank), gift: a headword written once
       if (d < 0 || two) return;   // a 派生語 column: its own rows (見出し語, 派生語, 意味), or the words that go with the row's
       const R = []; for (let j = i + 1; j < rows.length && !rows[j].k; j++) R.push(rows[j].f); R.forEach(x => { if (x[w]) n[x[w]] = (n[x[w]] || 0) + 1; });
       const both = R.filter(x => x[w] && x[d]); by = d < k.indexOf('m') && both.length > 0 && both.filter(x => n[x[w]] > 1).length >= both.length / 2; return; }
     const c = col || g; if (c && f.length < c.length && f.length > 1 && (x => /[a-z]/i.test(x) && !JA.test(x))(f[c.indexOf('w')] || f[c.indexOf('d')] || '') && (JA.test(f[c.indexOf('m')] || '') || !f.some((x, j) => j && !'dto'.includes(c[j] || '-') && JA.test(x) && posMany(x) === null))) f = [...f, ...Array(c.length - f.length).fill('')];
-    if (!c || f.length !== c.length) { if (kid === KID) out.push(...kidSplit(s).map(x => KID + x)); else out.push(kid + s); return; }
+    if (!c || f.length !== c.length) { const l = /^"?(見出し語?|派(?:生語?)?)"?[ \u3000]*([\t,])\s*(?=["(（]?[a-z])/i.exec(s); if (l && /^(?!English|Japanese)[A-Z]/.test(f[1]) && titles(f)[1]) return out.push(NOTE + r.s0); if (l && (l[2] === '\t' || c?.includes('t') || most)) { s = s.slice(l[0].length); kid = l[1][0] === '派' ? KID : ''; } hw = '';   // a row whose cells are not the table's: its mark still counts
+      if (kid === KID) out.push(...kidSplit(s).map(x => KID + x)); else out.push(kid + s); return; }
     const at = q => { const j = c.indexOf(q); return j < 0 ? '' : f[j]; }; let w = at('w'), o = offJa(at('o')), d = at('d'); const t = at('t'), m = at('m');
     if (up !== null) { if (o) up = o; else o = up; }
     if (d && (!w || by)) { if (w && w !== d) o = w; else kid = w ? '' : KID; w = d; d = ''; }
-    if (t) kid = /派生|^[(（\[［【]?\s*派|^子$|deriv/i.test(t) ? KID : ''; if (c.includes('o')) kid = o && normW(o) !== normW(w) ? KID_OF + o + KID_END : kid === KID && !o ? KID : '';
-    out.push(kid + (m || at('e') ? [w, at('p'), m, at('e'), at('j')].join('\t').replace(/\t+$/, '') : w));   // no meaning: its 品詞 alone would be read as one
+    if (t) { kid = /派生|^[(（\[［【]?\s*派|^子$|deriv/i.test(t) ? KID : ''; if (kid && tb === '??' && !near(hw, w)) kid = above(w) || KID; } else if (tb !== null && kid !== KID) kid = tb[0] === '?' ? (near(hw, w) ? KID : above(w)) : tb; if (c.includes('o')) kid = o && normW(o) !== normW(w) ? KID_OF + o + KID_END : kid === KID && !o ? KID : ''; if (!kid) { hw = w; hs.unshift(w); hs.length = Math.min(hs.length, 200); }
+    out.push(kid + (m || (at('e') && c.includes('m')) ? [w, at('p'), m, at('e'), at('j')].join('\t').replace(/\t+$/, '') : w));   // no meaning: its 品詞 alone would be read as one
     const dm = at('x'), ds = d ? d.split(KID_SEP).map(leadPos) : [], ms = ds.length < 2 ? [dm] : dm.split(/\s*(?:<br\s*\/?>|[／\/;；、，,・])\s*/);
     if (d && dm && ms.length === ds.length) ds.forEach((x, j) => { if (/[a-z]/i.test(x)) out.push(KID + (JA.test(x) ? x : [x, '', ms[j]].join('\t'))); });
     else if (d) for (const x of ds.flatMap(x => { const ws = x.split(/\s+/); return !JA.test(x) && ws.length > 1 && ws.every(y => /^[a-z]+$/i.test(y) && kin(w.toLowerCase(), y.toLowerCase())) ? ws : [x]; })) if (/[a-z]/i.test(x)) out.push(KID + x);
@@ -12715,7 +12740,7 @@ function dwLoad(ls, done){
   const need = [...new Set(ls)].filter(l => /^[a-z]$/.test(l) && !DW[l] && Date.now() - (dwFail[l] || 0) > 3e4); if (!need.length) return;
   Promise.all(need.map(l => dwBusy[l] ||= fetch(`${DW_BASE}${l}.json?v=${DW_VER}`).then(r => { if (!r.ok) throw 0; return r.json(); })
     .then(j => { DW[l] = new Map(j.map(a => [normW(a[0]), {w: a[0], s: Array.from({length: (a.length - 1) / 4}, (_, i) => ({p: a[i * 4 + 1], m: a[i * 4 + 2], e: a[i * 4 + 3], j: a[i * 4 + 4]}))}])); return true; })
-    .catch(() => { dwFail[l] = Date.now(); return false; }).finally(() => { delete dwBusy[l]; }))).then(r => done(r.some(Boolean)));
+    .catch(() => { dwFail[l] = Date.now(); return false; }).finally(() => { delete dwBusy[l]; }))).then(r => done(r.some(Boolean))); return true;
 }
 const dwGet = w => { const k = normW(w), m = DW[k[0]]; return m ? m.get(k) || dictBases(k, true).map(b => m.get(b)).find(Boolean) || null : null; };
 /* t: 4 the word, 3 its base form, 2 starts with it (as dictFind) */
@@ -12732,12 +12757,13 @@ function dwFind(k){
    pasted back; nothing of it goes through the app. リストを貼る: a list or a file. Both go on to listSheet, where the words read are shown
    before they go in. AI_KEY: the request was copied and its answer is still to come; the browser may drop this page while the
    learner is in the other app, so within the hour it opens here again (aiBack) */
-const AI_KEY = 'kiwami.ai', AI_ASK = `いっしょに送る写真（または、この下の文章やリスト）から、英単語と熟語を全部書き出してください。
+const AI_KEY = 'kiwami.ai', AI_ASK = `いっしょに送る写真やファイル（または、この下の文章やリスト）から、英単語と熟語を全部書き出してください。
 
 ・1行に1語、「英単語,品詞,意味」の形にする
 ・品詞は 名 動 形 副 前 接 熟 のどれか1つにする
 ・意味が2つ以上あるときは ／ で区切る。品詞がちがう意味は、前に「動:」のように書く
-・派生語が見出し語といっしょにのっていたら、見出し語のすぐ下の行に、先頭に → をつけて書く
+・見出し語は、そのまま書く
+・派生語は、その見出し語のすぐ下の行に、先頭に → をつけて書く。のっている派生語だけを書き、自分で足さない
 ・写真に意味が書いてあれば、それを写す。なければ、大学受験でよく使う意味を書く
 ・動詞は原形、名詞は単数形にする
 ・2列のページは、左の列を上から下まで書いてから、右の列を書く
@@ -12773,16 +12799,19 @@ function aiGot(t, id){
   if (t.includes(AI_ASK.slice(0, 24)) && analyzeImport(t).list.length < 8) return err('まだお願いの文がコピーされたままです。AI の返事をコピーしてから、もう一度押してください。');
   if (!listSheet(t, id, true)) err('英単語が見つかりませんでした。AI の返事を全部コピーできているか、確かめてください。');
 }
-const IMP_SAMPLE = '\ufeff英単語,品詞,意味\r\ncreate,動,創り出す\r\n→creation,名,創造\r\n→creative,形,創造的な\r\naddress,名,住所／動:～に演説する\r\nlook forward to,熟,～を楽しみに待つ\r\n';
+const IMP_SAMPLE = '\ufeff種類,英単語,品詞,意味\r\n見出し語,create,動,創り出す\r\n派生語,creation,名,創造\r\n派生語,creative,形,創造的な\r\n見出し語,address,名,住所／動:～に演説する\r\n見出し語,look forward to,熟,～を楽しみに待つ\r\n';
 function importSheet(id){
   openSheet(`<div class="sheet-h"><h3>リストを貼る</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
-    <div class="field"><label for="imptext">1行に「英単語,品詞,意味」</label><textarea class="textarea" id="imptext" placeholder="create,動,創り出す&#10;→creation,名,創造&#10;→creative,形,創造的な" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="imphow"></textarea></div>
-    <ul class="imp-how" id="imphow"><li>品詞と意味は、なくてもいい</li><li>派生語は、見出し語のすぐ下に書く。頭に → をつけると確実</li></ul>
+    <div class="imp-how" id="imphow"><p>1行に1語。品詞と意味は、なくてもいい</p>
+      <dl><dt>見出し語</dt><dd><code>create,動,創り出す</code>そのまま書く</dd><dt>派生語</dt><dd><code>→creation,名,創造</code>見出し語のすぐ下に、頭に → をつける</dd></dl>
+      <p>表なら「種類」の列に、見出し語か派生語と書いてもいい。どちらもなければ、つづりで分ける</p></div>
+    <div class="field"><label for="imptext">リスト</label><textarea class="textarea" id="imptext" placeholder="create,動,創り出す&#10;→creation,名,創造&#10;→creative,形,創造的な" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="imphow"></textarea></div>
     <div class="field"><label for="impfile">ファイルを選ぶ（.txt .csv .tsv）</label><input type="file" id="impfile" accept=".txt,.tsv,.csv,text/plain,text/csv" class="input"></div>
-    <button class="link imp-ex" data-act="impSample">見本のファイルを保存する</button>
-    <p class="ai-err" id="aierr" role="alert"></p>
-    <button class="btn btn-primary btn-block" data-act="importGo" data-id="${esc(id || '')}">読み取る</button>`);
+    <div class="imp-ex"><button class="link" data-act="impSample">見本のファイルを保存する</button><button class="link" data-act="aiAdd" data-id="${esc(id || '')}">AI に書き分けてもらう</button></div>
+    <div class="imp-foot"><p class="ai-err" id="aierr" role="alert"></p><button class="btn btn-primary btn-block" data-act="importGo" data-id="${esc(id || '')}">読み取る</button></div>`);
+  if (IMP_TX) { $('#imptext').value = IMP_TX; IMP_TX = ''; }
 }
+let IMP_TX = '';   // what was in the box when AI に書き分けてもらう was pressed
 /* the words read from a list, before they go in. LST: {id: the deck ('' a new one), ai: from the AI, app: a word the app has comes with the
    app's meanings (else with the pasted ones), rows: [{w, c: the app's card, own: senses pasted, dw: DW's senses, off: left out, had: in the
    deck already, m: a meaning typed here, mine: its 品詞 changed (its own meanings from then on), dwm: the same for DW's senses, kid: a derivative
@@ -12813,11 +12842,14 @@ function listSheet(text, id, ai, name){   // name: the file's, for a new deck
   else kinAuto(rows, r => r.own ? r.own.map(x => x.m).join() : r.c ? allMeanings(r.c) : '');
   listOpen(kinRows(rows), id, {ai, no: a.no, name}); return true;
 }
-/* the switch 派生語は、見出し語を覚えたあとに出す at first: off for a deck saved so, and with 派生語も出題する off (words asked now would stop coming) */
-const lstKin0 = (id, fix) => { const d = S.custom[id]; return d?.kin !== -1 && (S.settings.deriv || (!!fix && d.cards.some(c => c.of))); };
-function listOpen(rows, id, {ai = false, no = [], h = 'を読み取りました', fix = '', name = ''} = {}){
+/* the switch 派生語は、見出し語を覚えたあとに出す at first: off only for a deck saved so */
+const lstKin0 = id => S.custom[id]?.kin !== -1;
+function listOpen(rows, id, {ai = false, no = [], h = 'を読み取りました', fix = '', name = '', now = false} = {}){
   const dw = () => { for (const r of rows) { if (!r.c && !r.dwm) r.dw = dwGet(r.w)?.s.slice(0, 3) || null; lstPos(r); } };
-  LST = {id: id && S.custom[id]?.cards && !S.custom[id].del ? id : '', ai, app: !fix, rows, no, h, name: name || '新しい単語帳', kin: lstKin0(id, fix), ed: -1, fix}; lstHad(); dw(); listDraw();
+  LST = {id: id && S.custom[id]?.cards && !S.custom[id].del ? id : '', ai, app: !fix, rows, no, h, name: name || '新しい単語帳', kin: lstKin0(id), ed: -1, fix, now}; lstHad(); dw();
+  if (now) { const me = LST; let done = false; const go = () => { if (done) return; done = true; const cur = LST; const x = S.custom[id]; if (x?.cards && x.kin == null && !x.cards.some(c => c.of != null)) { LST = me; dw(); kinSave(); } LST = cur === me ? null : cur; };
+    if (dwLoad(rows.filter(r => !r.c).map(r => normW(r.w)[0]), go)) { const b = $('[data-act="kinAll"]'); if (b) { b.disabled = true; b.textContent = '分けています…'; } setTimeout(go, 1500); } else go(); return; }   // the dictionary's 品詞 first, 1.5 s at most; × meanwhile: left as it is
+  listDraw();
   dwLoad(rows.filter(r => !r.c).map(r => normW(r.w)[0]), ok => { if (ok && LST?.rows === rows && $('#lstb')) { dw(); lstSw(); lstRows(true); } });
 }
 /* the words the chosen deck has already */
@@ -12825,7 +12857,7 @@ function lstHad(){ const d = !LST.fix && LST.id && S.custom[LST.id], k = new Set
 const lstSw = () => { const b = $('#lstsw'); if (b) b.hidden = !!LST.fix || !LST.rows.some(r => r.own && (r.c || r.dw)); };
 /* the switch of the derivatives: how many of each there are; hidden when there are none */
 function lstKin(){ const b = $('#lstkin'), n = LST.rows.filter(r => r.kid || (!r.no && lstOut(r))).length; if (!b) return; b.hidden = !n; b.setAttribute('aria-checked', LST.kin); $('#lstb').classList.toggle('flat', !LST.kin);
-  b.querySelector('small').textContent = LST.kin ? (S.settings.deriv ? `見出し語${nLoc(LST.rows.length - n)}語、派生語${nLoc(n)}語` : '設定の「派生語も出題する」がオフの間は、派生語は出ない') : 'いまは、全部を見出し語として出す'; }
+  b.querySelector('small').textContent = LST.kin ? `見出し語${nLoc(LST.rows.length - n)}語、派生語${nLoc(n)}語` : 'いまは、全部を見出し語として出す'; }
 function listDraw(){
   const own = decks().filter(d => !d.builtin), n = LST.rows.length, sw = (id, act, on, t, s) => `<button class="lst-sw" id="${id}" role="switch" aria-checked="${on}" data-act="${act}"><span>${t}<small>${s}</small></span><span class="k-sw" aria-hidden="true"></span></button>`;
   openSheet(`<div class="lst"><div class="sheet-h"><h3>${LST.fix ? '派生語と品詞を直す' : `<span class="num">${nLoc(n)}</span>語${LST.h}`}</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
@@ -12895,9 +12927,9 @@ function lstGo(){
   const cards = on.map(r => { const c = lstC(r), ref = c && dictRef(c), of = (r.kid || lstOut(r)) && !LST.kin && !flat ? '' : lstOf(r, at.get(r)); return storeCard({...(ref ? {ref, w: c.w, s: [{p: c.p, m: c.m}]} : {w: r.w, s: (c ? c.s : lstS(r)) || [{p: '', m: '', e: '', j: ''}]}), of}); });
   const id = LST.id || createDeck(LST.name.trim().slice(0, 40) || '新しい単語帳', []), d = S.custom[id];
   LST_UNDO = {id, made, ks: new Set(cards.map(c => c.k)), was: clone(d.cards), kin: d.kin};
-  if (flat) { if (d.kin !== -1) d.kinAt = Date.now(); d.kin = -1; } else if (kids && LST.kin) kinOn(d); d.cards.push(...cards); touchDeck(id); lsSet(AI_KEY, ''); LST = null; closeSheet(); ACT.openDeck({dataset: {id}});
-  const later = cards.filter(c => !c.ref && !c.s[0].m).length;
-  toast(`${nLoc(cards.length)}語を入れました${later ? `。意味がまだの単語は${later}語` : ''}`, {label: '元に戻す', act: 'lstUndo'}, 6000);
+  if (flat) { if (d.kin !== -1) d.kinAt = Date.now(); d.kin = -1; } else if (kids && LST.kin) kinOn(d); d.cards.push(...cards); touchDeck(id); lsSet(AI_KEY, ''); IMP_TX = ''; LST = null; closeSheet(); ACT.openDeck({dataset: {id}});
+  const later = cards.filter(c => !c.ref && !c.s[0].m).length, nk = d.kin === -1 ? 0 : cards.filter(c => c.of).length;
+  toast(`${nk ? `見出し語${nLoc(cards.length - nk)}語と派生語${nLoc(nk)}` : nLoc(cards.length)}語を入れました${later ? `。意味がまだの単語は${later}語` : ''}`, {label: '元に戻す', act: 'lstUndo'}, 6000);
 }
 function lstUndo(){
   const u = LST_UNDO, d = u && S.custom[u.id]; LST_UNDO = null; $('#toastroot').innerHTML = ''; if (!d?.cards) return;
@@ -12910,14 +12942,14 @@ function lstUndo(){
 }
 /* 派生語と品詞を直す: the same list for the words a deck you made has already. Each word's record stays: only of, and the 品詞 of a meaning of
    your own, change. A word that already has its place (of) keeps it; the others are looked at by their spelling */
-function kinSheet(id){
+function kinSheet(id, now = false){   // now: saved at once, without the list
   const d = S.custom[id]; if (!d?.cards || d.del) return;
   const rows = d.cards.map(x => { const c = x.ref ? builtinCard(x.ref) : null; return {w: c?.w || x.w, c, own: c ? null : (l => l.length && l[0].m ? l : null)(customSenses(x).map(y => ({...y}))), k: x.k, set: x.of != null}; });
   const at = new Map(), has = new Set(d.cards.map(cardW)); rows.forEach((r, i) => { const x = d.cards[i], w = normW(r.w); if ((!x.of || x.of === w || !has.has(x.of)) && !at.has(w)) at.set(w, r); });
   d.cards.forEach((x, i) => { const h = x.of && at.get(x.of); if (h && h !== rows[i]) rows[i].h = h; });
-  if (S.settings.deriv || !d.cards.some(c => c.of)) kinAuto(rows, r => r.c ? allMeanings(r.c) : (r.own || []).map(x => x.m).join());
+  kinAuto(rows, r => r.c ? allMeanings(r.c) : (r.own || []).map(x => x.m).join());
   for (const r of rows) { let h = r.h, n = 0; while (h?.h && n++ < 9) h = h.h; if (h && h !== r) r.h = h; else delete r.h; }
-  listOpen(kinRows(rows), id, {fix: id});
+  listOpen(kinRows(rows), id, {fix: id, now});
 }
 function kinSave(){
   const d = S.custom[LST.fix]; if (!d?.cards) return closeSheet();
@@ -12925,17 +12957,19 @@ function kinSave(){
   d.cards = d.cards.map(x => { const [r, i] = by.get(x.k) || []; if (!r) return x; const {of: _, ...y} = x, of = lstOf(r, i); if (of) n++;
     const s = lstTyped(r) ? parseSenseText(r.m) : r.own; if (!r.c && s) { y.s = s.map(q => ({p: q.p || '', m: q.m, e: q.e || '', j: q.j || ''})); delete y.m; delete y.p; delete y.e; delete y.j; }
     return of != null ? {...y, of} : y; });
-  if (LST.kin) delete d.kin; else if (n) d.kin = -1; if (!LST.kin || !S.settings.deriv) n = 0;
-  d.kinAt = Date.now(); LST_UNDO = {id: d.id, was, kin}; LST = null; touchDeck(d.id); closeSheet(); render();
-  toast(n ? `派生語${nLoc(n)}語を、見出し語のあとに出します` : '保存しました', {label: '元に戻す', act: 'lstUndo'}, 6000);
+  if (LST.kin) delete d.kin; else if (n) d.kin = -1; if (!LST.kin) n = 0;
+  d.kinAt = Date.now(); LST_UNDO = {id: d.id, was, kin}; const now = LST.now; LST = null; touchDeck(d.id); if (!now) closeSheet(); render();
+  if (now && (sheetOpen() || !$('#screen').hidden || route.deck !== d.id)) return;   // gone on to something else while it waited
+  const D = deckById(d.id); n = n && D.words.length - D.cards.length;   // as the page counts: without the words still to be given a meaning
+  toast(n ? `見出し語${nLoc(D.cards.length)}語、派生語${nLoc(n)}語に分けました` : '保存しました', {label: '元に戻す', act: 'lstUndo'}, 6000);
 }
-/* the deck page's card for a list put in before this was there: many of its headwords are derivatives of the one above. × (kin 0): not again. Nor with
-   派生語も出題する off: they would stop coming */
+/* the deck page's card for a list put in before this was there: many of its headwords are derivatives of the one above. × (kin 0): not again.
+   まとめる does it at once (kinAll; 元に戻す in the notice), 中身を見る opens the list first */
 const KIN_N = new Map();
 function kinAsk(d){
-  const x = S.custom[d.id]; if (!x?.cards || x.kin != null || !S.settings.deriv || x.cards.length < 6 || d.gate.size || x.cards.some(c => c.of != null)) return '';
+  const x = S.custom[d.id]; if (!x?.cards || x.kin != null || x.cards.length < 6 || d.gate.size || x.cards.some(c => c.of != null)) return '';
   const k = d.id + '|' + x.upd; if (!KIN_N.has(k)) { KIN_N.clear(); KIN_N.set(k, kinFind(d.words.map(c => ({w: c.w, m: allMeanings(c)}))).filter(h => h >= 0).length); }
-  const n = KIN_N.get(k); return n < 3 || n * 12 < x.cards.length ? '' : `<div class="k-pad dk-kin">${askCard(`派生語が${nLoc(n)}語、見出し語にまざっている`, 'まとめると、見出し語を覚えたあとに出る', [['kinOpen', '見てまとめる']], ['kinNo', 'まとめない'])}</div>`;
+  const n = KIN_N.get(k); return n < 3 || n * 12 < x.cards.length ? '' : `<div class="k-pad dk-kin">${askCard(`派生語${nLoc(n)}語が、見出し語になっている`, `見出し語${nLoc(d.words.length - n)}語の下に分けると、見出し語を覚えたあとに出る`, [['kinAll', '分ける'], ['kinOpen', '中身を見る']], ['kinNo', '分けない'])}</div>`;
 }
 /* 番号で選ぶ: a run of an app's deck by its numbers, on to the same list */
 const rangeDecks = () => BUILTIN.filter(d => !RETIRED.has(d.id) && d.cards[0]?.n && d.cards.at(-1)?.n);
@@ -13006,7 +13040,7 @@ const ADD_ACT = {
     if (k[0] === '=') addOut(k.slice(1));
     else { const r = ADD.rows?.find(x => x.k === k); if (!r) return; const c = r.st === 'on' && deckHas(S.custom[ADD.id], r.c || r); if (c) addOut(c.k); else addPut(r); }
     addDraw(); b.scrollTop = y; if (foc) i.select(); },   // the box stays selected: the next word typed takes its place
-  aiAdd: t => { if (!plusNeed('deck')) aiSheet(t.dataset.id || ''); },
+  aiAdd: t => { IMP_TX = $('#imptext')?.value || IMP_TX; if (!plusNeed('deck')) aiSheet(t.dataset.id || ''); },
   aiClose: () => { lsSet(AI_KEY, ''); ACT.closeSheet(); },
   aiCopy: t => {
     const ok = () => { lsSet(AI_KEY, JSON.stringify({t: Date.now(), id: t.dataset.id})); const b = $('#aicopy'); if (!b) return;
@@ -13028,8 +13062,8 @@ const ADD_ACT = {
   lstPos: t => { const i = +t.dataset.i, r = LST.rows[i]; if (!r) return; if (lstTyped(r)) { r.own = lstS(r); r.mine = true; r.m = ''; } else if (lstDw(r) && !r.dwm) { r.dw = r.dw.map(x => ({...x})); r.dwm = true; } else if (!r.c && !r.dw) r.mine = true;   // typed here, or the dictionary's: kept as they are now, also when its file comes later
     const x = (lstDw(r) ? r.dw : r.own)?.[+t.dataset.s]; if (!x) return; x.p = x.p === t.dataset.p ? '' : t.dataset.p; x.g = !x.p && x.g; lstPut(i); $(`[data-act="lstPos"][data-i="${i}"][data-s="${t.dataset.s}"][data-p="${t.dataset.p}"]`)?.focus({preventScroll: true}); },
   lstKid: t => { if (!LST?.rows[+t.dataset.i]) return; lstMove(+t.dataset.i, t.dataset.v === '=' ? '=' : t.dataset.v ? +t.dataset.v : null); const e = $('#lstb').children[LST.ed]; e?.querySelector('[data-act="lstKid"][aria-pressed="true"]')?.focus({preventScroll: true}); e?.scrollIntoView({block: 'nearest'}); },
-  kinSave: () => kinSave(), kinFix: t => kinSheet(t.dataset.id), kinOpen: () => kinSheet(route.deck),
-  kinNo: () => { const d = S.custom[route.deck]; if (!d) return; d.kin = 0; d.kinAt = Date.now(); touchDeck(d.id); render(); toast('⋯ からいつでもまとめられます'); },
+  kinSave: () => kinSave(), kinFix: t => kinSheet(t.dataset.id), kinOpen: () => kinSheet(route.deck), kinAll: () => kinSheet(route.deck, true),
+  kinNo: () => { const d = S.custom[route.deck]; if (!d) return; d.kin = 0; d.kinAt = Date.now(); touchDeck(d.id); render(); toast('⋯ からいつでも分けられます'); },
   impSample: () => offerFile('単語リストの見本.csv', IMP_SAMPLE),
   lstGo: () => lstGo(), lstUndo: () => lstUndo(),
 };
@@ -14355,11 +14389,11 @@ const ACT = {
   nextDeck: t => { if (locked()) return; const id = t.dataset.id; if (!S.settings.active.includes(id)) setSetting('active', [...S.settings.active, id]);
     clearTimeout(Q?.timer); stopCountdown(); render(); startQuiz({deckIds: [id], extraNew: true}); },
   // 使う / 使っている (the deck page): turning one off says so and can be undone; the records stay either way
-  toggleDeck: t => { const id = t.dataset.id, d = deckById(id), i = S.settings.active.indexOf(id), off = i >= 0, stop = off && d ? quitN(id) : 0; DECK_UNDO = off ? {id, i} : null;
+  toggleDeck: t => { invalidateDecks(); const id = t.dataset.id, d = deckById(id), i = S.settings.active.indexOf(id), off = i >= 0, stop = off && d ? quitN(id) : 0; DECK_UNDO = off ? {id, i} : null;
     setSetting('active', off ? S.settings.active.filter(x => x !== id) : [...S.settings.active, id]); render();
     const wait = !off && S.settings.order !== 'rand' && S.settings.active.some(x => { if (x === id) return false; const P = pools([x]); return P.fresh.length + P.queued.length > 0; });   // 単語帳の順: pickSet finishes those first; dnew only takes turns with the new deck's words
     if (d) off ? toast(`「${deckNick(d)}」を使うのをやめました${stop ? `。${nLoc(stop)}語の復習も止まります` : ''}`, {label: '元に戻す', act: 'undoDeck'}, 5000) : toast(`「${deckNick(d)}」を使います。${wait ? '新しい単語は今の単語帳のあとに出ます。ホームで切りかえられます' : '新しい単語がここからも出ます'}`, null, wait ? 4500 : 2400); },
-  undoDeck: () => { const u = DECK_UNDO; DECK_UNDO = null; $('#toastroot').innerHTML = ''; if (u && deckById(u.id) && !S.settings.active.includes(u.id)) { const a = [...S.settings.active]; a.splice(Math.min(u.i, a.length), 0, u.id); setSetting('active', a); render(); } },
+  undoDeck: () => { invalidateDecks(); const u = DECK_UNDO; DECK_UNDO = null; $('#toastroot').innerHTML = ''; if (u && deckById(u.id) && !S.settings.active.includes(u.id)) { const a = [...S.settings.active]; a.splice(Math.min(u.i, a.length), 0, u.id); setSetting('active', a); render(); } },
   study: () => startQuiz({}),
   // the home lanes: 復習 (reviews, then today's おさらい, then a lighter day's rest) and 新しい単語. From a results screen
   // (Q is kept only there) the next set stays on that set's decks, e.g. a deck studied from its page that isn't in use
@@ -14651,7 +14685,7 @@ const ACT = {
     <button class="btn btn-danger btn-block" data-act="resetGo">リセットする</button><button class="btn btn-ghost btn-block" data-act="backup">バックアップをとる</button><button class="btn btn-ghost btn-block" data-act="closeSheet">やめる</button>`),
   resetGo: () => { const now = Date.now();
     for (const deck of Object.keys(S.prog)) { for (const k of Object.keys(S.prog[deck])) S.prog[deck][k] = {st:0, last:now}; markDirty('prog_'+deck); }
-    S.daily = {}; S.ach = {}; S.dojo = {}; runSet({n: 0, b: 0}); KC_MID = KC_TST = null; KC_LA = {}; for (const k of Object.keys(S.kaiwa || {})) S.kaiwa[k] = {u: now, z: now}; grKeep(null); for (const k of Object.keys(S.gram || {})) S.gram[k] = {u: now, z: now}; markDirty('gram', true); S.settings.upd = now; markDirty('meta', true); markDirty('ach', true); markDirty('dojo', true); markDirty('kaiwa', true); saveNow(); closeSheet(); render(); toast('リセットしました'); },
+    S.daily = {}; S.ach = {}; S.dojo = {}; runSet({n: 0, b: 0}); KC_MID = KC_TST = null; KC_LA = {}; for (const k of Object.keys(S.kaiwa || {})) S.kaiwa[k] = {u: now, z: now}; grKeep(null); for (const k of Object.keys(S.gram || {})) S.gram[k] = {u: now, z: now}; markDirty('gram', true); S.settings.upd = now; markDirty('meta', true); markDirty('ach', true); markDirty('dojo', true); markDirty('kaiwa', true); saveNow(); invalidateDecks(); closeSheet(); render(); toast('リセットしました'); },
 };
 document.addEventListener('click', e => {
   if (Date.now() < TAPHOLD) { if (e.isTrusted) e.preventDefault(); return; }   // nor a switch, a link or a box under a sheet just closed
