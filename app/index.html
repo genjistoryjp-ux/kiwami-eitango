@@ -1727,6 +1727,7 @@ p.ai-err{margin:0;font-size:13.5px;line-height:1.6;color:var(--again-t)}
 .lst-r[aria-checked="false"] .ck .ico{visibility:hidden}
 .lst-i{display:grid;grid-template-columns:minmax(0,1fr) auto;content-visibility:auto;contain-intrinsic-size:auto 58px}
 .lst-i.kid{padding-left:26px} .flat .kid{padding-left:0}
+.lst-r small.lx{margin-top:1px;color:var(--ink-2)} .lst-ex{margin:0;font-size:13.5px;color:var(--muted)} .textarea.ex2{min-height:0;height:auto}
 .lst-i.kid .lst-r{min-height:52px} .lst-b:not(.flat) .kid .lst-r b{font-size:16px}
 .lst-i .lst-m,.lst-x{grid-column:1/-1}
 .lst-i .lst-m{margin:0 0 10px 36px;width:calc(100% - 36px);padding:8px 12px} .lst-i > .lst-r:first-child:last-child{grid-column:1/-1}
@@ -4457,6 +4458,23 @@ function builtinCard(ref){
   return BKEYS.get(ref) || null;
 }
 let deckCache = null, DICT = null;   // DICT: the 辞書's index (dictIndex), made again after a deck changes
+/* 自分の例文: a sentence the learner gave an app's word (in the deck: ex [{m the meaning it is about, '' not known, e, j}] on the reference). It
+   stands in the app's own card in place of the app's sentence, wherever the word is asked or shown: the word is one, whichever deck it comes
+   from. EX_ON: what was there, put back before the decks are read again (e0 on the meaning: the app's sentence). xq: which meaning it is about
+   is not known (q on the sentence), so 「この文での意味」 is not asked with it. In two decks: the one put in last (xu: when a card's sentences last changed) */
+let EX_ON = []; const EX_AT = new Map();   // EX_AT: a word → the deck its latest own sentence is in
+const exSi = (c, q) => Math.max(0, c.s.findIndex(s => s.m === q.m)), exBase = s => 'e0' in s ? s.e0 : s.e;
+/* the cards with own sentences (of one word: ref), the latest first */
+const exCards = ref => Object.values(S.custom).filter(d => d && !d.del && Array.isArray(d.cards)).flatMap(d => d.cards.filter(x => x?.ref && (!ref || x.ref === ref) && Array.isArray(x.ex) && x.ex.length).map(x => [d, x])).sort((a, b) => (b[1].xu || 0) - (a[1].xu || 0));
+function exLay(){
+  for (const [o, e, j] of EX_ON.reverse()) { o.e = e; o.j = j; delete o.e0; delete o.xq; } EX_ON = [];
+  const on = new Set(); EX_AT.clear();
+  for (const [d, x] of exCards()) {
+    const c = builtinCard(x.ref); if (!c) continue; if (!EX_AT.has(x.ref)) EX_AT.set(x.ref, d.id);
+    for (const q of x.ex) { const i = q?.e ? exSi(c, q) : -1, k = x.ref + '#' + i; if (i < 0 || on.has(k)) continue; on.add(k);
+      for (const o of new Set([c.s[i], i ? c.sc?.[i - 1] : c, c.isD ? c.parent.fam.find(f => f.card === c) : null])) if (o) { EX_ON.push([o, o.e, o.j]); if (o === c.s[i]) { o.e0 = o.e; if (q.q || c.s[i].m !== q.m) o.xq = 1; } o.e = q.e; o.j = q.j || ''; } }
+  }
+}
 /* A custom deck mixes its own cards with references {ref:'j2|abandon'} to built-in cards. A referenced word IS the built-in
    card, so its meanings, examples, derivatives, audio and record are shared and nothing is learned twice. A referenced
    derivative is asked like a word of its own (direct); a word still without a meaning (todo) waits until one is typed.
@@ -4492,7 +4510,7 @@ const liveKin = (d, c) => S.settings.deriv ? famCards(d, c) : ownKin(d, c);   //
 const RETIRED = new Set(['toeic']);
 const usesDeck = id => (S.settings.active || []).includes(id) || Object.keys(S.prog[id] || {}).length > 0;
 function decks(){
-  if (deckCache) return deckCache;
+  if (deckCache) return deckCache; exLay();
   const custom = Object.values(S.custom).filter(d => d && !d.del && Array.isArray(d.cards))
     .sort((a,b) => (a.created||0) - (b.created||0)).map(customDeck);
   return deckCache = [...BUILTIN.filter(d => !RETIRED.has(d.id) || usesDeck(d.id)), ...custom];
@@ -9609,7 +9627,8 @@ function cardSheet(c, keep=false, from=null){   // from: opened from that word's
   const F = c.isS ? null : fromOf(c), sib = famChips(c);
   const rows = (F ? famRow('元の単語', famChip(F, F, '例文', F.m)) : '') + etyRows(c) + confHTML(c.w, 'confOpen') + (sib ? famRow('派生語', sib) : '')
     + (isReview(p) && !p.sus ? fRow('次の復習日', p.due <= today ? '今日' : mdLabel(p.due)) : '') + (p?.r ? fRow('出題', `${p.r}回、まちがい ${wrongCount(p)}回`) : '');
-  const refIn = route.tab === 'decks' && S.custom[route.deck]?.cards?.some(x => x.ref === c.deck + '|' + c.k) ? route.deck : null;   // opened from a custom deck that refers to it
+  const ref = c.deck + '|' + c.k, refIn = route.tab === 'decks' && S.custom[route.deck]?.cards?.some(x => x.ref === ref) ? route.deck : null;   // opened from a custom deck that refers to it
+  const exIn = EX_AT.get(ref) || refIn;   // the deck its own sentence is in, else this one
   if (!keep) CARD_FROM = from; CARD_CUR = c;
   openSheet(`<div class="sheet-h">${CARD_FROM ? `<button class="back dback" data-act="confBack" aria-label="${esc(CARD_FROM.w)} にもどる">${I.left}<b lang="en">${esc(CARD_FROM.w)}</b></button><span class="sp"></span>` : `<h3>${esc(deck?.name || '')}</h3>`}<button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
     <div class="fb v2 ent cardview">${entHead(c.w, c, `<div class="qword e-word" lang="en">${esc(c.w)}</div>`, `${c.n ? `No.${c.n}` : ''}${stMark(p, s)}`)}
@@ -9618,6 +9637,7 @@ function cardSheet(c, keep=false, from=null){   // from: opened from that word's
     ${memo ? `<div class="memo">${esc(memo)}</div>` : ''}
     <div class="btn-row">${dictRef(c) ? `<button class="btn btn-ghost" data-act="putOpen" data-ref="${esc(c.deck + '|' + c.k)}">単語帳に入れる</button>` : ''}<button class="btn btn-ghost" data-act="suspend" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">${p?.sus ? '出題に戻す' : '出題しない'}</button>${p?.wk ? `<button class="btn btn-ghost" data-act="unweak" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">苦手から外す</button>` : ''}</div>
     ${deck && !deck.builtin ? `<button class="btn btn-ghost btn-block" data-act="editCard" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">編集</button>` : ''}
+    ${exIn ? `<button class="btn btn-ghost btn-block" data-act="exEdit" data-id="${esc(exIn)}" data-ref="${esc(ref)}">自分の例文を${S.custom[exIn].cards.find(x => x.ref === ref).ex?.length ? '直す' : '入れる'}</button>` : ''}
     ${refIn ? `<button class="btn btn-ghost btn-block unref" data-act="unref" data-id="${esc(refIn)}" data-ref="${esc(c.deck + '|' + c.k)}">「${esc(deckById(refIn)?.name || '')}」から外す<small>学習記録は残ります</small></button>` : ''}
     ${p && p.st ? `<button class="link reset-link" data-act="resetCard" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">この単語の記録をリセット</button>` : ''}
     ${deck && !deck.builtin ? `<button class="link reset-link del-link" data-act="delCard" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">この単語を削除</button>` : ''}`, false, keep);
@@ -10011,8 +10031,8 @@ function ctxParts(c, si){
   if (c.isD) return null;
   const host = c.isS ? c.parent : c, i = c.isS ? c.si : si; let target = host?.s[i];
   const sx = scanCtx(host), own = !!target && sx?.si === i;   // the sentence from your passage, for the meaning chosen there
-  if (own) target = {...target, e: sx.t, j: ''};
-  if (!target?.e) return null;
+  if (own) target = {...target, e: sx.t, j: '', xq: 0};
+  if (!target?.e || target.xq) return null;
   const mark = markWord(target.e, host.w); if (!mark.includes('class="mark"')) return null;
   // one kanji in common and the same part of speech is a near-synonym too, which a sentence can't decide (threat 脅し、脅迫 / 脅威、恐れ; avoid 避ける / 回避する)
   const kanji = m => String(m).replace(/[（(［\[][^）)］\]]*[）)］\]]/g, '').match(/[一-鿿々]/g) || [];
@@ -12263,6 +12283,8 @@ function deckJoin(L, R){
     ids.add(k); ks.add(c.k); cards.push(c);
     if (D === O) { const ck = c.ref || O.id + '|' + c.k, x = O.ctx?.[ck]; if (x && !(ck in ctx)) ctx[ck] = x; }   // 写真の単語帳: its sentence comes along
   }
+  const xs = new Map((O.cards || []).filter(c => c?.ref && c.xu).map(c => [c.ref, c]));   // 自分の例文 put in or taken out later there stays so (xu)
+  if (xs.size) cards.forEach((c, i) => { const o = c.ref && xs.get(c.ref); if (o && o !== c && o.xu > (c.xu || 0)) { const {ex, ...y} = c; cards[i] = {...y, ...(o.ex ? {ex: o.ex} : {}), xu: o.xu}; } });
   const {np: _a, upd: _b, cards: _c, gone: _d, ctx: _e, gu: _f, ...head} = N, d = {...head, cards};
   if ((O.kinAt || 0) > (N.kinAt || 0)) {   // 派生語と品詞を直す was saved on the other device: its places and 品詞 stay
     const by = new Map(O.cards.map(c => [cardId(c), c])), nw = new Map(cards.map(c => [by.get(cardId(c)), c]).filter(([o, c]) => o && cardW(o) !== cardW(c)).map(([o, c]) => [cardW(o), cardW(c)])); d.kinAt = O.kinAt; if (O.kin == null) delete d.kin; else d.kin = O.kin;
@@ -12288,7 +12310,9 @@ function splitCSV(line){
   for (let i = 0; i < line.length; i++) { const ch = line[i];
     if (q) { if (ch === '"' && line[i+1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
     else if (ch === '"') q = true; else if (ch === ',') { out.push(cur); cur = ''; } else cur += ch; }
-  out.push(cur); return out;
+  out.push(cur);
+  for (let i = 1; i < out.length - 1;) if ((i > 1 || /[a-z]/i.test(out[i])) && /(?:^|[^\d.])\d{1,3}(?:,\d{3})*$/.test(out[i]) && ((/[^\d.,\s]/.test(out[i]) ? /^(?:\d{3},)*\d{3}(?![\d,])/ : /^(?:\d{3},)*\d{3}(?![\d,]|$)/).test(out.slice(i + 1).join(',')) || (/^\d{3}(?!\d)/.test(out[i + 1]) && /\S\s+\S+\s+\D?[\d,]+$/.test(out[i])))) out.splice(i, 2, out[i] + ',' + out[i + 1]); else i++;   // It cost 1,000 yen. (not a level and a page: 1,100,)
+  return out;
 }
 /* what a 品詞 cell may say, as the app's own letter: 名詞, 〔名〕, noun, n. → 名 */
 const POS_IN = {名:/^名詞?$|^n(?:oun)?\.?$/i, 動:/^(?:他|自|句)?動詞?$|^v(?:erb|t|i)?\.?$/i, 形:/^形(?:容詞)?$|^adj(?:ective)?\.?$/i, 副:/^副詞?$|^adv(?:erb)?\.?$/i, 前:/^前(?:置詞)?$|^prep(?:osition)?\.?$/i,
@@ -12326,15 +12350,16 @@ function parseImport(text){
     if (!w || !m || !/[a-zａ-ｚ]/i.test(w)) continue;   // no English word: a header row (英単語, 意味)
     m = m.replace(/^\s*[【［\[(（〔]\s*([^】］\])）〕]{1,4})\s*[】］\])）〕]\s*/, (x, q) => posIn(q) && (!p || p === posIn(q)) ? posIn(q) + ':' : x).replace(/\s*[\u2460-\u2473]\s*/g, '／').replace(/^／+/, '');   // 【動】～を捨てる ／ ①…②…
     const s = parseSenseText(m, p); if (!s.length) continue;
+    if (e) { if (e.includes(EXM)) s[0].sure = true; if (s.length > 1) s[0].q = true; const j0 = j; [e, j] = exCut(e, j); if (!j0 && !s[0].sure && !EN_END.test(e) && /^[のでがをはに]/.test(j)) e = j = ''; }   // q: which of the meanings it is about is not said
     s[0].e = e; s[0].j = j;
     out.push({w, s});
   }
   return out;
 }
 /* a reference also keeps the main meaning, so an older version of the app shows it as a plain card. of: its headword (normW), a
-   derivative in this deck; '' a word the learner said is a headword */
-const storeCard = c => ({k:uid('c'), ...(c.ref ? {ref:c.ref, w:c.w, s:c.s.slice(0, 1).map(s => ({p:s.p||'', m:s.m||'', e:'', j:''}))}
-  : {w:c.w, s:c.s.map(s => ({p:s.p||'', m:s.m, e:s.e||'', j:s.j||''}))}), ...(c.of != null ? {of:c.of} : {})});
+   derivative in this deck; '' a word the learner said is a headword. ex: the learner's own sentences (exLay) */
+const storeCard = c => ({k:uid('c'), ...(c.ref ? {ref:c.ref, w:c.w, s:c.s.slice(0, 1).map(s => ({p:s.p||'', m:s.m||'', e:'', j:''})), ...(c.ex?.length ? {ex: c.ex, xu: Date.now()} : {})}
+  : {w:c.w, s:c.s.map(s => ({p:s.p||'', m:s.m, e:s.e||'', j:s.j||'', ...(s.xq ? {xq:1} : {})}))}), ...(c.of != null ? {of:c.of} : {})});
 
 /* ---------- 派生語を見つける ---------- */
 /* A list often has a headword's derivatives right under it (create, creation, creative). kinFind(rows {w, m}) → for each row the place of
@@ -12458,9 +12483,9 @@ function findBuiltin(w){
    (its headword), a 種類 column (見出し語 / 派生語) or a 派生語 column. Such a line starts with KID (of the headword above it), KID_W (the
    same, only by the list's look: analyzeImport checks it) or KID_OF headword KID_END */
 const LIST_COL = [['w', /^(?:英単語|英語|単語|熟語|見出し語?|(?:英単語|単語)[・／\/と]熟語|words?|english|term|vocabulary)$/i], ['p', /^(?:品詞|pos|part of speech)$/i], ['m', /^(?:日本語の?)?(?:意味|訳|和訳|訳語)$|^(?:日本語|meanings?|japanese|definition|translation)$/i],
-  ['e', /^(?:例文|英文|examples?|(?:example )?sentence)$/i], ['j', /^(?:例文|英文)の?(?:日本語)?(?:訳|和訳|意味)$|^example translation$/i],
+  ['e', /^(?:例|例文|用例|使用例|フレーズ|コロケーション|英文|英語例文|examples?|(?:example )?sentences?|phrases?)\s*[\d０-９\u2460-\u2473]*$/i], ['j', /^(?:例文?|用例|使用例|フレーズ|コロケーション|英文)[\d０-９\u2460-\u2473]*の?(?:日本語)?(?:訳|和訳|意味)$|^和文$|^(?:日本語)?和?訳文?[\d０-９\u2460-\u2473]+$|^(?:(?:example|sentence|phrase|japanese)s? ?)+translation$|^translation \d+$/i],
   ['o', /^(?:派生語?の)?(?:元|もと)(?:の?(?:単語|語|見出し語))?$|^派生元(?:の?(?:単語|語))?$|^親(?:の?(?:単語|語))?$|^(?:base|root|parent)(?: word)?$/i], ['t', /^(?:種類|種別|区分|見出し語?[・／\/か]派生語?|type|kind)$/i], ['d', /^(?:派生語?|derivatives?|derived words?)$/i], ['x', /^派生語?の(?:日本語)?(?:意味|訳|和訳)$/]];
-const KID = '\ue000', KID_W = '\ue001', KID_OF = '\ue002', KID_END = '\ue003', NOTE = '\ue004';
+const KID = '\ue000', KID_W = '\ue001', KID_OF = '\ue002', KID_END = '\ue003', NOTE = '\ue004', EXM = '\ue005';   // EXM: after an example from a column headed 例文
 const KID_MARK = /^("?(?:(?:no\.?\s*)?[\d０-９]{1,4}\s*[.．)）:：,，]?\s*)?[\s"・•●○◎◯■□☐✓✔★☆※◆◇▲△▼▽♦*\-–—]*)(?:[→⇒➡►▶└┗├┣↳╰⤷]+|[(（\[［【〔]\s*派(?:生語?)?\s*[)）\]］】〕]|派(?:生語?)?(?=[\s:：.．]))[\s:：.．─━-]*(?:派(?:生語?)?[\s:：.．]+)?(?=(?:[(（\[［【〔]?[名動形副前接熟](?:詞|容詞|置詞|続詞|語)?[)）\]］】〕]?\s*[:：]?\s*)?[(（"]?[a-z])/i, KID_T = /^(?:見出し語?|派生語?|[見派親子])$/;
 /* a file without a heading row whose 品詞 comes after the meaning (create,創り出す,動) or that says 見出し語 / 派生語 in a column: what each column is */
 function colGuess(rows){
@@ -12484,11 +12509,41 @@ function kidSplit(s){
   const a = s.split(KID_SEP).map(leadPos), ja = a.some(x => JA.test(x)); if (a.length < 2 || (!ja && !/[,、\/／;；・]/.test(headWord(s)))) return [s];   // analyse / analyze: one word
   return a.every(p => ja ? JA.test(p) && (wordLine(p)?.w || '').length > 2 : /^[(（]?[a-z][a-z' ~()-]*$/i.test(p.trim()) && p.trim().split(/\s+/).length < 5) ? a : [s];
 }
+/* She creates art, and sells it. in a .csv without its " ": the cells of one sentence (and of its translation, or of a meaning before it) put together again.
+   f: the cells, k: what the columns are */
+const EN_END = /[.?!…]["”’')]*$/, exEn = x => /[a-z\d]/i.test(x) && !JA.test(x);
+/* does the sentence X go on in the next cell Y: In the U.S., many … */
+const exOn = (x, y) => !EN_END.test(x) || /^["“‘']?[a-z]/.test(y) || /\b(?:[A-Z]\.|[a-z]\.[a-z]\.|(?:etc|Mr|Mrs|Ms|Dr|Jr|Inc|Ltd|Co|vs)\.)$/.test(x);
+const isJa = x => JA.test(x) && !/[a-z]{2}/i.test(x);
+function exMerge(f, k){
+  const E = k.indexOf('e'); if (E < 0) return f; f = [...f]; let n = f.length - k.length;
+  if (n < 1) {   // no more cells than columns: the last ones were left out, and the sentence's own commas took their place
+    if (!k[E + 1] || k[E + 1] === 'j') while (f[E] && exEn(f[E]) && f[E + 1] && exEn(f[E + 1]) && (k[E + 1] || EN_END.test(f[E + 1])) && exOn(f[E], f[E + 1])) f.splice(E, 2, f[E] + ', ' + f[E + 1]);
+    return f; }
+  const out = []; let i = 0;
+  for (const c of k) { let x = f[i++] || ''; const same = c === 'e' ? y => /[a-z\d]/i.test(y) && !JA.test(y) : c === 'j' ? y => JA.test(y) : c === 'm' ? isJa : null;
+    if (same?.(x)) while (n && f[i] && same(f[i]) && (c !== 'e' || exOn(x, f[i]))) { x += (c === 'e' ? ', ' : '、') + f[i++]; n--; } out.push(x); }
+  return n ? f : out;
+}
+/* the same for a line without a heading: word, 品詞, meaning, then a sentence that ends in . ? or ! */
+function exLine(s){
+  if (s.includes('\t')) return s; const f = splitCSV(s).map(x => x.trim()), a = f.findIndex((x, i) => i && JA.test(x) && posMany(x) === null), g = f.findIndex((x, i) => i && x && posMany(x) === null);
+  if (g > 1 && f.slice(1, g).includes('') && /[a-z]/i.test(f[0]) && !JA.test(f[0]) && exEn(f[g]) && /^["“‘']?[A-Z]/.test(f[g])) {   // address,,,He addressed the school.: no meaning
+    let b = g + 1; while (f[b] && exEn(f[b])) b++; const e = f.slice(g, b), j = f.slice(b).filter(Boolean); if (EN_END.test(e.at(-1)) && /\S\s+\S/.test(e.join(' ')) && j.every(x => JA.test(x))) return [f[0], f.slice(1, g).find(Boolean) || '', '', e.join(', '), j.join('、')].join('\t'); }
+  if (f.length < 4 || a < 1 || JA.test(f[0])) return s;
+  let m = a + 1; while (isJa(f[m] || '')) m++; let b = m; while (f[b] && !JA.test(f[b])) b++; const e = f.slice(m, b);
+  if (e.length < 2 || !/^[A-Z]|\s/.test(e[0]) || e.slice(0, -1).some((x, i) => !exOn(x, e[i + 1])) || !/[.?!]["”’')]*$/.test(e.at(-1)) || !f.slice(b).every(x => JA.test(x))) return s;
+  return [...f.slice(0, a), f.slice(a, m).join('、'), e.join(', '), ...(b < f.length ? [f.slice(b).join('、')] : [])].join('\t');
+}
+/* a sentence and its translation in one cell (School starts at 10. 10時に学校が始まる。: the translation may start with a number or a name) */
+const exCut = (e, j) => { e = String(e || '').replaceAll(EXM, '').trim(); j = String(j || '').trim(); const y = !j && JA.test(e) && (e.match(/^([^\u3040-\u30ff\u3400-\u9fff]*[a-z][^\u3040-\u30ff\u3400-\u9fff]*[.?!…]["”’')]*)(?:\s*[／\/=＝:：→]\s*|\s+)([a-z\d](?:[a-z\d.,%' ]*[a-z\d%])?[\u3040-\u30ff\u3400-\u9fff].*)$/i) || e.match(/^([^\u3040-\u30ff\u3400-\u9fff]*[a-z][^\u3040-\u30ff\u3400-\u9fff]*?)\s*[／\/→：:]?\s*([（(「『]?[\u3040-\u30ff\u3400-\u9fff].*)$/i)); return y && /\S\s+\S/.test(y[1].trim()) ? [y[1].trim(), y[2].trim().replace(/^[（(]([^（()）]*)[）)]$/, '$1')] : [e, j]; };
 function listLines(text){
   const out = [], rows = []; let col = null, by = false, hk = null;
   text = String(text || '').replace(/\r/g, '').replace(/(^|[,\t])"((?:[^"]|""){1,400})"(?=[,\t\n]|$)/gm, (x, a, q, at, all) => { const z = all[at + x.length] || '\n', t = q.trim(); if (!q.includes('\n')) return x;
     if (!a && z === '\n') return t.replace(/""/g, '"').split(/\s*\n\s*/).reduce((o, l) => { if (o.length && !/[a-z]/i.test(l)) { const p = o.pop(); o.push(p + (/^[^\u3040-\u9fff]*[名動形副前接熟]?$/.test(p) ? ' ' : '／') + l); } else o.push(l); return o; }, []).join('\n'); const y = t.replace(/\s*\n\s*/g, '／'); return a === '\t' || z === '\t' ? a + y.replace(/""/g, '"') : `${a}"${y}"`; });   // a cell of two lines (Alt+Enter); alone on its line, it is the list itself (create / 創り出す under each other: one word)
-  const titles = f => f.map(x => LIST_COL.find(c => c[1].test(x.replace(/[（(].*$/, '').trim()))?.[0] || ''), en = x => /[a-z]/i.test(x) && !JA.test(x), LAB = /^(?:単語|熟語|見出し語?|派生語?)$/, tc = []; let kinds = false;
+  const titles = f => { const k = f.map(x => LIST_COL.find(c => c[1].test(x.replace(/[（(].*$/, '').trim()))?.[0] || '');
+    { const b = f.findIndex((x, i) => k[i] === 'e' && /^(?:英語)?例文|^英文|^examples?|sentence/i.test(x.trim())); k.forEach((x, i) => { if (x === 'e' ? i < b : x === 'j' && !k.includes('m') && !k.slice(0, i).includes('e')) k[i] = ''; }); }   // コロケーション before 例文 is not the example; 訳1 訳2 without 意味 and 例文 are meanings
+    const e = k.indexOf('e'), y = e + 1; if (e > 0 && !k.includes('j') && ((k[y] === 'm' && k.indexOf('m') < e) || (k[y] === 'e' && /[（(]\s*(?:日|和?訳|japanese)/i.test(f[y])))) k[y] = 'j'; return k; }, en = x => /[a-z]/i.test(x) && !JA.test(x), LAB = /^(?:単語|熟語|見出し語?|派生語?)$/, tc = []; let kinds = false;
   for (const l of new Set(text.split('\n'))) { const f = (l.includes('\t') ? l.split('\t') : /[|｜]/.test(l) ? l.replace(/^\s*[|｜]/, '').split(/[|｜]/) : splitCSV(l)).map(x => x.trim()), k = titles(f);   // tc: in how many rows (not headings) each column says 見出し語, 派生語, 熟語 …
     if (!(k.includes('w') && k.includes('m')) && f.some((x, i) => en(x) && !k[i])) { f.forEach((x, i) => { if (LAB.test(x)) tc[i] = (tc[i] || 0) + 1; }); if (/^見出し語?$/.test(f[0])) kinds = true; } }   // cells copied from a table: 派生語 and a tab is its 種類 cell, not a mark before the word
   for (const raw of text.split('\n')) {
@@ -12505,8 +12560,9 @@ function listLines(text){
     if (k.filter(x => x === 'w').length === 2 && k.indexOf('m') === k.lastIndexOf('m')) { const i = f.findIndex(x => /^見出し語?$/.test(x)); if (i >= 0) k[i] = 'o'; }   // 見出し語, 単語, 意味
     if (!f[0] && k.includes('w') && tc[0] > 1) k[0] = 't';   // its 種類 column has no title
     const data = !(k.every(Boolean) && k.includes('w') && JA.test(f[k.indexOf('m')] || '') && new Set(k).size === k.length) && f.some((x, i) => LAB.test(x) && (hk?.[i] === 't' || tc[i] > 1)) && f.some((x, i) => /[a-z]/i.test(x) && !JA.test(x) && (/^[a-z]/.test(x) || (k[i] && k[i] !== 'p')));   // 見出し語, term, 名, 用語: a row of a table with a 種類 column, though its words look like a heading
-    rows.push({s, f, kid, mark, s0, k: data ? null : k.includes('w') && (k.includes('m') || (JA.test(s) && k.some(x => 'tpdo'.includes(x || '-')) && f.every((x, i) => !x || (k[i] && (!rows.length || JA.test(x))) || /^(?:no\.?|番号|#)$/i.test(x)))) ? k : k.includes('d') && k.includes('m') && k.includes('o') ? k.map(x => x === 'd' ? 'w' : x) : null}); hk = rows.at(-1).k || hk;
+    rows.push({s, f, kid, mark, s0, k: data ? null : k.includes('w') && (k.includes('m') || (JA.test(s) && k.some(x => 'tpdoe'.includes(x || '-')) && f.every((x, i) => !x || (k[i] && (!rows.length || JA.test(x))) || /^(?:no\.?|番号|#)$/i.test(x)))) ? k : k.includes('d') && k.includes('m') && k.includes('o') ? k.map(x => x === 'd' ? 'w' : x) : null}); hk = rows.at(-1).k || hk;
   }
+  { let c = null; for (const r of rows) if (r.k) c = r.k; else if (c && !r.s.includes('\t')) r.f = exMerge(r.f, c); }
   const under = i => { const e = rows.findIndex((x, j) => j > i && x.k); return rows.slice(i + 1, e < 0 ? undefined : e).map(x => x.f); };
   rows.forEach((r, i) => { const k = r.k; if (!k || k.includes('m')) return; const R = under(i), p = k.indexOf('p'), t = k.indexOf('t');   // a heading without 意味: only when its rows are so (英単語,品詞 over create,【動】創り出す is not)
     if (R.some(x => x.slice(k.length).some(Boolean) || (p >= 0 && JA.test(x[p] || '') && posMany(x[p]) === null) || ['d', 'o'].some(c => k.includes(c) && JA.test(x[k.indexOf(c)] || '') && !/[a-z]/i.test(x[k.indexOf(c)]))) || (t >= 0 && !R.some(x => KID_T.test(x[t] || '') || /派|deriv/i.test(x[t] || '')))) r.k = null; });
@@ -12530,12 +12586,13 @@ function listLines(text){
       const both = R.filter(x => x[w] && x[d]); by = d < k.indexOf('m') && both.length > 0 && both.filter(x => n[x[w]] > 1).length >= both.length / 2; return; }
     const c = col || g; if (c && f.length < c.length && f.length > 1 && (x => /[a-z]/i.test(x) && !JA.test(x))(f[c.indexOf('w')] || f[c.indexOf('d')] || '') && (JA.test(f[c.indexOf('m')] || '') || !f.some((x, j) => j && !'dto'.includes(c[j] || '-') && JA.test(x) && posMany(x) === null))) f = [...f, ...Array(c.length - f.length).fill('')];
     if (!c || f.length !== c.length) { const l = /^"?(見出し語?|派(?:生語?)?)"?[ \u3000]*([\t,])\s*(?=["(（]?[a-z])/i.exec(s); if (l && /^(?!English|Japanese)[A-Z]/.test(f[1]) && titles(f)[1]) return out.push(NOTE + r.s0); if (l && (l[2] === '\t' || c?.includes('t') || most)) { s = s.slice(l[0].length); kid = l[1][0] === '派' ? KID : ''; } hw = '';   // a row whose cells are not the table's: its mark still counts
-      if (kid === KID) out.push(...kidSplit(s).map(x => KID + x)); else out.push(kid + s); return; }
+      s = exLine(s); if (kid === KID) out.push(...kidSplit(s).map(x => KID + x)); else out.push(kid + s); return; }
     const at = q => { const j = c.indexOf(q); return j < 0 ? '' : f[j]; }; let w = at('w'), o = offJa(at('o')), d = at('d'); const t = at('t'), m = at('m');
     if (up !== null) { if (o) up = o; else o = up; }
     if (d && (!w || by)) { if (w && w !== d) o = w; else kid = w ? '' : KID; w = d; d = ''; }
     if (t) { kid = /派生|^[(（\[［【]?\s*派|^子$|deriv/i.test(t) ? KID : ''; if (kid && tb === '??' && !near(hw, w)) kid = above(w) || KID; } else if (tb !== null && kid !== KID) kid = tb[0] === '?' ? (near(hw, w) ? KID : above(w)) : tb; if (c.includes('o')) kid = o && normW(o) !== normW(w) ? KID_OF + o + KID_END : kid === KID && !o ? KID : ''; if (!kid) { hw = w; hs.unshift(w); hs.length = Math.min(hs.length, 200); }
-    out.push(kid + (m || (at('e') && c.includes('m')) ? [w, at('p'), m, at('e'), at('j')].join('\t').replace(/\t+$/, '') : w));   // no meaning: its 品詞 alone would be read as one
+    const hd = c === col, x0 = at('e'), ex = hd && !/[a-z]/i.test(x0) ? '' : x0, m1 = hd && m && !ex && !s.includes('\t') ? [m, ...[x0, at('j')].filter(x => isJa(x) && !/^[（(]?(?:例文)?(?:なし|無し|ナシ)[）)]?$|。$|^[ー―—\-－–]+$/.test(x))].join('、') : m;   // m1: 捨てる,見捨てる under 意味,例文 (its own comma)
+    out.push(kid + (m1 || (ex && (c.includes('m') || /\S\s+\S/.test(ex))) ? [w, at('p'), m1, ex && hd ? ex + EXM : ex, hd && !ex ? '' : at('j')].join('\t').replace(/\t+$/, '') : w));   // no meaning: its 品詞 alone would be read as one
     const dm = at('x'), ds = d ? d.split(KID_SEP).map(leadPos) : [], ms = ds.length < 2 ? [dm] : dm.split(/\s*(?:<br\s*\/?>|[／\/;；、，,・])\s*/);
     if (d && dm && ms.length === ds.length) ds.forEach((x, j) => { if (/[a-z]/i.test(x)) out.push(KID + (JA.test(x) ? x : [x, '', ms[j]].join('\t'))); });
     else if (d) for (const x of ds.flatMap(x => { const ws = x.split(/\s+/); return !JA.test(x) && ws.length > 1 && ws.every(y => /^[a-z]+$/i.test(y) && kin(w.toLowerCase(), y.toLowerCase())) ? ws : [x]; })) if (/[a-z]/i.test(x)) out.push(KID + x);
@@ -12563,23 +12620,27 @@ function listCols(L){
   return right.length ? out.concat(listCols(right)) : out;
 }
 /* what a pasted text would add, in its order: {c} a built-in card (m: the meaning pasted with it, w: as written), {own} a word with its own
-   meaning (alt: the built-in card of the same word), {nw} a word the app doesn't have; no: the lines not read.
+   meaning (alt: the built-in card of the same word), {nw} a word the app doesn't have; no: the lines not read. ex: the sentences the list has
+   for it ([{m the meaning it is about, '' not said, p, e, j}]).
    h: the entry of its headword, for a word the list says is a derivative (ofw: a headword named that is not in the list) */
+/* an example, not a synonym or the forms of a verb in the cell after the meaning (under a heading 例文: two words are enough) */
+const exLike = (w, x) => { const n = x.e.split(/\s+/).length; const h = w.toLowerCase(); return x.sure ? n > 1 : EN_END.test(x.e) ? n > 2 || (n > 1 && JA.test(x.j || '')) : n > 3 && markWord(x.e, w).includes('class="mark"') && x.e.toLowerCase().split(/[^a-z']+/).filter(y => y && y !== h && !(IRR_REV.get(y) || []).includes(h) && !baseForms(y).includes(h)).length > 1; };   // take - took - taken is no sentence
+const exOwn = (w, s) => s.filter(x => x.e && exLike(w, x)).map(x => ({m: x.q ? '' : x.m, p: x.p, ...(x.q ? {ms: s.map(y => ({p: y.p, m: y.m}))} : {}), e: x.e.slice(0, 400), j: JA.test(x.j || '') ? x.j.slice(0, 300) : ''}));
 function analyzeImport(text, deckId){
   const a = {list: [], found: 0, mastered: 0, own: 0, unknown: [], dup: 0, bad: 0, fixed: [], no: []};
-  const skip = l => { a.bad++; a.no.push(l); if (!mk && !/^[\s→⇒➡・•*\-–—]*(?:[⇔↔=＝≒≠]|[(（\[［【]?\s*(?:反|対|類|同|例|参|関)[^a-z]{0,6}(?=[a-z]))/i.test(l) && /^[^a-z]{0,6}[a-z'-]+(?:\s[a-z'-]+){0,2}\s*(?:\.{2,}|…)?[^a-z.]*$/i.test(l)) top = null; };   // a headword that can't be read: its derivatives are not those of the word before it
+  const skip = l => { l = l.replaceAll(EXM, ''); a.bad++; a.no.push(l); if (!mk && !/^[\s→⇒➡・•*\-–—]*(?:[⇔↔=＝≒≠]|[(（\[［【]?\s*(?:反|対|類|同|例|参|関)[^a-z]{0,6}(?=[a-z]))/i.test(l) && /^[^a-z]{0,6}[a-z'-]+(?:\s[a-z'-]+){0,2}\s*(?:\.{2,}|…)?[^a-z.]*$/i.test(l)) top = null; };   // a headword that can't be read: its derivatives are not those of the word before it
   const seen = new Map(), tgt = deckId && S.custom[deckId], txt = s => s.map(x => (x.p ? x.p + ':' : '') + x.m).join('／');
   if (tgt) for (const x of tgt.cards || []) { if (x.ref) seen.set(x.ref, {}); if (x.w) seen.set('w:' + normW(x.w), {}); }
   /* e: the entry to add, s: its meanings. The same word again with another meaning (state 状態, then state ～を述べる): one word with both */
   const take = (e, s, ...keys) => { const y = keys.map(k => seen.get(k)).find(Boolean); if (!y) { keys.forEach(k => seen.set(k, e)); a.list.push(e);
       if (mk?.[1]) { if (top) { e.h = top; e.wk = mk[1] === KID_W; } } else if (mk) e.ofw = mk[2].trim(); else top = e; return true; }
     if (!mk) top = y.h || y;
-    const cur = y.own ? y.own.s : 'm' in y ? parseSenseText(y.m) : y.nw ? parseSenseText(y.nw.m) : null, add = cur && s.filter(q => !cur.some(o => o.m === q.m || o.m.split(/\s*[\/、,，]\s*/).includes(q.m))); if (!add?.length) { a.dup++; return false; }
-    if (y.own) y.own.s.push(...add); else if (y.nw) y.nw.m = txt([...cur, ...add]); else y.m = txt([...cur, ...add]); return false; };
-  let mk = null, top = null;   // mk: the line's KID mark, top: the headword above it
+    const cur = y.own ? y.own.s : 'm' in y ? parseSenseText(y.m) : y.nw ? parseSenseText(y.nw.m) : null, add = cur && s.filter(q => !cur.some(o => o.m === q.m || o.m.split(/\s*[\/、,，]\s*/).includes(q.m))); if (!add?.length) { a.dup++; const x = e.own ? exOwn(e.own.w, e.own.s) : e.ex; if (x?.length) y.ex = [...(y.ex || []), ...x]; return false; }
+    if (y.own) y.own.s.push(...add); else { if (y.nw) y.nw.m = txt([...cur, ...add]); else y.m = txt([...cur, ...add]); if (e.own) y.ex = [...(y.ex || []), ...exOwn(e.own.w, e.own.s)]; } return false; };
+  let mk = null, top = null, und = null;   // und: the sentence on the line before, mk: the line's KID mark, top: the headword above it
   const L = listLines(text), cellsOf = l => l.includes('\t') ? l.split('\t') : splitCSV(l), pc = L.map(l => cellsOf(l.replace(/^(?:[\ue000\ue001]|\ue002[^\ue003]*\ue003)/, ''))).filter(f => f[1]?.trim() && posMany(f[1]) !== null);
   const posCol = pc.length > 2 && pc.length >= L.length * .5 && (pc.some(f => JA.test(f[2] || '')) || pc.filter(f => (c => c && !ownMean(c, [{m: f[1]}]))(findBuiltin(f[0]))).length > pc.length * .5);   // the second column is the 品詞: 動 alone is no meaning
-  for (const raw of L) {
+  for (const raw of L) { const ab = und; und = null;
     mk = raw.match(/^([\ue000\ue001])|^\ue002([^\ue003]*)\ue003/); const line = mk ? raw.slice(mk[0].length) : raw;
     if (line.startsWith('#')) continue;
     if (line[0] === NOTE) { a.bad++; a.no.push(line.slice(1)); continue; }
@@ -12587,25 +12648,29 @@ function analyzeImport(text, deckId){
     let f = line.includes('\t') ? line.split('\t') : splitCSV(line);
     if (f.length > 1 && !line.includes('\t') && /[a-z]/i.test(f[0]) && JA.test(f[0])) f = [line];   // 「1. abandon - ～を捨てる, 見捨てる」: the comma is in the meaning
     if (posCol && f.length > 1 && f[1].trim() && posMany(f[1]) !== null && f.slice(2).every(x => !x.trim())) f = [f[0]];
+    let ex;   // a word and its example, without a meaning
+    if (f.length > 3 && line.includes('\t') && /[a-z]/i.test(f[0]) && !JA.test(f[0]) && !f[2].trim() && (!f[1].trim() || posMany(f[1]) !== null) && (f[3].includes(EXM) || /[a-z]\S*\s+\S/i.test(f[3]))) { const [e, j] = exCut(f[3], f[4]); ex = exOwn(f[0], [{m: '', p: '', e, j, sure: f[3].includes(EXM)}]); f = [f[0]]; }
     if (f.length >= 2 && f.slice(1).some(x => JA.test(x))) {
       const it = parseImport(line)[0], c = it && findBuiltin(it.w), alt = c && sameWord(c, it.w) && !mixUp(c, it.w, it.s) ? c : null;
       if (c && normW(c.w) === normW(it.w) && JSON.stringify(it.s.map(s => [s.p, s.m])) === JSON.stringify(parseSenseText(senseText(c).replace(/[\t\n]/g, ' '), c.p || '').map(s => [s.p, s.m]))) {   // a built-in word with the app's own meaning (TSVで書き出す): its card
-        if (take({c}, it.s, c.deck + '|' + c.k, 'w:' + normW(c.w))) { a.found++; if (status(prog(c)) === 'master') a.mastered++; }
+        if (take({c, ex: exOwn(it.w, it.s)}, it.s, c.deck + '|' + c.k, 'w:' + normW(c.w))) { a.found++; if (status(prog(c)) === 'master') a.mastered++; }
       } else if (!it) skip(line); else if (take({own: it, alt}, it.s, 'w:' + normW(it.w), ...(alt ? [alt.deck + '|' + alt.k, 'w:' + normW(alt.w)] : []))) a.own++;   // alt: not by a base form (used to is not use)
       continue;
     }
     for (const field of f) {
       if (!field.trim()) continue;
       const x = wordLine(field);
-      if (!x) { if (/[a-z]/i.test(field)) skip(field); continue; }
+      if (!x) { if (/[a-z]/i.test(field)) skip(field); else if (ab && !ab.j && JA.test(field)) ab.j = field.trim().slice(0, 300); continue; }   // its translation, on the line after that
+      if (a.list.length && /^["“]?[A-Z].*\s\S+\s.*[.?!]["”]?$/.test(field.trim().replace(/\s*[（(「『]?[\u3040-\u30ff\u3400-\u9fff].*$/, ''))) {   // a sentence on the line under its word
+        const y = a.list.at(-1), v = y.own?.w || y.c?.w || y.nw?.w || '', [e, j] = exCut(field, ''); if (/^[a-z]/.test(v) && markWord(e, v).includes('class="mark"')) { und = {m: '', p: '', e, j}; y.ex = [...(y.ex || []), und]; continue; } }
       if (/^(?:は\s|[はがもをにのとで]\s*[「『“"])/.test(x.m)) { skip(field); continue; }   // otherwise は「さもなければ」の意味で… : the AI's talk
       let c = findBuiltin(x.w); const ss = parseSenseText(x.m);
       if (c && !sameWord(c, x.w) && (mk && mk[1] !== KID_W || (seen.has(c.deck + '|' + c.k) && (mk || (ss.length && !ownMean(c, ss)))))) c = null;   // limited 限られた after limit: a word of its own, not limit again
       if (c) {
-        if (!take({c, m: x.m, w: x.w}, ss, c.deck + '|' + c.k, 'w:' + normW(c.w))) continue;
+        if (!take({c, m: x.m, w: x.w, ex}, ss, c.deck + '|' + c.k, 'w:' + normW(c.w))) continue;
         a.found++; if (status(prog(c)) === 'master') a.mastered++;
         if (!sameWord(c, x.w)) a.fixed.push(`${x.w}→${c.w}`);
-      } else if (take({nw: x}, ss, 'w:' + normW(x.w))) a.unknown.push(x);
+      } else if (take({nw: x, ex}, ss, 'w:' + normW(x.w))) a.unknown.push(x);
     }
   }
   // a list with meanings: three words or more without one is the AI's talk (Here you are), not a word
@@ -12672,6 +12737,31 @@ function cardForm(deckId, c, w = '', back = false){
       ${c && !c.m ? `<button class="btn btn-ghost" type="button" data-act="delCard" data-deck="${esc(deckId)}" data-k="${esc(c.k)}">この単語を外す</button>` : ''}
     </form>`);
   $(w && !c ? '#cm' : '#cw')?.focus();
+}
+
+/* 自分の例文: the sentence of an app's word in a deck you made, in place of the app's (exLay). One here; a list can give one for each meaning */
+function exForm(id, ref){
+  const c = builtinCard(ref), x = S.custom[id]?.cards.find(y => y.ref === ref); if (!c || !x) return; const own = c.s.map(s => 'e0' in s ? s : null), at = own.findIndex(Boolean), q = own[at] || null, un = q?.xq;   // what is shown now, from whichever deck
+  openSheet(`<div class="sheet-h"><h3><b lang="en">${esc(c.w)}</b> の例文</h3><button class="iconbtn" data-act="exBack" data-ref="${esc(ref)}" aria-label="もどる">${I.left}</button></div>
+    <form id="exform" data-id="${esc(id)}" data-ref="${esc(ref)}" data-at="${at}" style="display:flex;flex-direction:column;gap:12px">
+      <div class="field"><label for="xe">例文</label><textarea class="textarea ex2" id="xe" required rows="2" maxlength="400" lang="en" autocapitalize="sentences" autocorrect="off" spellcheck="false">${esc(q?.e || '')}</textarea></div>
+      <div class="field"><label for="xj">例文の訳</label><textarea class="textarea ex2" id="xj" rows="2" maxlength="300">${esc(q?.j || '')}</textarea></div>
+      ${c.s.length > 1 || un ? `<div class="field"><label for="xm">どの意味の例文か</label><select class="select" id="xm">${un ? '<option value="-1" selected>わからない</option>' : ''}${c.s.map((s, i) => `<option value="${i}"${!un && i === Math.max(0, at) ? ' selected' : ''}>${esc(s.m)}</option>`).join('')}</select></div>` : ''}
+      <button class="btn btn-primary" type="submit">保存</button>
+      ${q ? '<button class="btn btn-ghost" type="submit" value="0" formnovalidate>極の例文にもどす</button>' : ''}
+    </form>`);
+  if (!q) $('#xe')?.focus();
+  $('#xm')?.addEventListener('change', e => { const F = $('#exform'), i = +e.target.value, a = own[+F.dataset.at], b = own[i], E = $('#xe'), J = $('#xj');   // a meaning with a sentence of its own: that one, unless something is typed
+    if (b && b !== a && E.value === (a?.e || '') && J.value === (a?.j || '')) { E.value = b.e; J.value = b.j; F.dataset.at = i; } });
+}
+/* e '': the app's sentence again. i: the meaning chosen (-1 not known), at: the one the sentence in the form was shown with (-1: none) */
+function exPut(id, ref, e, j, i, at){
+  const c = builtinCard(ref), d = S.custom[id], x = d?.cards?.find(y => y.ref === ref); if (!c || !x) return closeSheet();
+  const k = i < 0 ? Math.max(0, at) : i, s = at >= 0 && 'e0' in c.s[at] ? c.s[at] : null, was = s?.e, go = s && e && k !== at && (was === e || s.xq); let t = Date.now(), any = 0;   // go: it moves to another meaning
+  const put = (D, y, f, add) => { const l = (y.ex || []).filter(f); if (!add && !any && l.length === (y.ex || []).length) return; any = 1; if (add) l.unshift(add); if (l.length) y.ex = l; else delete y.ex; y.xu = t++; touchDeck(D.id); };
+  for (const [D, y] of exCards(ref).reverse()) if (y !== x || !e) put(D, y, q => exSi(c, q) !== at || (e && !(go && q.e === was)));   // the oldest first: their order stays
+  if (e) put(d, x, q => exSi(c, q) !== k && !(go && exSi(c, q) === at && q.e === was), {m: c.s[k].m, ...(i < 0 ? {q: 1} : {}), e, j});
+  decks(); render(); cardSheet(c); toast(e ? '保存しました' : c.s.some(s => 'e0' in s) ? `「${c.s[at].m}」を極の例文にもどしました` : '極の例文にもどしました');
 }
 
 /* ---------- 単語を足す ---------- */
@@ -12765,6 +12855,7 @@ const AI_KEY = 'kiwami.ai', AI_ASK = `いっしょに送る写真やファイル
 ・見出し語は、そのまま書く
 ・派生語は、その見出し語のすぐ下の行に、先頭に → をつけて書く。のっている派生語だけを書き、自分で足さない
 ・写真に意味が書いてあれば、それを写す。なければ、大学受験でよく使う意味を書く
+・例文がのっていれば、意味のあとに例文とその訳も写す。例文は " で囲む。のっていない例文は作らない
 ・動詞は原形、名詞は単数形にする
 ・2列のページは、左の列を上から下まで書いてから、右の列を書く
 ・切れていて読めない単語は書かない。つづりのまちがいは直す
@@ -12772,7 +12863,7 @@ const AI_KEY = 'kiwami.ai', AI_ASK = `いっしょに送る写真やファイル
 ・全部を1つのコードブロックに入れる
 
 例
-create,動,〜を創り出す／引き起こす
+create,動,〜を創り出す／引き起こす,"She creates art.",彼女は芸術を作る。
 →creation,名,創造
 address,名,住所／動:〜に演説する
 look forward to,熟,〜を楽しみに待つ`;
@@ -12799,12 +12890,12 @@ function aiGot(t, id){
   if (t.includes(AI_ASK.slice(0, 24)) && analyzeImport(t).list.length < 8) return err('まだお願いの文がコピーされたままです。AI の返事をコピーしてから、もう一度押してください。');
   if (!listSheet(t, id, true)) err('英単語が見つかりませんでした。AI の返事を全部コピーできているか、確かめてください。');
 }
-const IMP_SAMPLE = '\ufeff種類,英単語,品詞,意味\r\n見出し語,create,動,創り出す\r\n派生語,creation,名,創造\r\n派生語,creative,形,創造的な\r\n見出し語,address,名,住所／動:～に演説する\r\n見出し語,look forward to,熟,～を楽しみに待つ\r\n';
+const IMP_SAMPLE = '\ufeff種類,英単語,品詞,意味,例文,例文の訳\r\n見出し語,create,動,創り出す,"She creates small toys, and sells them.",彼女は小さなおもちゃを作って売っている。\r\n派生語,creation,名,創造,The creation of the park took three years.,その公園を作るのに3年かかった。\r\n派生語,creative,形,創造的な,,\r\n見出し語,address,名,住所／動:～に演説する,,\r\n見出し語,look forward to,熟,～を楽しみに待つ,I look forward to the trip.,旅行を楽しみにしている。\r\n';
 function importSheet(id){
   openSheet(`<div class="sheet-h"><h3>リストを貼る</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
     <div class="imp-how" id="imphow"><p>1行に1語。品詞と意味は、なくてもいい</p>
-      <dl><dt>見出し語</dt><dd><code>create,動,創り出す</code>そのまま書く</dd><dt>派生語</dt><dd><code>→creation,名,創造</code>見出し語のすぐ下に、頭に → をつける</dd></dl>
-      <p>表なら「種類」の列に、見出し語か派生語と書いてもいい。どちらもなければ、つづりで分ける</p></div>
+      <dl><dt>見出し語</dt><dd><code>create,動,創り出す</code>そのまま書く</dd><dt>派生語</dt><dd><code>→creation,名,創造</code>見出し語のすぐ下に、頭に → をつける</dd><dt>例文</dt><dd><code>create,動,創り出す,She creates art.,彼女は芸術を作る。</code>意味のあとに、例文と訳を続ける</dd></dl>
+      <p>表なら「種類」「例文」「例文の訳」の列を足す。種類は、見出し語か派生語と書く。なければ、つづりで分ける</p></div>
     <div class="field"><label for="imptext">リスト</label><textarea class="textarea" id="imptext" placeholder="create,動,創り出す&#10;→creation,名,創造&#10;→creative,形,創造的な" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="imphow"></textarea></div>
     <div class="field"><label for="impfile">ファイルを選ぶ（.txt .csv .tsv）</label><input type="file" id="impfile" accept=".txt,.tsv,.csv,text/plain,text/csv" class="input"></div>
     <div class="imp-ex"><button class="link" data-act="impSample">見本のファイルを保存する</button><button class="link" data-act="aiAdd" data-id="${esc(id || '')}">AI に書き分けてもらう</button></div>
@@ -12812,9 +12903,36 @@ function importSheet(id){
   if (IMP_TX) { $('#imptext').value = IMP_TX; IMP_TX = ''; }
 }
 let IMP_TX = '';   // what was in the box when AI に書き分けてもらう was pressed
+/* the meaning of S (a card's) that a sentence given with the meaning q.m is about; -1: not known */
+function exAt(S, q){
+  if (!q.m) return -1;
+  const P = i => !q.p || !S[i].p || S[i].p === q.p, all = S.map((_, i) => i), one = f => { const a = all.filter(f); return a.length === 1 ? a[0] : -1; };
+  for (const f of [i => S[i].m === q.m && P(i), i => S[i].m === q.m, i => P(i) && sharesPiece(S[i].m, q.m), i => P(i) && alike(S[i].m, q.m)]) { const i = one(f), L = i < 0 || S[i].m === q.m ? [] : mPieces(q.m);
+    if (i >= 0) return L.length > 1 && L.some(t => !alike(S[i].m, t) && S.some(s => alike(s.m, t))) ? -1 : i; }   // 状態、述べる: a part of it is another meaning
+  return -1;
+}
+/* the list's sentences as an app's word keeps them (the app's own are left out), and in the meanings of a word of your own */
+/* → [the meaning of S it is shown with, is that sure]. ms: the meanings its line has, when they are more than one. Not sure: the form of the word
+   in the sentence tells a verb from the rest (He addressed …, the address), and 「この文での意味」 leaves it alone */
+function exPick(S, q, w){
+  const L = q.ms || [q], a = L.map(x => exAt(S, x)), on = [...new Set(a.filter(i => i >= 0))]; if (on.length === 1 && a.every(i => i >= 0)) return [on[0], true];
+  const all = S.map((_, i) => i), of = on.length ? on : (l => l.length ? l : all)(all.filter(i => L.some(x => x.p && x.p === S[i].p))); if (of.length < 2) return [of[0] ?? 0, false];
+  const [, b = '', f = ''] = markWord(q.e, w).match(/^([^]*?)<span class="mark">([^<]*)/) || [], h = f.toLowerCase(), noun = /(?:^|\s)(?:an?|the|my|your|his|her|our|their|its|this|that|these|those|some|any|no|of|in|at|on|for|with)\s*$/i.test(b),
+    verb = !noun && ((h !== w.toLowerCase() && /(?:ed|ing)$/.test(h)) || /(?:^|\s)(?:to|i|you|we|they|he|she|it|will|would|can|could|should|must|may|might|cannot|do|does|did|\w+n't|let's|please)\s*$/i.test(b));
+  return [of.find(i => verb ? S[i].p?.[0] === '動' : noun ? S[i].p?.[0] !== '動' : true) ?? of[0], false];
+}
+const exFor = (c, ex) => { const by = new Map(); for (const q of ex || []) { if (c.s.some(s => exBase(s) === q.e)) continue; const [i, ok] = exPick(c.s, q, c.w); if (!by.has(i) || (by.get(i).q && ok)) by.set(i, {m: c.s[i].m, ...(ok ? {} : {q: 1}), e: q.e, j: q.j || ''}); } return [...by.values()]; };
+const exWith = (s, ex, w) => { const S = s.map(x => ({...x})), on = new Set(); for (const q of ex || []) { const [i, ok] = exPick(S, q, w); if (!S[i] || on.has(i)) continue; on.add(i); if (ok || S.length < 2) delete S[i].xq; else S[i].xq = 1; S[i].e = q.e; S[i].j = q.j || (S[i].e === s[i].e ? s[i].j : '') || ''; } return S; };
+/* a word that is in the deck already, with the list's sentences; null: it has them */
+function exInto(x, ex){
+  if (!ex?.length) return null; const c = x.ref && builtinCard(x.ref);
+  if (c) { const was = Array.isArray(x.ex) ? x.ex : [], a = exFor(c, ex).map(q => { const o = q.q && was.find(o => o.e === q.e); return o ? {...o, j: q.j || o.j} : q; }).filter(q => !was.some(o => exSi(c, o) === exSi(c, q) && o.e === q.e && (!q.j || o.j === q.j))); return a.length ? {...x, xu: Date.now(), ex: [...was.filter(o => !a.some(q => exSi(c, q) === exSi(c, o))), ...a]} : null; }
+  const s0 = customSenses(x); if (!s0.length) return null; const s = exWith(s0, ex, x.w); if (s.every((q, i) => q.e === (s0[i].e || '') && q.j === (s0[i].j || ''))) return null;
+  const {m: _m, p: _p, e: _e, j: _j, ...y} = x; return {...y, s: s.map(q => ({p: q.p || '', m: q.m, e: q.e || '', j: q.j || '', ...(q.xq ? {xq: 1} : {})}))};
+}
 /* the words read from a list, before they go in. LST: {id: the deck ('' a new one), ai: from the AI, app: a word the app has comes with the
    app's meanings (else with the pasted ones), rows: [{w, c: the app's card, own: senses pasted, dw: DW's senses, off: left out, had: in the
-   deck already, m: a meaning typed here, mine: its 品詞 changed (its own meanings from then on), dwm: the same for DW's senses, kid: a derivative
+   deck already (x: its card there, hx: the list has a sentence for it that the deck hasn't), ex: the list's sentences, m: a meaning typed here, mine: its 品詞 changed (its own meanings from then on), dwm: the same for DW's senses, kid: a derivative
    of the nearest headword above it, auto: found by its spelling (kinFind), no: made a headword here}],
    kin: derivatives come after their headword (else every word is a headword), ed: the row whose 品詞 and place are being changed, no: the lines
    not read, h: the title after the number, name: the new deck's, fix: the deck whose own words these are (派生語と品詞を直す: kinSheet)} */
@@ -12823,7 +12941,7 @@ const lstC = r => r.c && (LST.app || !r.own) ? r.c : null;
 const lstDw = r => r.dw && !r.mine && !LST.fix && (LST.app || !r.own);
 const lstTyped = r => !r.c && !r.own && !!r.m?.trim();   // typed here: before the dictionary's
 const lstS = r => lstC(r) ? null : lstTyped(r) ? parseSenseText(r.m) : lstDw(r) ? r.dw : r.own || null;
-const lstOn = () => LST.rows.filter(r => !r.off && !r.had);
+const lstOn = () => LST.rows.filter(r => !r.off && !r.had), lstHx = () => LST.rows.filter(r => !r.off && r.hx);
 const lstDk = r => r.ofw && S.custom[LST.id]?.cards.some(x => cardW(x) === r.ofw) ? r.ofw : '', lstOut = r => r.kid ? '' : lstDk(r);   // its headword is not in the list but in the deck
 const lstTop = i => { while (i >= 0 && LST.rows[i].kid) i--; return LST.rows[i] || null; };   // the headword a derivative stands under
 /* each headword followed by its derivatives (h: the row of the headword, from the list's marks or kinFind) */
@@ -12838,6 +12956,7 @@ function listSheet(text, id, ai, name){   // name: the file's, for a new deck
   const a = analyzeImport(text, null); if (!a.list.length) return false;
   const rows = a.list.map(e => e.c && e.m && mixUp(e.c, e.w, parseSenseText(e.m)) ? {w: e.w, c: null, own: parseSenseText(e.m)} : e.c ? {w: e.c.w, c: e.c, own: e.m && sameWord(e.c, e.w) ? parseSenseText(e.m) : null}
     : e.own ? {w: e.own.w, c: e.alt, own: e.own.s} : {w: e.nw.w, c: null, own: e.nw.m ? parseSenseText(e.nw.m) : null});
+  a.list.forEach((e, i) => { const x = [...(e.own ? exOwn(e.own.w, e.own.s) : []), ...(e.ex || [])]; if (x.length) rows[i].ex = x; });
   if (a.list.some(e => e.h || e.ofw)) { const at = new Map(a.list.map((e, i) => [e, rows[i]])); a.list.forEach((e, i) => { if (e.h) rows[i].h = at.get(e.h); else if (e.ofw) rows[i].ofw = normW(e.ofw); }); }   // the list says it
   else kinAuto(rows, r => r.own ? r.own.map(x => x.m).join() : r.c ? allMeanings(r.c) : '');
   listOpen(kinRows(rows), id, {ai, no: a.no, name}); return true;
@@ -12853,18 +12972,22 @@ function listOpen(rows, id, {ai = false, no = [], h = 'を読み取りました'
   dwLoad(rows.filter(r => !r.c).map(r => normW(r.w)[0]), ok => { if (ok && LST?.rows === rows && $('#lstb')) { dw(); lstSw(); lstRows(true); } });
 }
 /* the words the chosen deck has already */
-function lstHad(){ const d = !LST.fix && LST.id && S.custom[LST.id], k = new Set(d ? d.cards.flatMap(x => [x.ref || '', normW(x.w)]) : []); for (const r of LST.rows) r.had = !!d && (k.has(normW(r.c?.w || r.w)) || !!(r.c && dictRef(r.c) && k.has(dictRef(r.c)))); }
+function lstHad(){
+  const d = !LST.fix && LST.id && S.custom[LST.id], at = new Map(); if (d) for (const x of d.cards) for (const k of [x.ref, normW(x.w)]) if (k && !at.has(k)) at.set(k, x);
+  for (const r of LST.rows) { r.x = (r.c && at.get(dictRef(r.c))) || at.get(normW(r.c?.w || r.w)) || null; r.had = !!r.x; r.hx = r.had && !!exInto(r.x, r.ex); }
+}
 const lstSw = () => { const b = $('#lstsw'); if (b) b.hidden = !!LST.fix || !LST.rows.some(r => r.own && (r.c || r.dw)); };
 /* the switch of the derivatives: how many of each there are; hidden when there are none */
 function lstKin(){ const b = $('#lstkin'), n = LST.rows.filter(r => r.kid || (!r.no && lstOut(r))).length; if (!b) return; b.hidden = !n; b.setAttribute('aria-checked', LST.kin); $('#lstb').classList.toggle('flat', !LST.kin);
   b.querySelector('small').textContent = LST.kin ? `見出し語${nLoc(LST.rows.length - n)}語、派生語${nLoc(n)}語` : 'いまは、全部を見出し語として出す'; }
 function listDraw(){
-  const own = decks().filter(d => !d.builtin), n = LST.rows.length, sw = (id, act, on, t, s) => `<button class="lst-sw" id="${id}" role="switch" aria-checked="${on}" data-act="${act}"><span>${t}<small>${s}</small></span><span class="k-sw" aria-hidden="true"></span></button>`;
-  openSheet(`<div class="lst"><div class="sheet-h"><h3>${LST.fix ? '派生語と品詞を直す' : `<span class="num">${nLoc(n)}</span>語${LST.h}`}</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
+  const own = decks().filter(d => !d.builtin), ex = LST.rows.filter(r => r.ex).length, sw = (id, act, on, t, s) => `<button class="lst-sw" id="${id}" role="switch" aria-checked="${on}" data-act="${act}"><span>${t}<small>${s}</small></span><span class="k-sw" aria-hidden="true"></span></button>`;
+  openSheet(`<div class="lst"><div class="sheet-h"><h3>${LST.fix ? '派生語と品詞を直す' : `<span class="num">${nLoc(LST.rows.length)}</span>語${LST.h}`}</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
+    ${ex ? `<p class="lst-ex">例文つき <span class="num">${nLoc(ex)}</span>語</p>` : ''}
     ${LST.no.length ? `<details class="lst-no"><summary>読めなかった行が<span class="num">${LST.no.length}</span>つあります</summary><p>${LST.no.slice(0, 30).map(esc).join('<br>')}</p></details>` : ''}
     ${LST.fix ? '' : `<div class="lst-to">${own.length ? `<div class="field"><label for="lstid">入れる単語帳</label><select class="select" id="lstid"><option value="">新しくつくる</option>${own.map(d => `<option value="${esc(d.id)}"${d.id === LST.id ? ' selected' : ''}>${esc(d.name)}</option>`).join('')}</select></div>` : ''}
       <div class="field" id="lstnw"${LST.id ? ' hidden' : ''}><label for="lstname">新しい単語帳の名前</label><input class="input" id="lstname" maxlength="40" value="${esc(LST.name)}" enterkeyhint="done"></div></div>`}
-    ${sw('lstsw', 'lstApp', LST.app, '極にある単語は、極の意味と例文を使う', 'オフにすると、貼った意味で出る')}${sw('lstkin', 'lstKin', LST.kin, '派生語は、見出し語を覚えたあとに出す', '')}
+    ${sw('lstsw', 'lstApp', LST.app, ex ? '極にある単語は、極の意味を使う' : '極にある単語は、極の意味と例文を使う', ex ? 'オフにすると、意味も貼ったものになる' : 'オフにすると、貼った意味で出る')}${sw('lstkin', 'lstKin', LST.kin, '派生語は、見出し語を覚えたあとに出す', '')}
     <div class="lst-b" id="lstb"></div><div class="lst-foot"><button class="btn btn-primary btn-block" data-act="${LST.fix ? 'kinSave' : 'lstGo'}" id="lstgo"></button></div></div>`);
   lstSw(); lstRows();
 }
@@ -12873,11 +12996,11 @@ const posMean = s => s.map((x, i) => (i ? ' ／ ' : '') + (x.p && x.p !== s[i - 
 const lstMore = (r, i) => !r.had && ((!lstC(r) && lstS(r)?.length) || (LST.kin && (i > 0 || lstOut(r) || lstHeads(r, i).length))) ? `<button class="lst-e" data-act="lstEd" data-i="${i}" aria-expanded="${LST.ed === i}" aria-label="${esc(r.w)}の品詞と派生語を直す">${K_ICO.more}</button>` : '';   // where there is something to change
 function lstRow(r, i){
   const c = lstC(r), s = c ? c.s : lstTyped(r) || lstDw(r) || r.own?.length ? lstS(r) : null, typed = lstTyped(r), m = s && (!typed || r.own) ? posMean(s) : '';
-  const tag = LST.fix ? '' : r.had ? '入っている' : c ? (status(prog(c)) === 'master' ? '覚えた' : '') : s && !typed && !r.mine && !lstDw(r) ? (LST.ai ? 'AI の意味' : '貼った意味') : '';
-  const body = `<span class="t"><b lang="en">${esc(r.w)}</b>${m ? `<small>${m}</small>` : ''}</span>${tag ? `<span class="ad-tag">${tag}</span>` : ''}`, on = LST.ed === i;
+  const tag = LST.fix ? '' : r.hx ? '例文だけ入れる' : r.had ? '入っている' : c ? (status(prog(c)) === 'master' ? '覚えた' : '') : s && !typed && !r.mine && !lstDw(r) ? (LST.ai ? 'AI の意味' : '貼った意味') : '';
+  const body = `<span class="t"><b lang="en">${esc(r.w)}</b>${m ? `<small>${m}</small>` : ''}${r.ex && (!r.had || r.hx) ? `<small class="lx" lang="en">${esc(r.ex[0].e)}</small>` : ''}</span>${tag ? `<span class="ad-tag">${tag}</span>` : ''}`, on = LST.ed === i;
   const ed = lstMore(r, i), can = !!ed;
   return `<div class="lst-i${r.kid ? ' kid' : ''}${on ? ' ed' : ''}">${LST.fix ? `<button class="lst-r"${can ? ` data-act="lstEd" data-i="${i}" tabindex="-1"` : ' disabled'}>${body}</button>`
-    : `<button class="lst-r" role="checkbox" aria-checked="${!r.off && !r.had}" data-act="lstTap" data-i="${i}"${r.had ? ' disabled' : ''}><span class="ck" aria-hidden="true">${I.check}</span>${body}</button>`}${ed}${m || r.had ? '' : `<input class="input lst-m" data-i="${i}" value="${esc(r.m || '')}" placeholder="意味（あとで入れてもいい）" aria-label="${esc(r.w)}の意味" enterkeyhint="next">`}${on && can ? lstEdit(r, i, c, s) : ''}</div>`;
+    : `<button class="lst-r" role="checkbox" aria-checked="${!r.off && (!r.had || r.hx)}" data-act="lstTap" data-i="${i}"${r.had && !r.hx ? ' disabled' : ''}><span class="ck" aria-hidden="true">${I.check}</span>${body}</button>`}${ed}${m || r.had ? '' : `<input class="input lst-m" data-i="${i}" value="${esc(r.m || '')}" placeholder="意味（あとで入れてもいい）" aria-label="${esc(r.w)}の意味" enterkeyhint="next">`}${on && can ? lstEdit(r, i, c, s) : ''}</div>`;
 }
 /* under a row: the 品詞 of each of its own meanings (the app's words have the app's), and 見出し語 or the derivative of the headword above it,
    or of the one before or after that whose spelling it shares */
@@ -12909,7 +13032,7 @@ function lstRows(late){   // late: the dictionary's meanings have come; the box 
   else { const at = foc && b.contains(foc) && foc.dataset, y = b.scrollTop; b.innerHTML = H.join(''); if (at) { b.scrollTop = y; b.querySelector(`[data-act="${at.act}"]` + ['i', 's', 'p', 'v'].filter(k => k in at).map(k => `[data-${k}="${at[k]}"]`).join(''))?.focus({preventScroll: true}); } }
   lstKin(); lstN();
 }
-function lstN(){ const g = $('#lstgo'); if (!g) return; if (LST.fix) { g.textContent = '保存する'; return; } const n = lstOn().length; g.disabled = !n; g.textContent = n ? `${nLoc(n)}語を入れる` : LST.rows.every(r => r.had) ? '全部もう入っています' : '入れる単語を選んでください'; }
+function lstN(){ const g = $('#lstgo'); if (!g) return; if (LST.fix) { g.textContent = '保存する'; return; } const n = lstOn().length, x = lstHx().length; g.disabled = !n && !x; g.textContent = n ? `${nLoc(n)}語${x ? `と、例文${nLoc(x)}語分` : ''}を入れる` : x ? `例文を${nLoc(x)}語に入れる` : LST.rows.every(r => r.had && !r.hx) ? '全部もう入っています' : '入れる単語を選んでください'; }
 /* what a row's card says of its headword: of (normW); '' its spelling looks like a derivative but it is not to be one; null: nothing. A
    derivative whose headword is left out is a headword; one whose headword is itself a derivative in the deck goes under that one's */
 const cardW = x => normW((x.ref && builtinCard(x.ref)?.w) || x.w);
@@ -12922,20 +13045,24 @@ function lstOf(r, i){
 /* a deck whose words are all headwords (kin -1) gets derivatives after all: the ones it kept stay headwords */
 const kinOn = d => { if (d.kin !== -1) return; d.cards.forEach(x => { if (x.of) x.of = ''; }); delete d.kin; d.kinAt = Date.now(); };
 function lstGo(){
-  const on = lstOn(), made = !LST.id, at = new Map(LST.rows.map((r, i) => [r, i])); if (!on.length) return;
+  const on = lstOn(), hx = lstHx(), made = !LST.id, at = new Map(LST.rows.map((r, i) => [r, i])); if (!on.length && !hx.length) return;
   const kids = LST.rows.some(r => r.kid || (!r.no && lstOut(r))), D = S.custom[LST.id], flat = !LST.kin && kids && !(D && D.kin !== -1 && D.cards.some(c => c.of));   // the switch off: the whole deck's words are headwords (of is kept), or, where it has derivatives already, only these
-  const cards = on.map(r => { const c = lstC(r), ref = c && dictRef(c), of = (r.kid || lstOut(r)) && !LST.kin && !flat ? '' : lstOf(r, at.get(r)); return storeCard({...(ref ? {ref, w: c.w, s: [{p: c.p, m: c.m}]} : {w: r.w, s: (c ? c.s : lstS(r)) || [{p: '', m: '', e: '', j: ''}]}), of}); });
+  const cards = on.map(r => { const c = lstC(r), ref = c && dictRef(c), of = (r.kid || lstOut(r)) && !LST.kin && !flat ? '' : lstOf(r, at.get(r)); return storeCard({...(ref ? {ref, w: c.w, s: [{p: c.p, m: c.m}], ex: exFor(c, r.ex)} : {w: r.w, s: exWith((c ? c.s : lstS(r)) || [{p: '', m: '', e: '', j: ''}], r.ex, r.w)}), of}); });
   const id = LST.id || createDeck(LST.name.trim().slice(0, 40) || '新しい単語帳', []), d = S.custom[id];
-  LST_UNDO = {id, made, ks: new Set(cards.map(c => c.k)), was: clone(d.cards), kin: d.kin};
-  if (flat) { if (d.kin !== -1) d.kinAt = Date.now(); d.kin = -1; } else if (kids && LST.kin) kinOn(d); d.cards.push(...cards); touchDeck(id); lsSet(AI_KEY, ''); IMP_TX = ''; LST = null; closeSheet(); ACT.openDeck({dataset: {id}});
+  const up = new Map(); for (const r of hx) { const x = exInto(up.get(r.x.k) || r.x, r.ex); if (x) up.set(x.k, x); }
+  LST_UNDO = {id, made, ks: new Set(cards.map(c => c.k)), was: clone(d.cards), kin: d.kin, ex: new Set(up.keys())}; d.cards = d.cards.map(x => up.get(x.k) || x);
+  if (!on.length) ; else if (flat) { if (d.kin !== -1) d.kinAt = Date.now(); d.kin = -1; } else if (kids && LST.kin) kinOn(d); d.cards.push(...cards); touchDeck(id); lsSet(AI_KEY, ''); IMP_TX = ''; LST = null; closeSheet(); ACT.openDeck({dataset: {id}});
   const later = cards.filter(c => !c.ref && !c.s[0].m).length, nk = d.kin === -1 ? 0 : cards.filter(c => c.of).length;
-  toast(`${nk ? `見出し語${nLoc(cards.length - nk)}語と派生語${nLoc(nk)}` : nLoc(cards.length)}語を入れました${later ? `。意味がまだの単語は${later}語` : ''}`, {label: '元に戻す', act: 'lstUndo'}, 6000);
+  const ne = up.size + cards.filter((c, i) => on[i].ex && (!c.ref || c.ex)).length;
+  toast(!on.length ? `例文を${nLoc(ne)}語に入れました` : `${nk ? `見出し語${nLoc(cards.length - nk)}語と派生語${nLoc(nk)}` : nLoc(cards.length)}語を入れました${ne ? `。自分の例文は${nLoc(ne)}語` : ''}${later ? `。意味がまだの単語は${later}語` : ''}`, {label: '元に戻す', act: 'lstUndo'}, 6000);
 }
 function lstUndo(){
   const u = LST_UNDO, d = u && S.custom[u.id]; LST_UNDO = null; $('#toastroot').innerHTML = ''; if (!d?.cards) return;
   const was = new Map(u.was.map(c => [c.k, c])); if (d.kin !== u.kin) d.kinAt = Date.now(); if (u.kin == null) delete d.kin; else d.kin = u.kin;
   if (!u.ks) { d.cards = d.cards.map(c => was.get(c.k) || c); d.kinAt = Date.now(); touchDeck(u.id); render(); return toast('元に戻しました'); }   // 派生語と品詞を直す
-  d.cards = d.cards.filter(c => !u.ks.has(c.k)); if (u.kin === -1) d.cards.forEach(c => { const o = was.get(c.k); if (o?.of) c.of = o.of; });
+  let t = Date.now(); d.cards = d.cards.filter(c => !u.ks.has(c.k)).map(c => u.ex.has(c.k) && was.has(c.k) ? {...was.get(c.k), xu: t} : c);
+  for (const k of u.ex || []) { const o = was.get(k); if (o?.ref) for (const [D, y] of exCards(o.ref).reverse()) if (D !== d && (y.xu || 0) > (o.xu || 0)) { y.xu = ++t; touchDeck(D.id); } }   // the sentence of another deck that was shown before it, again
+  if (u.kin === -1) d.cards.forEach(c => { const o = was.get(c.k); if (o?.of) c.of = o.of; });
   if (u.made && !d.cards.length) {   // the deck made for it goes too
     S.custom[u.id] = {id: u.id, del: true, upd: Date.now(), cards: []}; delete S.prog[u.id]; markDirty('prog_' + u.id); setSetting('active', S.settings.active.filter(x => x !== u.id)); if (route.deck === u.id) route.deck = null; }
   touchDeck(u.id); render(); toast('元に戻しました');
@@ -13007,7 +13134,7 @@ function putQuick(){
   const id = putTo() || (plusLocked() ? dictDeckFirst().id : createDeck(PUT_NAME, []));
   const d = S.custom[id], ref = dictRef(c), on = d.cards.some(x => x.ref === ref);
   if (!on && deckHas(d, c)) { putMark(); return toast(`${d.name}にはもう入っている`, plusLocked() ? null : {label: '変える', act: 'putEdit'}, 4000); }   // a card of your own with this spelling
-  if (on) { d.cards = d.cards.filter(x => x.ref !== ref); touchDeck(id); } else { dictPutCard(c, id); lsSet(PUT_KEY, id); }
+  if (on) { PUT_OFF = {id, card: d.cards.find(x => x.ref === ref)}; d.cards = d.cards.filter(x => x.ref !== ref); touchDeck(id); } else { dictPutCard(c, id); lsSet(PUT_KEY, id); }
   haptic(true); putMark(); toast(`${d.name}${on ? 'から外した' : 'に入れた'}`, on || plusLocked() ? null : {label: '変える', act: 'putEdit'}, on ? 1800 : 4000);
 }
 function putSheet(){
@@ -13021,7 +13148,7 @@ function putSheet(){
 function putTap(id){
   const {c} = PUT, ref = dictRef(c); if (!id) id = dictDeckFirst().id;
   const d = S.custom[id]; if (!d?.cards || !ref) return;
-  if (d.cards.some(x => x.ref === ref)) { d.cards = d.cards.filter(x => x.ref !== ref); touchDeck(id); srSay(`${d.name}から外しました`); }
+  if (d.cards.some(x => x.ref === ref)) { PUT_OFF = {id, card: d.cards.find(x => x.ref === ref)}; d.cards = d.cards.filter(x => x.ref !== ref); touchDeck(id); srSay(`${d.name}から外しました`); }
   else { if (id !== dictDeckId() && plusNeed('deck')) return; dictPutCard(c, id); lsSet(PUT_KEY, id); srSay(`${d.name}に入れました`); }
   if (PUT.fb) putMark();
   addLater(); putSheet();
@@ -13064,6 +13191,7 @@ const ADD_ACT = {
   lstKid: t => { if (!LST?.rows[+t.dataset.i]) return; lstMove(+t.dataset.i, t.dataset.v === '=' ? '=' : t.dataset.v ? +t.dataset.v : null); const e = $('#lstb').children[LST.ed]; e?.querySelector('[data-act="lstKid"][aria-pressed="true"]')?.focus({preventScroll: true}); e?.scrollIntoView({block: 'nearest'}); },
   kinSave: () => kinSave(), kinFix: t => kinSheet(t.dataset.id), kinOpen: () => kinSheet(route.deck), kinAll: () => kinSheet(route.deck, true),
   kinNo: () => { const d = S.custom[route.deck]; if (!d) return; d.kin = 0; d.kinAt = Date.now(); touchDeck(d.id); render(); toast('⋯ からいつでも分けられます'); },
+  exEdit: t => exForm(t.dataset.id, t.dataset.ref), exBack: t => { const c = builtinCard(t.dataset.ref); if (c) cardSheet(c); else closeSheet(); },
   impSample: () => offerFile('単語リストの見本.csv', IMP_SAMPLE),
   lstGo: () => lstGo(), lstUndo: () => lstUndo(),
 };
@@ -13242,7 +13370,8 @@ function dictUndo(){
   dictAfter(); toast('元に戻しました');
 }
 const dictRef = c => builtinCard(c.deck + '|' + c.k) === c ? c.deck + '|' + c.k : null;
-function dictPutCard(c, id){ S.custom[id].cards.push(storeCard({ref: dictRef(c), w: c.w, s: [{p: c.p, m: c.m}]})); touchDeck(id); }
+let PUT_OFF = null;   // the card just taken out: put in again, it comes back with its 自分の例文
+function dictPutCard(c, id){ const o = PUT_OFF; PUT_OFF = null; S.custom[id].cards.push(o?.id === id && o.card?.ref === dictRef(c) ? o.card : storeCard({ref: dictRef(c), w: c.w, s: [{p: c.p, m: c.m}]})); touchDeck(id); }
 const dictUndoBtn = {label: '元に戻す', act: 'dictUndo'};
 /* [自分の単語帳に追加]: the built-in card as a reference (a word listed only as a derivative: its meaning as your own card) */
 function dictPut(e){
@@ -14566,9 +14695,10 @@ const ACT = {
   delDeckGo: t => { const id = t.dataset.id; S.custom[id] = {id, del:true, upd:Date.now(), cards:[]}; delete S.prog[id]; markDirty('prog_'+id); touchDeck(id);
     setSetting('active', S.settings.active.filter(x => x !== id)); route.deck = null; closeSheet(); render(); toast('削除しました'); },
   importSheet: t => { if (!plusNeed('deck')) importSheet(t.dataset.id || null); },
-  unref: t => { const d = S.custom[t.dataset.id]; if (!d) return; d.cards = d.cards.filter(x => x.ref !== t.dataset.ref); touchDeck(d.id); closeSheet(); render(); toast('外しました（学習記録は残ります）'); },
+  unref: t => { const d = S.custom[t.dataset.id]; if (!d) return; const i = d.cards.findIndex(x => x.ref === t.dataset.ref); if (i < 0) return closeSheet(); CARD_UNDO = {id: d.id, i, card: d.cards[i]}; d.cards = d.cards.filter(x => x.ref !== t.dataset.ref); touchDeck(d.id); closeSheet(); render(); toast('外しました（学習記録は残ります）', {label: '元に戻す', act: 'undoDelCard'}, 6000); },
   exportDeck: t => { const d = deckById(t.dataset.id), C = S.custom[d.id]?.cards || [], kin = S.custom[d.id]?.kin !== -1 && C.some(x => x.of), named = c => d.gate.get(c)?.h.w || (o => o && (C.find(x => !x.of && cardW(x) === o)?.w || ''))(C.find(x => x.ref ? x.ref === dictRef(c) : c.deck === d.id && x.k === c.k)?.of);   // a deck with derivatives: a heading row, and each one's headword last (listLines reads it back)
-    offerFile(`${d.name}.txt`, [...(kin ? ['英単語\t品詞\t意味\t例文\t例文の訳\t元の単語'] : []), ...[...deckWords(d), ...(d.todo || [])].map(c => [c.w,c.p,senseText(c),c.e,c.j,...(kin ? [named(c)] : [])].map(x => String(x||'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n')); },
+    offerFile(`${d.name}.txt`, [...(kin ? ['英単語\t品詞\t意味\t例文\t例文の訳\t元の単語'] : []), ...[...deckWords(d), ...(d.todo || [])].flatMap(c => { const t = kin ? [named(c)] : [], x = C.find(x => x.ref && x.ref === dictRef(c)), l = c.s.length < 2 ? [] : c.s.filter(s => x?.ex?.length ? 'e0' in s : !x && s.e && c.s.slice(1).some(y => y.e));   // l: own sentences of a word with more meanings: a line each, with the meaning
+        return [[c.w,c.p,senseText(c),...(l.length ? ['', ''] : [c.e,c.j]),...t], ...l.map(s => [c.w, ...(s.xq ? ['', ''] : [s.p, s.m]), s.e, s.j, ...t])]; }).map(r => r.map(x => String(x||'').replace(/[\t\n]/g,' ')).join('\t'))].join('\n')); },
   copyBox: () => { const b = $('#copybox'); const done = () => toast('コピーしました');
     try { navigator.clipboard.writeText(b.value).then(done, () => { b.select(); toast('選択しました。コピーしてください'); }); } catch(e) { b.select(); } },
   set: t => { const k = t.dataset.k; let v = t.dataset.v; if (k === 'veil' && veilLocked()) return; if (['setSize','rate','zoom','drillMin','timeLimit','retention'].includes(k)) v = +v; setSetting(k, v); applyZoom(); render(); refreshOpts(); },
@@ -14774,6 +14904,7 @@ document.addEventListener('submit', e => {
   if (f.id === 'newdeckform') { const id = createDeck($('#dname').value.trim().slice(0,40) || '新しい単語帳', []); closeSheet(); ACT.openDeck({dataset: {id}}); addSheet(id); return; }
   if (f.id === 'putform') { const n = $('#putname').value.trim().slice(0, 40); if (!PUT || !n || plusNeed('deck')) return; { const id = createDeck(n, []); dictPutCard(PUT.c, id); lsSet(PUT_KEY, id); if (PUT.fb) putMark(); } addLater(); putSheet(); return; }
   if (f.id === 'renameform') { const d = S.custom[f.dataset.id]; d.name = $('#rname').value.trim().slice(0,40) || d.name; touchDeck(d.id); closeSheet(); render(); }
+  if (f.id === 'exform') { const back = e.submitter?.value === '0', x = back ? '' : $('#xe').value.replace(/\s+/g, ' ').trim(); if (!back && !x) return $('#xe').focus(); exPut(f.dataset.id, f.dataset.ref, x, $('#xj').value.replace(/\s+/g, ' ').trim(), +($('#xm')?.value || 0), +f.dataset.at); return; }
   if (f.id === 'cardform') {
     const d = S.custom[f.dataset.deck]; const w = $('#cw').value.trim();
     const s = parseSenseText($('#cm').value, $('#cp').value);
@@ -14784,7 +14915,8 @@ document.addEventListener('submit', e => {
     if (ow && (ow === normW(w) || (!oc && !as))) { $('#cferr').textContent = ow === normW(w) ? '元の単語には、別の単語を入れてください。' : `「${$('#co').value.trim()}」は、この単語帳にありません。先に足してください。`; $('#co').focus(); return; }
     if (f.dataset.k) {
       const c = d.cards.find(x => x.k === f.dataset.k); const old = customSenses(c);
-      for (const n of s.slice(1)) { const o = old.find(x => x.m === n.m); if (o) { n.e = o.e; n.j = o.j; } }
+      for (const n of s.slice(1)) { const o = old.find(x => x.m === n.m); if (o) { n.e = o.e; n.j = o.j; if (o.xq) n.xq = 1; } }
+      if (s.length > 1 && old[0]?.xq && old[0].m === s[0].m && old[0].e === s[0].e) s[0].xq = 1;
       senseMove(d.id, c.k, old, s);
       const o0 = normW(c.w), kidsTo = as ? normW(w) : of || normW(w); if (!as) { if (of && oc.of === o0) delete oc.of; if (of) kinOn(d); }   // as: 元の単語 left as it was
       if (o0 !== kidsTo && !d.cards.some(x => x !== c && !x.of && normW(x.w) === o0)) for (const x of d.cards) if (x.of === o0) x.of = kidsTo;   // its derivatives go with it (a new spelling, or under its own headword now)
