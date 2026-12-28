@@ -81,11 +81,11 @@
   --logo:#083FF9; --blue:#2A45D8; --blue-hero:#2A45D8; --blue-tint:#EAEEFD; --orange:#F07A1E; --orange-track:#FBDCC3; --on-blue:#FFFFFF;
   /* one colour a deck: its started cover (--c-), the hero behind it alone (--h-, 12%+ darker), its card's tint (--t-) */
   --c-kiso:#2E7D5B; --c-hyojun:#C9472E; --c-hatten:#7B4A2D; --obi-juku:#8A6D1F; --obi-tagi:#A8486C; --obi-theme:#5E6B30; --obi-chu:#4F6475; --obi-toeic:#7A3F73; --obi-my:#55515A;
-  --c-juku:var(--obi-juku); --c-tagi:var(--obi-tagi); --c-theme:var(--obi-theme); --c-chu:var(--obi-chu); --c-toeic:var(--obi-toeic); --c-my:var(--obi-my);
-  --h-kiso:#27694C; --h-hyojun:#A13925; --h-hatten:#6C4128; --h-juku:#735A1A; --h-tagi:#943F5F; --h-theme:#535E2A; --h-chu:#465867; --h-toeic:#6B3765; --h-my:#4B4750;
-  --t-kiso:#E6F1EB; --t-hyojun:#FAE9E4; --t-hatten:#F4ECE6; --t-juku:#F3EEE1; --t-tagi:#F7E9EE; --t-theme:#EFF1E5; --t-chu:#E8EDF1; --t-toeic:#F4EAF2; --t-my:#EFEFF1;
+  --c-juku:var(--obi-juku); --c-tagi:var(--obi-tagi); --c-theme:var(--obi-theme); --c-chu:var(--obi-chu); --c-toeic:var(--obi-toeic); --c-my:var(--obi-my); --c-ei:#34518B;
+  --h-kiso:#27694C; --h-hyojun:#A13925; --h-hatten:#6C4128; --h-juku:#735A1A; --h-tagi:#943F5F; --h-theme:#535E2A; --h-chu:#465867; --h-toeic:#6B3765; --h-my:#4B4750; --h-ei:#2F4A80;
+  --t-kiso:#E6F1EB; --t-hyojun:#FAE9E4; --t-hatten:#F4ECE6; --t-juku:#F3EEE1; --t-tagi:#F7E9EE; --t-theme:#EFF1E5; --t-chu:#E8EDF1; --t-toeic:#F4EAF2; --t-my:#EFEFF1; --t-ei:#E7ECF6;
   /* a deck's own page (S/decks): its cover's colour × 0.70, so the big cover and its 帯 stand off it */
-  --d-kiso:#205840; --d-hyojun:#8D3220; --d-hatten:#56341F; --d-juku:#614C16; --d-tagi:#76324C; --d-theme:#424B22; --d-chu:#374652; --d-toeic:#552C51; --d-my:#3C393F;
+  --d-kiso:#205840; --d-hyojun:#8D3220; --d-hatten:#56341F; --d-juku:#614C16; --d-tagi:#76324C; --d-theme:#424B22; --d-chu:#374652; --d-toeic:#552C51; --d-my:#3C393F; --d-ei:#263C69;
   --rb-1:#E5484D; --rb-2:#F76B15; --rb-3:#F5C518; --rb-4:#30A46C; --rb-5:#3E63DD; --rb-6:#8E4EC6;   /* the rainbow: a block's ★ medal only */
   --ring-track:rgba(18,18,22,.10); --ring-star:rgba(18,18,22,.26); --seg-on:#FFFFFF; --now-mix:0%;   /* a block's ring: its track, the faint star inside */
   --c-nigate:#2E2C33; --c-miss:#5B4A9E; --c-today:#1F7584;   /* the もう一度やる sets: 苦手, 前回のミス, 今日の単語 */
@@ -115,7 +115,7 @@
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#111114; --ink:#ECECF1; --ink-2:#A6A6B0; --ink-3:#777781; --ink-tab:#9D9DA7; --fill:#1F1F25; --hair:rgba(255,255,255,.10); --track:rgba(255,255,255,.20);
   --blue:#8E9DFF; --blue-tint:#262D55; --st-learn:color-mix(in srgb,var(--blue) 62%,var(--bg)); --orange-track:#5A3418;
-  --t-kiso:#16271F; --t-hyojun:#2E1B16; --t-hatten:#29201A; --t-juku:#28231A; --t-tagi:#2C1A21; --t-theme:#22251A; --t-chu:#1B2227; --t-toeic:#2A1B28; --t-my:#222226;
+  --t-kiso:#16271F; --t-hyojun:#2E1B16; --t-hatten:#29201A; --t-juku:#28231A; --t-tagi:#2C1A21; --t-theme:#22251A; --t-chu:#1B2227; --t-toeic:#2A1B28; --t-my:#222226; --t-ei:#182033;
   --paper:#E9E6DF; --paper-spine:rgba(18,18,22,.10); --tabbar-bg:rgba(17,17,20,.92);
   --sh-book:0 1px 1.5px rgba(0,0,0,.4),0 8px 16px -6px rgba(0,0,0,.6); --sh-book-lg:0 1.5px 2.5px rgba(0,0,0,.45),0 14px 26px -10px rgba(0,0,0,.65);
   --ring-track:rgba(255,255,255,.14); --ring-star:rgba(255,255,255,.30); --seg-on:#2E2E36; --now-mix:45%;
@@ -127,7 +127,7 @@
 :root[data-theme="dark"]{
   --bg:#111114; --ink:#ECECF1; --ink-2:#A6A6B0; --ink-3:#777781; --ink-tab:#9D9DA7; --fill:#1F1F25; --hair:rgba(255,255,255,.10); --track:rgba(255,255,255,.20);
   --blue:#8E9DFF; --blue-tint:#262D55; --st-learn:color-mix(in srgb,var(--blue) 62%,var(--bg)); --orange-track:#5A3418;
-  --t-kiso:#16271F; --t-hyojun:#2E1B16; --t-hatten:#29201A; --t-juku:#28231A; --t-tagi:#2C1A21; --t-theme:#22251A; --t-chu:#1B2227; --t-toeic:#2A1B28; --t-my:#222226;
+  --t-kiso:#16271F; --t-hyojun:#2E1B16; --t-hatten:#29201A; --t-juku:#28231A; --t-tagi:#2C1A21; --t-theme:#22251A; --t-chu:#1B2227; --t-toeic:#2A1B28; --t-my:#222226; --t-ei:#182033;
   --paper:#E9E6DF; --paper-spine:rgba(18,18,22,.10); --tabbar-bg:rgba(17,17,20,.92);
   --sh-book:0 1px 1.5px rgba(0,0,0,.4),0 8px 16px -6px rgba(0,0,0,.6); --sh-book-lg:0 1.5px 2.5px rgba(0,0,0,.45),0 14px 26px -10px rgba(0,0,0,.65);
   --ring-track:rgba(255,255,255,.14); --ring-star:rgba(255,255,255,.30); --seg-on:#2E2E36; --now-mix:45%;
@@ -1526,7 +1526,7 @@ a.k-logo{text-decoration:none}a.k-logo:focus-visible{outline:2px solid var(--blu
 .k-hero{--hero-bg:var(--blue-hero);margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px));background:var(--hero-bg);color:var(--on-blue);border-radius:var(--r-hero);padding:18px}
 .k-hero.book-kiso{--hero-bg:var(--h-kiso)} .k-hero.book-hyojun{--hero-bg:var(--h-hyojun)} .k-hero.book-hatten{--hero-bg:var(--h-hatten)}
 .k-hero.book-juku{--hero-bg:var(--h-juku)} .k-hero.book-tagi{--hero-bg:var(--h-tagi)} .k-hero.book-theme{--hero-bg:var(--h-theme)}
-.k-hero.book-chu{--hero-bg:var(--h-chu)} .k-hero.book-my{--hero-bg:var(--h-my)}
+.k-hero.book-chu{--hero-bg:var(--h-chu)} .k-hero.book-my{--hero-bg:var(--h-my)} .k-hero.book-ei{--hero-bg:var(--h-ei)}
 .k-hero-top{display:flex;gap:16px;align-items:center}
 .k-hero-top .k-cover{box-shadow:var(--sh-book-on-hero)}
 .k-stack{position:relative;width:98px;height:86px;flex:none}
@@ -2735,6 +2735,64 @@ html.vshort.nar .gr-tools em{display:none}html.vshort.nar .gr-tools svg{display:
 .gr-fnote{margin:0 max(var(--pad),env(safe-area-inset-right,0px)) 10px max(var(--pad),env(safe-area-inset-left,0px));font-size:var(--fs-sub);color:var(--ink-2);line-height:1.4}
 .gr-fchips{display:flex;flex-wrap:wrap;gap:8px;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 4px max(var(--pad),env(safe-area-inset-left,0px))}
 .gr-fchips small{font-weight:500;color:var(--ink-2)}
+/* ===== 英作（docs/features/eisaku.md）: 学習's fourth side. Its pages are the decks', its questions 文法's (.gr-box .gr-bank .gr-lec);
+   here only what they don't have: a 型's form, the note of which 型, the sentence with its hard parts, the two models ===== */
+.k-segc.n4 button{padding-left:4px;padding-right:4px}
+.ei-xr b[lang=en],.ei-ph,.ei-pt,.ei-pe,.ei-note b{font-family:var(--f-en);overflow-wrap:anywhere}
+.ei-xr b[lang=en] i,.ei-ph i,.ei-pt i,.ei-pe i,.ei-note i,.ei-ja small i,.gr-key h2 i{font-family:var(--f-ui);font-style:normal;font-weight:500;font-size:.86em;color:var(--ink-2);font-feature-settings:"palt"}
+.ei-xr small{word-break:auto-phrase;text-wrap:pretty} .ei-xr mark{padding:0 2px;border-radius:3px;background:var(--blue-tint);color:var(--ink);font-weight:700}
+.ei-sr small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}.ei-sr b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-family:var(--f-ui);font-size:15px;font-weight:600;line-height:1.55;font-feature-settings:"palt"}
+.kc-sec small{display:block;margin-top:1px;font-size:var(--fs-sub);font-weight:500;line-height:1.45;color:var(--ink-2)}
+.ei-ja b{font-family:var(--f-ui);font-size:15px;line-height:1.5;font-feature-settings:"palt"} .ei-ja small{font-family:var(--f-en);font-size:14px;color:var(--ink)}
+.ei-hide .ei-ja small{color:transparent;background:var(--fill);border-radius:5px;width:max-content;max-width:100%} .ei-hide .ei-ja small i{color:transparent} .ei-hide .ei-ja:active small,.ei-hide .ei-ja:active small i{color:inherit}
+.ei-l0{margin-top:6px}
+.ei-ph{font-size:20px;line-height:1.45}
+.ei-cue{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.ei-cue span{padding:5px 10px;border-radius:9px;background:var(--fill);font-size:14px;line-height:1.45}
+.ei-tr{display:grid;gap:14px;margin-top:6px}.ei-tr p{margin:0;font-family:var(--f-en);font-size:16px;line-height:1.5;overflow-wrap:anywhere}.ei-tr s{color:var(--ng-ink);text-decoration-thickness:1.5px}.ei-tr b{font-weight:700;color:var(--ok-ink)}.ei-tr small{display:block;margin-top:3px;font-size:14px;line-height:1.6;color:var(--ink-2);font-feature-settings:"palt"}
+.ei-tr.one{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+.ei-in{padding-left:0;padding-right:0} .ei-rows .kc-xr:first-child,.kc-x>.ei-in:first-of-type{border-top:0}
+.sheet .ei-e,.sheet .gr-e{margin-top:8px}
+/* the question */
+.eiq .ei-ja{margin:18px 0 20px;font-size:18px;line-height:1.7;word-break:auto-phrase;text-wrap:pretty} .eiq .ei-ja u{text-decoration:none;background:linear-gradient(transparent 62%,var(--blue-tint) 0)}
+.eiq .gr-st{margin-top:0}
+.ei-pe{font-size:16px;line-height:1.45}
+.ei-note{margin:0 0 14px;padding:11px 14px;border-radius:var(--r-card);background:var(--ok-tint)}.ei-note b{display:block;font-size:16px;line-height:1.45;color:var(--ok-ink)}.ei-note small{display:block;margin-top:2px;font-size:14px;line-height:1.55;color:var(--ink);font-feature-settings:"palt"}
+.ei-note p{display:flex;align-items:center;gap:5px;margin:0 0 3px;font-size:13px;font-weight:700;line-height:1.5;color:var(--ok-ink)}.ei-note p svg{width:15px;height:15px;flex:none}.ei-note.ng p{color:var(--ng-ink)}.ei-note.ng{background:var(--ng-tint)}.ei-note.ng b{color:var(--ink)}
+.ei-slot{margin-top:0}.ei-slot .gr-box{margin-top:0}
+.ei-en{margin:4px 0 0;font-family:var(--f-en);font-size:17px;line-height:1.55}
+html.short .eiq .ei-ja{margin:10px 0 12px;font-size:16px;line-height:1.55}html.vshort .eiq .ei-ja{margin:6px 0 8px;font-size:15px;line-height:1.5}html.short .ei-note{margin-bottom:10px;padding:8px 12px}html.vshort .ei-note small{display:none}
+.eiq .cmp-t u{color:var(--ok-ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.eiq .cmp-m{margin-top:4px}
+.ei-rest>:first-child{margin-top:18px}
+/* a new 型 */
+.ei-card h2{margin-top:4px}
+.ei-pt{margin:14px 0 0;padding:15px 16px;border-radius:18px;background:var(--blue-tint);font-size:20px;font-weight:700;line-height:1.5;color:var(--blue)}.ei-pt i{color:var(--ink)}
+/* the signs in a 型 */
+.ei-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:14px;line-height:1.6;font-feature-settings:"palt"}.ei-leg div{display:flex;gap:6px}.ei-leg dt{font-family:var(--f-en);font-weight:700}.ei-leg dd{margin:0;color:var(--ink-2)}
+.k-dpage :is(.ei-leg,.ei-tip){margin:12px 0 0;padding:0 16px}
+.ei-res,.ei-w .ei-plan{scroll-margin:16px}
+/* 文を書く */
+.ei-w{flex:1;padding:14px 0 20px}
+.ei-ja2{margin:0;font-size:18px;line-height:1.95;font-weight:600;font-feature-settings:"palt";word-break:auto-phrase}.ei-ja2.sm{font-size:16px;line-height:1.75;color:var(--ink-2);font-weight:500}
+.ei-hp{padding:3px 1px;border-bottom:2px dotted var(--ink-3);cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ei-hp.ez{border-bottom:1px solid var(--hair)}.ei-hp.on{border-bottom:2px solid var(--blue);background:var(--blue-tint)}
+.ei-tip{margin:10px 0 0;font-size:var(--fs-sub);line-height:1.6;color:var(--ink-2);font-feature-settings:"palt"}
+.ei-hint{margin-top:12px;padding:13px 15px;border-radius:var(--r-card);background:var(--fill);font-feature-settings:"palt"}.ei-hint p{margin:0;line-height:1.6}.ei-hint .q{font-size:14px;font-weight:700;color:var(--ink-2)}.ei-hint .e{margin-top:4px;font-size:16px;font-weight:700}.ei-hint .n{margin-top:3px;font-family:var(--f-en);font-size:16px;color:var(--blue);font-weight:600}
+.ei-hint button{min-height:44px;margin:2px 0 -8px;font-size:15px;font-weight:700;color:var(--blue)}
+.ei-ta{width:100%;min-height:124px;margin-top:16px;padding:13px 14px;font-family:var(--f-en);font-size:17px;line-height:1.6;resize:none;field-sizing:content;max-height:46vh}.ei-taj{min-height:92px;margin-top:6px;font-family:var(--f-ui);font-size:16px}
+.ei-lab{display:block;margin:18px 0 0;font-size:14px;font-weight:700;color:var(--ink-2)}.ei-lab:first-child{margin-top:4px}.ei-lab + .ei-ta{margin-top:6px}
+.ei-btn{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:10px}.ei-btn .btn{min-height:52px;margin:0;padding:0 16px;font-size:15px;line-height:1.35}
+.ei-w>.btn-block{margin-top:10px}.eiw .kc-go .btn small{margin-left:8px;font-size:14px;font-weight:600;opacity:.85}
+.ei-pb{display:block;min-height:48px;margin:8px auto 0;color:var(--blue);font-weight:700}
+.ei-plan{margin-top:20px}.ei-plan h3{margin:16px 0 2px;font-size:var(--fs-body);font-weight:800;color:var(--ink-2)}
+.ei-md{margin-top:14px;padding:14px 16px;border-radius:var(--r-card);background:var(--fill)}.ei-md h4{margin:0;font-size:13px;font-weight:700;color:var(--ink-2)}.ei-md p{margin:3px 0 0;font-family:var(--f-en);font-size:17px;line-height:1.6;overflow-wrap:anywhere}.ei-md .j{margin-top:5px;font-family:var(--f-ui);font-size:14px;font-weight:600;font-feature-settings:"palt"}.ei-md small{display:block;margin-top:7px;font-size:14px;line-height:1.6;color:var(--ink-2);font-feature-settings:"palt"}
+.ei-md button{min-height:44px;margin:2px 0 -8px;font-size:15px;font-weight:700;color:var(--blue)}.ei-md.me{background:none;box-shadow:inset 0 0 0 1.5px var(--line-card)}
+.ei-w>.kc-x{margin-top:24px}.ei-look .ei-tip{margin-top:2px}
+.ei-must>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--hair)}.ei-must>div p{flex:1;margin:0;font-size:15px;line-height:1.55;font-feature-settings:"palt"}.ei-must>div p small{display:block;margin-top:1px;font-family:var(--f-en);font-size:14px;color:var(--ink-2)}.ei-must>div>div{flex:none;display:flex;gap:6px}
+.ei-must button{min-width:56px;min-height:44px;padding:0 10px;border-radius:12px;background:var(--fill);font-size:14px;font-weight:700;color:var(--ink)}.ei-must button[aria-pressed=true]{background:var(--blue-hero);color:var(--on-blue)}
+.ei-ai{margin-top:22px}.ei-two{grid-template-columns:1fr 1fr}
+.kbup .eiw .kc-go{position:static}
+.ei-tn .n,.gr-pic>.n{margin:6px 0 0;font-family:var(--f-en);font-size:15px;color:var(--ink-2)}.ei-tn p[lang=ja]{margin-top:3px;font-family:var(--f-ui);font-size:16px;font-weight:600;line-height:1.6;font-feature-settings:"palt"}.ei-tn small{margin-top:0}.ei-tn .x s{color:var(--ng-ink)}
+.ei-a{margin:0;font-size:15px;line-height:1.6;font-feature-settings:"palt"}.ei-a.b{margin-top:14px;font-size:16px;font-weight:700}.gr-pic .gr-nm{margin-top:12px}
+@media(max-width:340px){.ei-btn{grid-template-columns:1fr}.k-segc.n4 button{font-size:14px}}
 /* ===== 結果画面（S/result/notes.md）: .screen-in.res.v2. The top bar is the study screen's (without 9/12); the hero is the home's,
    always blue (the score is its star: a book's red or green would read as × or ○); the rest is rows of small grey names over bold
    figures, no boxes. Its own parts start with rs- ===== */
@@ -3590,7 +3648,7 @@ a.k-pl-s b{color:var(--blue)}
 <div id="toastroot" lang="ja"></div>
 <div id="sr" class="sr-only" aria-live="polite" lang="ja"></div>
 
-<script src="../d/deck_j1.93d652d903.js"></script><script src="../d/deck_j2.a1fe5e6e6a.js"></script><script src="../d/deck_j3.23e079081a.js"></script><script src="../d/deck_idioms.48ae0fd647.js"></script><script src="../d/deck_toeic.ee62a5ac76.js"></script><script src="../d/deck_junior.b556b0c816.js"></script><script src="../d/deck_tagi.e54ab562d5.js"></script><script src="../d/deck_theme.23065c6f5b.js"></script><script src="../d/aud.1562977c09.js"></script><script src="../d/exi.e5db283db7.js"></script><script src="../d/mekuru.80e52ef710.js"></script><script src="../d/extra.ec33f24471.js"></script><script src="../d/kaiwa.d7ff7b60f7.js"></script><script src="../d/gram.35e474e482.js"></script>
+<script src="../d/deck_j1.93d652d903.js"></script><script src="../d/deck_j2.a1fe5e6e6a.js"></script><script src="../d/deck_j3.23e079081a.js"></script><script src="../d/deck_idioms.48ae0fd647.js"></script><script src="../d/deck_toeic.ee62a5ac76.js"></script><script src="../d/deck_junior.b556b0c816.js"></script><script src="../d/deck_tagi.e54ab562d5.js"></script><script src="../d/deck_theme.23065c6f5b.js"></script><script src="../d/aud.1562977c09.js"></script><script src="../d/exi.e5db283db7.js"></script><script src="../d/mekuru.80e52ef710.js"></script><script src="../d/extra.ec33f24471.js"></script><script src="../d/kaiwa.d7ff7b60f7.js"></script><script src="../d/gram.35e474e482.js"></script><script src="../d/eis.0827ec40c7.js"></script>
 <script>
 'use strict';
 /* the web build keeps the data (each deck, the audio indexes…) in files of their own (d/), read into self.__KD by the <script>
@@ -3636,6 +3694,9 @@ const KAIWA = self.__KD["kaiwa"];
 /* 文法: the index, and each unit's lectures and questions (build.py; the site: the address of its file) */
 const GRAM = self.__KD["gram"];
 const GRAM_B = {"g01": "../d/gram_g01.a45b54808a.js", "g04": "../d/gram_g04.011903d12a.js", "g19": "../d/gram_g19.05b10d4e64.js", "g02": "../d/gram_g02.f579a86b00.js", "g03": "../d/gram_g03.304a296445.js", "g05": "../d/gram_g05.1c0f5690fa.js", "g06": "../d/gram_g06.4e1fe7a6b4.js", "g07": "../d/gram_g07.35d649a3ce.js", "g08": "../d/gram_g08.889b7beffb.js", "g09": "../d/gram_g09.f93282532a.js", "g10": "../d/gram_g10.b05f739be0.js", "g11": "../d/gram_g11.ec74d258c5.js", "g12": "../d/gram_g12.464c4bc39e.js", "g13": "../d/gram_g13.4367794f61.js", "g14": "../d/gram_g14.908dd6656a.js", "g20": "../d/gram_g20.813832bc0b.js", "g15": "../d/gram_g15.744ca9e3a7.js", "g16": "../d/gram_g16.4bb6fe4042.js", "g17": "../d/gram_g17.90d527f88e.js", "g18": "../d/gram_g18.2d1b64e15d.js", "g21": "../d/gram_g21.2a5b55114f.js", "g22": "../d/gram_g22.1ded25a7eb.js", "g23": "../d/gram_g23.f968c0b922.js", "g24": "../d/gram_g24.58e4b01733.js", "g25": "../d/gram_g25.d883977d0b.js", "g26": "../d/gram_g26.23bb9481c8.js", "g27": "../d/gram_g27.09f27b3b00.js", "g28": "../d/gram_g28.606745a07a.js", "g29": "../d/gram_g29.f1984cd000.js", "g30": "../d/gram_g30.0a432e3760.js"};
+/* 英作: the index of its 型, 名詞, 表現 and 文, and what they say and ask (docs/eisaku/make_app_data.py) */
+const EIS = self.__KD["eis"];
+const EIS_B = {"p": "../d/eis_p.404d504a4d.js", "w": "../d/eis_w.174601f675.js", "s": "../d/eis_s.24ba9b9bf2.js", "m": "../d/eis_m.22c009f8c5.js", "c": "../d/eis_c.d824834e83.js"};
 /* Kokoro example sentences (tools/pack_examples.py): g = gap ms, s[i] = the 8-hex keys of sprite eNNN joined, d[i] = their lengths in ms, x = keys never played */
 const EXI = self.__KD["exi"];
 /* true in the standalone web build (own site, installable, offline); false in the old single-file copy */
@@ -4350,6 +4411,7 @@ function tabMerge(L, R){
   if (R.dojo && typeof R.dojo === 'object') { if (!L.dojo || typeof L.dojo !== 'object') L.dojo = {}; djMerge(L.dojo, R.dojo); }
   if (R.kaiwa && typeof R.kaiwa === 'object') { if (!L.kaiwa || typeof L.kaiwa !== 'object') L.kaiwa = {}; kcMerge(L.kaiwa, R.kaiwa); }
   if (R.gram && typeof R.gram === 'object') { if (!L.gram || typeof L.gram !== 'object') L.gram = {}; kcMerge(L.gram, R.gram); }
+  if (R.eis && typeof R.eis === 'object') { if (!L.eis || typeof L.eis !== 'object') L.eis = {}; kcMerge(L.eis, R.eis); }
 }
 /* back in this tab (before the pull and the day check below look at S), and the other tab's save seen while this one is in view;
    a tab out of view takes it when it is looked at again or just before it writes. The records' own key: a little later, as
@@ -4742,7 +4804,7 @@ function streakSheet(){
   const g = goalToday(), st = g.st, next = MILESTONES.find(x => x > st.n);
   openSheet(`<div class="sheet-h"><h3>連続記録</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
     <div class="k-stksh">${streakBlock(g)}
-    <p class="k-stk-rule">${kPhrases(`${[st.done ? '' : '単語・会話・文法を合わせて1日10問で、連続が1日のびる', next ? `${next}日連続まであと${next - st.n}日` : ''].filter(Boolean).join('、')}`)}</p>
+    <p class="k-stk-rule">${kPhrases(`${[st.done ? '' : '単語・会話・文法・英作を合わせて1日10問で、連続が1日のびる', next ? `${next}日連続まであと${next - st.n}日` : ''].filter(Boolean).join('、')}`)}</p>
     <p class="k-stk-rule">${kPhrases('1日の区切りは朝4時。')}${kPhrases('夜中の分は前の日に入るよ')}</p>
     ${calBlock(st, g.fr)}${tktBlock(st, true)}</div>
     <button class="btn btn-ghost btn-block" data-act="closeSheet">閉じる</button>`);
@@ -5090,9 +5152,9 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
    reads the records again (acctStale) instead of mixing or saving the ones it still holds */
 const KEEP_KEY = 'tangoloop.keep.', SW_KEY = 'tangoloop.swap';
 let ACCT_ASK = null, ACCT_OK = null, acctT = 0, SW_AT = lsGet(SW_KEY);   // ASK: the account whose question waits; OK: the one that just answered 合わせる (until its pull)
-const hasRecords = () => hasProgress() || !!Object.keys(S.custom).length || !!Object.keys(S.kaiwa || {}).length || !!Object.keys(S.gram || {}).length;
+const hasRecords = () => hasProgress() || !!Object.keys(S.custom).length || !!Object.keys(S.kaiwa || {}).length || !!Object.keys(S.gram || {}).length || !!Object.keys(S.eis || {}).length;
 const acctDrop = () => { ACCT_ASK = null; clearTimeout(acctT); if ($('#acctask')) closeSheet(); };
-const acctMem = () => { clearTimeout(saveT); Sync.dirty.clear(); invalidateDecks(); deckSeenAll(); DICT_UNDO = SCAN_UNDO = KC_MID = KC_TST = null; grKeep(null); KC_LA = {}; route.deck = route.gbook = route.weak = null; route.scan = false; route.pfrom = null; applyZoom(); };   // S was replaced: nothing of the one before stays in memory or waits to be sent
+const acctMem = () => { clearTimeout(saveT); Sync.dirty.clear(); invalidateDecks(); deckSeenAll(); DICT_UNDO = SCAN_UNDO = KC_MID = KC_TST = null; grKeep(null); KC_LA = {}; route.deck = route.gbook = route.epg = route.weak = null; eiNoDraft(); route.scan = false; route.pfrom = null; applyZoom(); };   // S was replaced: nothing of the one before stays in memory or waits to be sent
 function keepTake(uid){   // the records kept for this account: in place again, no longer kept
   let o = null; try { o = JSON.parse(lsGet(KEEP_KEY + uid) || 'null'); } catch(e) {}
   if (!o || typeof o !== 'object') return false;
@@ -5112,6 +5174,7 @@ function keepJoin(uid){   // the records kept for this account come into S besid
   if (K.dojo) djMerge(S.dojo && typeof S.dojo === 'object' ? S.dojo : (S.dojo = {}), K.dojo);
   if (K.kaiwa) kcMerge(S.kaiwa && typeof S.kaiwa === 'object' ? S.kaiwa : (S.kaiwa = {}), K.kaiwa);
   if (K.gram) kcMerge(S.gram && typeof S.gram === 'object' ? S.gram : (S.gram = {}), K.gram);
+  if (K.eis) kcMerge(S.eis && typeof S.eis === 'object' ? S.eis : (S.eis = {}), K.eis);
   if (b > r.b) runSet({n: r.n, b});
   try { localStorage.removeItem(KEEP_KEY + uid); } catch(e) {}
   invalidateDecks(); deckSeenAll(); saveNow();
@@ -5221,6 +5284,7 @@ function docBodies(name){
   if (name === 'ach') return [[name, {aj:JSON.stringify(S.ach || {}), upd}]];
   if (name === 'kaiwa') return [[name, {kj:JSON.stringify(S.kaiwa || {}), upd}]];   // 会話問題: its own too
   if (name === 'gram') return [[name, {gj:JSON.stringify(S.gram || {}), upd}]];   // 文法: its own too
+  if (name === 'eis') return [[name, {ej:JSON.stringify(S.eis || {}), upd}]];   // 英作: and its own
   if (name === 'dojo') return [[name, {oj:JSON.stringify(S.dojo || {}), upd}]];   // 極み道場: its own document too   // 実績: its own document, so an older version (which reads only meta's settings and dj) leaves it alone
   if (name.startsWith('deck_')) {   // a big deck is cut into parts as well (deck_u…~1 …); the head is written last and says how many (np)
     const d0 = S.custom[name.slice(5)]; if (!d0) return []; const d = {...d0, gu: d0.upd};   // gu goes into the cloud's copy only: S stays as it was saved (otherTab)
@@ -5360,6 +5424,10 @@ async function pull(){
       let R = {}; try { R = JSON.parse(typeof data.gj === 'string' ? data.gj : '{}') || {}; } catch(e) {}
       if (!S.gram || typeof S.gram !== 'object') S.gram = {};
       const m = kcMerge(S.gram, R); if (m.inL) changed = true; if (m.inR) Sync.dirty.add('gram');
+    } else if (id === 'eis') {   // 英作 (kcMerge)
+      let R = {}; try { R = JSON.parse(typeof data.ej === 'string' ? data.ej : '{}') || {}; } catch(e) {}
+      if (!S.eis || typeof S.eis !== 'object') S.eis = {};
+      const m = kcMerge(S.eis, R); if (m.inL) changed = true; if (m.inR) Sync.dirty.add('eis');
     } else if (id.startsWith('deck_')) {
       const did = id.slice(5), L = S.custom[did], np = data.np || 1;
       let cards = data.cards || [];
@@ -5395,6 +5463,7 @@ async function pull(){
   if (!seen.has('dojo') && S.dojo && Object.keys(S.dojo).length) Sync.dirty.add('dojo');
   if (!seen.has('kaiwa') && S.kaiwa && Object.keys(S.kaiwa).length) Sync.dirty.add('kaiwa');
   if (!seen.has('gram') && S.gram && Object.keys(S.gram).length) Sync.dirty.add('gram');
+  if (!seen.has('eis') && S.eis && Object.keys(S.eis).length) Sync.dirty.add('eis');
   if (changed && !(Q && !Q.done) && !SW) achGrant(true);   // records from another device (an older version's too): what they reach is put in quietly
   for (const deck of Object.keys(S.prog)) if (!seen.has('prog_'+deck) && Object.keys(S.prog[deck]).length) Sync.dirty.add('prog_'+deck);
   for (const did of Object.keys(S.custom)) if (!seen.has('deck_'+did)) Sync.dirty.add('deck_'+did);
@@ -7173,10 +7242,10 @@ const sheetOpen = () => !!$('#sheetroot').firstChild;
 function openScreen(){ const s = $('#screen'); if ($('#toastroot .toast-btn')) { clearTimeout(toastT); $('#toastroot').innerHTML = ''; } s.hidden = false; s.scrollTop = 0; document.body.classList.add('locked'); viewKey = ''; tutDrop(); guard(); }   // viewKey: the home dock rises again when this closes
 /* closing a set's results goes back to where it started: a deck page (route stays on it), else the home */
 const backLabel = () => route.tab === 'home' && route.weak ? '一覧へもどる' : route.tab === 'decks' && route.deck ? '単語帳へもどる' : 'ホームへ';
-function closeScreen(){ const q = Q; raceStop(); clearTimeout(Q?.timer); stopCountdown(); tutDrop(); tutPend.length = 0; Q = null; SW = null; if (DJ) { clearInterval(DJ.iv); clearTimeout(DJ.next); DJ = null; } KC = GR = null; if (q && !q.done && !q.opts.practice && q.hist?.length) checkGoal(); const s = $('#screen'); s.hidden = true; s.innerHTML = ''; document.body.classList.remove('locked'); render(); flush(); reloadIfQuiet();
+function closeScreen(){ const q = Q; raceStop(); clearTimeout(Q?.timer); stopCountdown(); tutDrop(); tutPend.length = 0; Q = null; SW = null; if (DJ) { clearInterval(DJ.iv); clearTimeout(DJ.next); DJ = null; } KC = GR = EI = null; if (q && !q.done && !q.opts.practice && q.hist?.length) checkGoal(); const s = $('#screen'); s.hidden = true; s.innerHTML = ''; document.body.classList.remove('locked'); render(); flush(); reloadIfQuiet();
   if (Plus.late) { Plus.late = false; if (plusIap()) toast(PLUS_MSG); } }   // 極プラス came while the set was up: said now, with the page drawn for it
 /* a page under a tab (a deck, the photo page, a friend's record, 設定): the phone's back goes up to its tab */
-const subPage = () => route.tab === 'settings' || (route.tab === 'decks' && !!(route.deck || route.scan)) || ((route.tab === 'prac' || route.tab === 'gram') && !!route.pfrom) || (route.tab === 'gram' && !!route.gbook) || (route.tab === 'friends' && !!route.fr) || (route.tab === 'home' && !!route.weak);
+const subPage = () => route.tab === 'settings' || (route.tab === 'decks' && !!(route.deck || route.scan)) || ((route.tab === 'prac' || route.tab === 'gram' || route.tab === 'eis') && !!route.pfrom) || (route.tab === 'gram' && !!route.gbook) || (route.tab === 'eis' && !!route.epg) || (route.tab === 'friends' && !!route.fr) || (route.tab === 'home' && !!route.weak);
 const layerOpen = () => sheetOpen() || !$('#screen').hidden || subPage();
 addEventListener('popstate', e => {
   if (!IS_WEB) return;
@@ -7184,11 +7253,12 @@ addEventListener('popstate', e => {
   HG = false;
   if (DJX) djFxEnd();   // 道場's reveal: back ends it, the page stays
   else if (sheetOpen()) { if ($('#sheetroot .backdrop[data-act]')) ACT.closeSheet(); }   // the first-run welcome stays open
-  else if (!$('#screen').hidden) { if (DJ && !DJ.done) djQuitAsk(); else if (KC) kcBack(); else if (GR) grX(); else closeScreen(); }   // 道場: quitting fails it, so it asks
+  else if (!$('#screen').hidden) { if (DJ && !DJ.done) djQuitAsk(); else if (KC) kcBack(); else if (GR) grX(); else if (EI) eiX0(); else closeScreen(); }   // 道場: quitting fails it, so it asks
   else if (route.tab === 'decks' && route.deck) ACT.backDecks();
   else if (route.tab === 'decks' && route.scan) ACT.scanClose();
   else if (route.tab === 'gram' && route.gbook) ACT.grBack();
-  else if ((route.tab === 'prac' || route.tab === 'gram') && route.pfrom) ACT.kcPageBack();   // 会話 opened from another tab: back there
+  else if (route.tab === 'eis' && route.epg) ACT.eiBack();
+  else if ((route.tab === 'prac' || route.tab === 'gram' || route.tab === 'eis') && route.pfrom) ACT.kcPageBack();   // 会話 opened from another tab: back there
   else if (route.tab === 'settings') ACT.setBack();
   else if (route.tab === 'home' && route.weak) ACT.weakBack();
   else if (route.tab === 'friends' && route.fr) ACT.frBack();
@@ -7244,18 +7314,18 @@ let topW = 0;
 addEventListener('resize', () => { if (innerWidth !== topW) { topW = innerWidth; topFit(); } });   // turned on its side and back
 function render(){
   if (studyAt()) route.side = route.tab;   // 学習 in the tab bar comes back to this side
-  const v = $('#view'), key = route.tab + (route.tab === 'home' && route.weak ? '/weak' : '') + (route.tab === 'gram' ? '/' + (route.gbook || '') : route.tab !== 'decks' ? '' : route.deck ? '/' + route.deck : route.scan ? '/scan' : '');
+  const v = $('#view'), key = route.tab + (route.tab === 'home' && route.weak ? '/weak' : '') + (route.tab === 'gram' ? '/' + (route.gbook || '') : route.tab === 'eis' ? '/' + (route.epg || '') : route.tab !== 'decks' ? '' : route.deck ? '/' + route.deck : route.scan ? '/scan' : '');
   // drawing the same page again: the dock doesn't rise again, and VoiceOver / the keyboard stay on the control they were on
   const a = document.activeElement, still = key === viewKey && !!v.querySelector('.ctadock');
   const sx = key === viewKey ? [...v.querySelectorAll('.chips.filter')].map(e => e.scrollLeft) : [];   // the chip rows keep their sideways scroll
   const said = $('#mkbubble')?.hidden === false && $('#mkbubble').dataset.tap ? $('#mkbubble').textContent : '';   // めくる keeps talking through a redraw (what it was tapped to say)
   const sel = a && v.contains(a) && a.dataset?.act ? ['act','k','v','d','f','c','id','tab'].filter(n => a.dataset[n] != null).map(n => `[data-${n}="${CSS.escape(a.dataset[n])}"]`).join('') : '';
   const dq = a && /^(dq|gq|df[wme])$/.test(a.id) ? [a.id, a.selectionStart, a.selectionEnd] : null;   // the search box (and the 辞書's form) keep the keyboard and the caret
-  const nw = true, dkp = (route.tab === 'decks' && !!route.deck && !!deckById(route.deck)) || (route.tab === 'gram' && !!route.gbook);
+  const nw = true, dkp = (route.tab === 'decks' && !!route.deck && !!deckById(route.deck)) || (route.tab === 'gram' && !!route.gbook) || (route.tab === 'eis' && !!route.epg);
   v.classList.toggle('v2', nw); v.classList.toggle('home', route.tab === 'home' && !route.weak); v.classList.toggle('dk', studyAt() || (route.tab === 'home' && !!route.weak)); v.classList.toggle('dkp', dkp); v.classList.toggle('kst', route.tab === 'stats'); v.classList.toggle('kcf', route.tab === 'settings'); v.classList.toggle('kfr', route.tab === 'friends'); document.body.classList.toggle('v2bg', nw);
   v.innerHTML = route.tab === 'home' ? (route.weak ? viewWeak() : viewHome())
     : route.tab === 'decks' ? (route.deck && deckById(route.deck) ? viewDeck() : route.scan ? viewScan() : viewDecks())
-    : route.tab === 'prac' ? viewKc() : route.tab === 'gram' ? viewGram() : route.tab === 'stats' ? viewStats() : route.tab === 'friends' ? (route.fr ? viewFrRec() : viewFriends()) : viewSettings();
+    : route.tab === 'prac' ? viewKc() : route.tab === 'gram' ? viewGram() : route.tab === 'eis' ? viewEi() : route.tab === 'stats' ? viewStats() : route.tab === 'friends' ? (route.fr ? viewFrRec() : viewFriends()) : viewSettings();
   topFit(v);
   v.querySelectorAll('.chips.filter').forEach((e, i) => { if (sx[i]) e.scrollLeft = sx[i]; });
   if (still) v.querySelectorAll('.ctadock').forEach(d => d.classList.add('still'));
@@ -7568,7 +7638,7 @@ function viewHome(){
     + (go?.kind === 'new' && !c.due && c.dueAll ? `<button class="k-sub-act" data-act="studyReview" data-more="1"><span>復習を続ける（のこり${nLoc(c.dueAll)}語）</span><span class="r">${aboutMin(setN(c.dueAll))}${K_ICO.chev}</span></button>` : '')
     + (nw && go && !/new|moreNew/.test(go.kind) ? `<button class="k-sub-act" data-act="goNew"><span>${nw.label}</span><span class="r">${aboutMin(nw.k)}${K_ICO.chev}</span></button>` : '');
   // under it, one group: 会話 and 文法 to review today, then tomorrow's words, the friends' week
-  const under = [kcHomeRow(), grHomeRow(), tr?.tmr > 0 && kGo('goFc', '明日の復習', '', `<b><span class="num">${nLoc(tr.tmr)}</span>語</b>`).replace('k-srow', 'k-srow k-tmr'), grpHome()].filter(Boolean);
+  const under = [kcHomeRow(), grHomeRow(), eiHomeRow(), tr?.tmr > 0 && kGo('goFc', '明日の復習', '', `<b><span class="num">${nLoc(tr.tmr)}</span>語</b>`).replace('k-srow', 'k-srow k-tmr'), grpHome()].filter(Boolean);
   const hero = `<section class="k-first"><article class="k-hero${heroCls}" aria-label="今日の学習"><div class="k-hero-top">${heroCovers(covers)}<div class="k-hero-txt">${title}</div></div>
     ${seg}<div class="k-hero-act">${play}${act.length ? `<button class="k-more" data-act="homeMore" aria-label="ほかのやり方">${K_ICO.more}</button>` : ''}</div>${subAct}</article>${under.length ? kGroup(under) : ''}</section>`;
   // 使っている単語帳: the deck new words come from now says when it is round once (変える: 1日の新しい単語), a later one can be
@@ -7630,8 +7700,9 @@ function homeStudy(){   // 会話 基礎: the five of each group (the longer con
     const l = grNow(), c = l && grCont(l), b = l?.lv || 't';
     out.push(row(c ? c.act : 'grMix', c ? c.id : '', ['文法', GRB[b][1], GRB[b][0], GRB[b][2]], `文法 ${GRB[b][0]}`, c ? c.s : 'まぜてとく', grStat(grIds(b))));
   }
-  const t = out.length > 1 ? '会話と文法' : X.length ? '会話問題' : '文法';
-  return !out.length ? '' : `<section class="k-sec" aria-label="${t}"><div class="k-sec-h"><h2 class="k-sec-t"><button data-act="${!X.length || route.side === 'gram' && GR_ALL.length ? 'grPage' : 'kcPage'}">${t}${K_ICO.chev}</button></h2></div><ul class="k-rows">${out.join('')}</ul></section>`;
+  if (EI_P.size) out.push(row(...eiHomeStudy()));
+  const t = out.length > 2 ? '会話、文法、英作' : out.length > 1 ? '会話と文法' : X.length ? '会話問題' : '文法';
+  return !out.length ? '' : `<section class="k-sec" aria-label="${t}"><div class="k-sec-h"><h2 class="k-sec-t"><button data-act="${route.side === 'eis' && EI_P.size ? 'eiPage' : !X.length || route.side === 'gram' && GR_ALL.length ? 'grPage' : 'kcPage'}">${t}${K_ICO.chev}</button></h2></div><ul class="k-rows">${out.join('')}</ul></section>`;
 }
 /* the hero's ⋯: how questions are asked, the day's new words,
    and 高速仕分け */
@@ -7682,11 +7753,11 @@ function kActs(L){
 }
 const plusRow = d => `<li><button class="k-row" data-act="openDeck" data-id="${esc(d.id)}">${bookCover(d, 'card')}<span class="k-row-t"><span class="k-row-name">${esc(d.name)}</span><span class="k-row-sub">${esc(DECK_WHAT[d.id] || d.tag || '')}、<span class="num">${nLoc(d.cards.length)}</span>語</span></span>${K_CHEV}</button></li>`;
 const myBook = d => `<button class="k-book" data-act="openDeck" data-id="${esc(d.id)}">${bookCover(d, 'shelf')}<span class="k-book-name">${esc(d.name)}</span><span class="k-book-sub num">${nLoc(studyWords(d).length)}語</span></button>`;
-/* 学習タブ (docs/features/prac.md): 単語 (route.tab 'decks': the shelves), 会話 (route.tab 'prac': 会話問題) or 文法 (route.tab 'gram'), chosen at the top.
+/* 学習タブ (docs/features/prac.md): 単語 (route.tab 'decks': the shelves), 会話 (route.tab 'prac': 会話問題), 文法 (route.tab 'gram') or 英作 (route.tab 'eis'), chosen at the top.
    pracList: the tools besides the decks, a tile each (長文とテスト, on the home and on the 単語 side) */
-const studyAt = () => route.tab === 'decks' || route.tab === 'prac' || route.tab === 'gram';
-const studyHead = () => { const b = (tab, t) => `<button role="tab" aria-selected="${route.tab === tab}" data-act="tab" data-tab="${tab}"><span>${t}</span></button>`, bs = [b('decks', '単語'), KAIWA.X?.length ? b('prac', '会話') : '', GR_ALL.length ? b('gram', '文法') : ''].filter(Boolean);
-  return `${topbar()}<header class="k-page-h"><h1 class="k-page-t">学習</h1></header>${bs.length > 1 ? `<div class="k-stw"><div class="k-segc${bs.length > 2 ? ' n3' : ''}" role="tablist" aria-label="何を学習する？">${bs.join('')}</div></div>` : ''}`; };
+const studyAt = () => route.tab === 'decks' || route.tab === 'prac' || route.tab === 'gram' || route.tab === 'eis';
+const studyHead = () => { const b = (tab, t) => `<button role="tab" aria-selected="${route.tab === tab}" data-act="tab" data-tab="${tab}"><span>${t}</span></button>`, bs = [b('decks', '単語'), KAIWA.X?.length ? b('prac', '会話') : '', GR_ALL.length ? b('gram', '文法') : '', EI_P.size ? b('eis', '英作') : ''].filter(Boolean);
+  return `${topbar()}<header class="k-page-h"><h1 class="k-page-t">学習</h1></header>${bs.length > 1 ? `<div class="k-stw"><div class="k-segc${bs.length > 2 ? ` n${bs.length}` : ''}" role="tablist" aria-label="何を学習する？">${bs.join('')}</div></div>` : ''}`; };
 const PA_SCAN = '<span class="pa-p" lang="en">The city has long <i>relied</i> on its river, but a <i>severe</i> drought may <i>threaten</i> the <i>supply</i> of clean water.</span>';
 const PA_TEST = `<span class="pa-p"><span class="r"><strong>単語テスト</strong><s class="e">／20</s></span>${['rely', 'severe', 'threaten'].map((w, i) => `<span class="r" lang="en"><s>${i + 1}</s>${w}</span>`).join('')}</span>`;
 const paTalk = q => `<span class="pa-t" lang="en">${q.talk.map((t, i) => `<p${i % 2 ? ' class="me"' : ''}>${esc(t[1]).replace('( )', '<i></i>')}</p>`).join('')}</span>`;
@@ -8982,7 +9053,7 @@ function viewStats(){
   const ach = `<section class="k-sec" aria-label="実績"><div class="k-sec-h"><h2 class="k-sec-t"><button data-act="achSheet">実績${K_ICO.chev}</button></h2></div>${achRow()}</section>`;
   // これまで: every question answered and how many right, the time and the days, and the last 20 weeks a square a day (the blue deeper the more)
   const sofar = `<section class="k-sec" aria-label="これまで"><div class="k-sec-h"><h2 class="k-sec-t">これまで</h2></div>
-    ${kVals([kVal('解いた問題', nLoc(tot + kg), '問', kg ? `うち会話と文法 ${nLoc(kg)}問` : ''), tot ? kVal(kg ? '単語の正答率' : '正答率', Math.round(totC / tot * 100), '%') : '',
+    ${kVals([kVal('解いた問題', nLoc(tot + kg), '問', kg ? `うち会話、文法、英作 ${nLoc(kg)}問` : ''), tot ? kVal(kg ? '単語の正答率' : '正答率', Math.round(totC / tot * 100), '%') : '',
       kVal('学習した時間', nLoc(tm[0]), tm[1]), kVal('学習した日', nLoc(days), '日', since ? `${since}から` : '')])}${heatBlock(null, days)}</section>`;
   // この30日の正答率: the reviews' share right (against the 復習の量's aim) and how many, the row under これからの復習
   // 覚えた単語: one big number of the decks started, one stacked bar (覚えた, 学習中, まだ), then meanings and derivatives
@@ -9572,7 +9643,7 @@ function viewSettings(){
   ${kSec('アプリについて', kGroup([kGo('showOnboard', 'アプリのしくみ'), IS_WEB ? kGo('privacySheet', '記録とプライバシー') : '',
     `<a class="k-srow" href="https://forms.gle/56xaeGjnA7WYgS3V6" target="_blank" rel="noopener">${kTxt('お問い合わせ')}${K_CHEV}</a>`,
     IS_WEB ? `<a class="k-srow" href="/?home">${kTxt('極のサイト', '英単語の意味と入試データ')}${K_CHEV}</a>` : '']))}
-  <section class="k-sec">${kGroup([`<button class="k-srow danger" data-act="resetSheet">${kTxt('学習記録をリセット', kPhrases('覚えた単語、会話と文法の記録、連続日数が消える。単語帳は残る'))}</button>`])}</section>
+  <section class="k-sec">${kGroup([`<button class="k-srow danger" data-act="resetSheet">${kTxt('学習記録をリセット', kPhrases('覚えた単語、会話、文法、英作の記録、連続日数が消える。単語帳は残る'))}</button>`])}</section>
   <footer class="k-cfoot"><span class="k-logo" aria-hidden="true">${BRAND ? `<i style="--brand:url(${BRAND})"></i>` : '極'}</span><p>極（きわみ）</p></footer>`;
 }
 /* the value rows' sheets: one row a choice, ✓ on the one chosen */
@@ -9602,7 +9673,7 @@ function rulesSheet(){
 function privacySheet(){
   const acct = !!FIREBASE, stay = IS_WEB && !IS_APP ? 'ブラウザで開くアプリでは、下の「アクセス解析」のとおり、答えた単語と正誤の数字は送る' : plusCan() ? '学習記録は、どこにも送らない' : 'どこにも送らない';   // the app that sells sends something when the purchase sheet opens (the 極プラスの購入 row, spec 6-9): never the learning record
   const rows = [
-    ['保存するもの', `学習記録（単語、会話問題、文法の問題にいつ答えて、合っていたか。読んだ講義と付けた印も）、設定、自作の単語帳とメモ。${acct ? 'ログイン中は、メールアドレスと名前、ユーザーID、ニックネームとアイコンも' : ''}`],
+    ['保存するもの', `学習記録（単語、会話、文法、英作の問題にいつ答えて、合っていたか。読んだ講義と付けた印も。英作は、書いた英文と自分で入れた問題も）、設定、自作の単語帳とメモ。${acct ? 'ログイン中は、メールアドレスと名前、ユーザーID、ニックネームとアイコンも' : ''}`],
     ['保存先と、見られる人', acct ? 'ログインしないと、この端末の中だけ（' + stay + '）。ログインすると、アカウント（GoogleのFirebase）にも保存する。ほかの人からは見えない（運営者が不具合を調べるときに見ることはある）。友達のグループに入ると、そのグループの人にだけ、ニックネーム・アイコン・今週の数字（XP、解いた問題、連続日数）と、記録タブの記録（級、覚えた単語の数、目標、学習時間、正答数、学習した日と学習カレンダー、単語帳の進み、称号など）が見える'
       : 'この端末の中だけ（' + stay + '）'],
     acct ? ['集計', 'アカウントの記録を、だれのものかわからない形にまとめて、出題の改善に使うことがある'] : null,
@@ -10856,7 +10927,7 @@ function showFeedback(it, ok, np, back = -1, opt = {}){
 const FB_GRAB = '<button class="grab" data-act="fbLow" aria-label="問題を見る"></button>';
 const FB_MS = 230;
 let FBD = null;   // on its way: {el, sc, max: how far it goes, at: how far it is, end: settling}
-const fbHeld = () => performance.now() < Math.max(Q?.lockUntil || 0, KC?.lock || 0, GR?.lock || 0);   // the second tap of the double tap that answered
+const fbHeld = () => performance.now() < Math.max(Q?.lockUntil || 0, KC?.lock || 0, GR?.lock || 0, EI?.lock || 0);   // the second tap of the double tap that answered
 function fbStay(){
   if (!Q?.answered || !$('#fbact')) return;
   clearTimeout(Q.timer); Q.timer = null; $('#fbact').hidden = false;
@@ -11562,8 +11633,9 @@ function kcPut(id, o){ if (!S.kaiwa || typeof S.kaiwa !== 'object') S.kaiwa = {}
 /* two devices: per key, what was written later (n, k, nx), but never less than either side reached: the earlier g (a long one
    once open stays open), the best b, the later l. z: the day's reset or restore; what the other side wrote before it is let go */
 const KC_F = ['n', 'k', 'nx', 'g', 'b', 'l', 'u', 'z', 'r', 'x', 's', 'q', 'su', 'a', 'h', 'd'];   // from r on: 文法's (S.gram). d: the day of the last answer, for a record put back from a backup
+const KC_S = ['j', 't'];   // 英作's: the 日本語 of one's own question, the English one wrote
 const kcDay = e => e.d != null && e.u === e.z ? e.d : dayIdx(e.u || 0);   // the day it was answered last
-const kcClean = x => { const o = {}; if (x && typeof x === 'object') for (const f of KC_F) if (typeof x[f] === 'number' && isFinite(x[f])) o[f] = x[f]; return o.u ? o : null; };
+const kcClean = x => { const o = {}; if (x && typeof x === 'object') { for (const f of KC_F) if (typeof x[f] === 'number' && isFinite(x[f])) o[f] = x[f]; for (const f of KC_S) if (typeof x[f] === 'string') o[f] = x[f].slice(0, 1200); } return o.u ? o : null; };
 function kcJoin(a, b){   // a wins a tie
   if (!a || !b) return a || b;
   const z = Math.max(a.z || 0, b.z || 0), o = {...(b.u > a.u ? b : a)}, xs = [a, b].filter(x => x.u >= z), of = f => xs.map(x => x[f]).filter(v => v != null);
@@ -11572,7 +11644,7 @@ function kcJoin(a, b){   // a wins a tie
   if (z) o.z = z;
   return o;
 }
-const kcSame = (a, b) => !!a && !!b && KC_F.every(f => a[f] === b[f]);
+const kcSame = (a, b) => !!a && !!b && KC_F.every(f => a[f] === b[f]) && KC_S.every(f => a[f] === b[f]);
 function kcMerge(L, R){
   let inL = false, inR = false; R = R && typeof R === 'object' ? R : {};
   for (const k of new Set([...Object.keys(L), ...Object.keys(R)])) {
@@ -12243,6 +12315,368 @@ function grKeyDown(e){   // 1–4 (並べかえ: the words left, from the left),
   if (GR.v === 'lec') { if (e.key === 'ArrowRight' || e.key === 'Enter') go('.gr-two .btn-primary'); else if (e.key === 'ArrowLeft') go('[data-act=grCPrev]'); else if (i >= 0) go(`[data-act=grAsk][data-i="${i}"],[data-act=grFlip][data-i="${i}"]`); }
   else if (e.key === 'Enter') go('.kc-go .btn-primary,.rs-hero .rb.main,.rs-home');
   else if (GR.v === 'q') { const bank = $a('.gr-bank .gr-w:not(.off)'); if (bank.length && /^[1-9]$/.test(e.key)) { e.preventDefault(); bank[e.key - 1]?.click(); } else if (i >= 0) go(`[data-act=grPick][data-i="${i}"]`); else if (e.key === '0') go('[data-act=grNo]'); else if (e.key === 'Backspace') go('[data-act=grUndo]'); }
+}
+
+/* ---------- 英作（docs/features/eisaku.md） ---------- */
+/* 学習's fourth side: 英作文 as 型 × 名詞・表現. EIS: the index {G: [a group of 型: its name, its letter], P: [型: id, group, lv k|h|t, 日本語の形, 英語の形],
+   N, E: [名詞, 表現: id, English, meaning], S: [文: id, lv, the 日本語 (its start), its 型], M: [言いかえのコツ: id, letter, name, what it is for]};
+   EIS_B: what they say and ask, a file each (p 型, w 名詞・表現, s 文, m コツ, c the signals and the common mistakes), read when needed.
+   S.eis {id: 会話問題's fields and q: the question asked last; 文: k 1 not yet, 2 written, h: how many times in a row on its day (0-4: 3, 10, 30, 90 days), x: the parts whose hint was opened (bits), t: one's own English;
+   u…: 自分の問題 {j: its 日本語, t}; R {l: the day, n: the reviews done that day}}. Its own synced document 'eis' (kcMerge: what was written later wins, but g is the earlier one, so a stage must not be g) */
+const EI_P = new Map((EIS.P || []).map(([id, g, lv, ja, en]) => [id, {id, g, lv, ja, en}])), EI_W = new Map([...(EIS.N || []), ...(EIS.E || [])].map(([id, w, m]) => [id, {id, w, m}])), EI_S = new Map((EIS.S || []).map(([id, lv, ja, p]) => [id, {id, lv, ja, p}])), EI_M = new Map((EIS.M || []).map(([id, kj, name, sub]) => [id, {id, kj, name, sub}]));
+const EI_ALL = [...EI_P.keys(), ...EI_W.keys()], EI_LV = {k: '基礎', h: '標準', t: '発展'}, EI_BLK = 10;
+const eiE = id => S.eis?.[id] || {}, eiGot = id => (eiE(id).k || 0) >= 2, eiName = id => EI_P.get(id)?.en || EI_W.get(id)?.w || '', eiMean = id => EI_P.get(id)?.ja || EI_W.get(id)?.m || '', eiFile = id => id[0] === 'p' ? 'p' : id[0] === 'm' ? 'm' : /^[ne]/.test(id) ? 'w' : 's';
+const eiX = id => EIS_B[eiFile(id)][id], eiN = id => id[0] === 'p' ? 3 : 2, eiAgo = id => dayIdx() - kcDay(eiE(id));
+function eiPut(id, o){ if (!S.eis || typeof S.eis !== 'object') S.eis = {}; const e = eiE(id); S.eis[id] = {...e, ...o, u: Math.max(Date.now(), (e.u || 0) + 1)}; save(); markDirty('eis'); }
+/* 復習: missed, from the next day (1); right once, 3 days later (2); learned, on its day (3). EI_REV a day, what was missed first */
+const EI_REV = 20;
+const eiLate = id => { const e = eiE(id); return !e.n ? 0 : eiGot(id) ? (e.nx <= dayIdx() ? 3 : 0) : !e.k ? (eiAgo(id) >= 1 ? 1 : 0) : eiAgo(id) >= KC_GAP[2] ? 2 : 0; };
+const eiDid = () => { const r = eiE('R'); return r.l === dayIdx() ? r.n || 0 : 0; };
+const eiDue = () => { const a = EI_ALL.map(id => [id, eiLate(id)]).filter(x => x[1]); return a.sort((x, y) => x[1] - y[1]).map(x => x[0]).slice(0, Math.max(0, EI_REV - eiDid())); };
+/* 文 to write again: not yet the next day, written on its day */
+const eiSDue = () => [...EI_S.keys()].filter(id => { const e = eiE(id); return e.n > 0 && e.nx <= dayIdx(); });
+/* right twice in a row in two different questions = 覚えた. one: from its sheet, where the answer has just been read: right once at most, and its next day doesn't move */
+function eiAnswered(id, i, ok, one){
+  const e = eiE(id), t = dayIdx(), k = e.k || 0, o = {n: (e.n || 0) + 1, r: (e.r || 0) + (ok ? 1 : 0), q: i};
+  if (ok && one && k) return;
+  if (eiLate(id)) eiPut('R', {l: t, n: eiDid() + 1});
+  if (!ok) return eiPut(id, {...o, k: 0});
+  if (k >= 2 && e.nx > t || k === 1 && e.q === i) return eiPut(id, o);
+  const k1 = k + 1; eiPut(id, {...o, k: k1, ...(k1 >= 2 ? {nx: t + KC_GAP[Math.min(k1, KC_GAP.length - 1)], g: e.g ?? t} : {})});
+}
+const EI_WAIT = {};
+const eiLoad = u => EI_WAIT[u] ||= new Promise((res, rej) => {
+  const s = document.createElement('script'), bad = () => { clearTimeout(t); delete EI_WAIT[u]; s.remove(); rej(); }, t = setTimeout(bad, 15000);
+  s.src = EIS_B[u]; s.onerror = bad; s.onload = () => { const d = self.__KD?.['eis:' + u]; if (!d) return bad(); clearTimeout(t); EIS_B[u] = d; res(); };
+  document.head.append(s);
+});
+let eiReq = 0;
+const eiHere = () => [route.tab, route.epg, route.etab, $('#screen').hidden, sheetOpen(), EI?.v, EI?.i].join();
+function eiWith(us, fn){
+  const id = ++eiReq; us = [...new Set(us)].filter(u => typeof EIS_B[u] !== 'object'); if (!us.length) return fn();
+  const at = eiHere(), t = setTimeout(() => { if (id === eiReq) toast('問題を読みこみ中'); }, 500);
+  Promise.all(us.map(eiLoad)).then(() => { clearTimeout(t); if (id === eiReq && at === eiHere()) fn(); }, () => { clearTimeout(t); if (id === eiReq) toast('問題を読みこめなかった。電波のある所で、もう一度'); });
+}
+
+/* --- the page --- */
+const EI_ICO = {
+  pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4L16.500 4.500l3 3L9 18z"/></svg>',
+  own: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.800h7l4 4v12.400H7z"/><path d="M13.500 4v4.300H18M10 12.500h5M10 16h5"/></svg>'};
+const eiCover = (size, obi = '型', kj = '書') => `<span class="k-cover s-${size}" style="--bk:var(--c-ei)" aria-hidden="true"><span class="ser">英作</span><span class="kj">${kj}</span><span class="obi">${obi}</span></span>`;
+const eiStat = ids => { const m = ids.filter(eiGot).length, r = ids.filter(id => !eiGot(id) && eiE(id).n > 0).length; return {m, r, n: ids.length, f: ids.reduce((a, id) => a + Math.min(eiE(id).k || 0, 2), 0) / (2 * ids.length || 1)}; };
+const eiTu = (n, w = '') => n < 10 ? `${n}つ${w && 'の' + w}` : w ? `${n}の${w}` : `${n}個`;   // 9つの型, 10の型
+const eiSubT = (s, t) => s.m === s.n ? `${t}、全部覚えた` : s.m + s.r ? [s.m ? `覚えた${s.m}` : '', s.r ? `学習中${s.r}` : '', s.n - s.m - s.r ? `まだ${s.n - s.m - s.r}` : ''].filter(Boolean).join('、') : '';
+const eiState = id => eiGot(id) ? `<i class="kc-st ok" role="img" aria-label="覚えた">${QI.check}</i>` : eiE(id).n > 0 ? '<i class="kc-st hf" role="img" aria-label="学習中"></i>' : '<i class="kc-st" role="img" aria-label="まだ"></i>';
+/* a 型's English with what goes into its gaps (名詞, to do, S V, …) thinner than the words that stay */
+const eiPat = s => esc(s).replace(/[ぁ-んァ-ヶ一-龠〜・]+/g, '<i lang="ja">$&</i>');
+/* what the signs in a 型 stand for: only the ones it has */
+const eiLeg = en => { const a = [[/\bS\b/, 'S', '主語'], [/\bV\b/, 'V', '動詞'], [/\bdo\b/, 'do', '動詞の原形'], [/\[/, '[ ]', '入れかえてもよい形'], [/\(/, '( )', 'なくてもよい所']].filter(x => x[0].test(en)); return a.length ? `<dl class="ei-leg">${a.map(x => `<div><dt lang="en">${x[1]}</dt><dd>${x[2]}</dd></div>`).join('')}</dl>` : ''; };
+const eiRow = (id, sub = '') => `<button class="kc-xr ei-xr" data-act="eiSheet" data-id="${id}">${eiState(id)}<span><b lang="en">${id[0] === 'p' ? eiPat(eiName(id)) : esc(eiName(id))}</b><small>${sub || esc(eiMean(id))}</small></span></button>`;
+/* the sets: a group of 型; ten 名詞 or 表現 */
+const eiGP = g => [...EI_P.values()].filter(p => p.g === g).map(p => p.id);
+const eiWBlk = k => { const a = (EIS[k] || []).map(x => x[0]), o = []; for (let i = 0; i < a.length; i += EI_BLK) o.push(a.slice(i, i + EI_BLK)); return o; };
+const eiSetIds = key => key[0] === 'g' ? eiGP(+key.slice(1)) : eiWBlk(key[0])[+key.slice(1)] || [];
+const eiSetName = key => key[0] === 'g' ? EIS.G[+key.slice(1)][0] : `${key[0] === 'N' ? '名詞' : '表現'} ${+key.slice(1) * EI_BLK + 1}〜${+key.slice(1) * EI_BLK + eiSetIds(key).length}`;
+const eiKeys = () => (EIS.G || []).map((_, i) => `g${i}`), eiLeft = key => eiSetIds(key).filter(id => !eiGot(id));
+const eiSets = () => [...eiKeys(), ...['N', 'E'].flatMap(k => eiWBlk(k).map((_, i) => k + i))], eiUnit = key => key[0] === 'g' ? 'の型' : '';
+/* what one go takes: five not learned yet; the last one or two with learned ones between them, so that a question is not followed by its own twin */
+const eiTake = key => { const all = eiSetIds(key), left = eiLeft(key); return !left.length ? shuffle(all).slice(0, 5) : left.length > 2 ? left.slice(0, 5) : [...left, ...shuffle(all.filter(id => !left.includes(id)))].slice(0, 3); };
+const eiSetT = key => `${eiSetName(key)}、${eiTake(key).length}つ${eiUnit(key)}`;
+/* where to go on: the set touched last if it is not finished, else the next of its kind (名詞, 表現), else the next group of 型, else what is left */
+function eiNow(){ const ks = eiSets(), last = ks.reduce((a, k) => (eiE(k).a || 0) > (a ? eiE(a).a || 0 : 0) ? k : a, null), open = k => eiLeft(k).length > 0; return last && open(last) ? last : last && last[0] !== 'g' && ks.find(k => k[0] === last[0] && open(k)) || ks.find(open) || null; }
+const eiTabs = () => [['p', '型'], ['w', '名詞・表現'], ['s', '文を書く']].filter(([k]) => k !== 's' || EI_S.size);
+function viewEi(){
+  if (route.epg) return viewEiList(route.epg);
+  const st = eiStat([...EI_P.keys()]), any = st.m + st.r > 0 || [...EI_W.keys()].some(id => eiE(id).n), due = eiDue(), sd = eiSDue().length, key = eiNow(), tab = route.etab || 'p', sNext = eiSNext();
+  const top = due.length ? `<p class="k-hero-title"><span class="pre">復習</span><span class="nu"><span class="n">${due.length}</span><span class="unit">個</span></span></p><p class="k-hero-sub">${kPhrases('忘れたころに、もう一度')}</p>` : sd ? `<p class="k-hero-title"><span class="pre">もう一度書く</span><span class="nu"><span class="n">${sd}</span><span class="unit">文</span></span></p><p class="k-hero-sub">${kPhrases('見本を見ないで書けるか')}</p>` : any ? `<p class="k-hero-title"><span class="pre">覚えた型</span><span class="nu"><span class="n">${st.m}</span><span class="unit">/ ${st.n}</span></span></p><p class="k-hero-sub">${EI_W.size ? `名詞と表現は${[...EI_W.keys()].filter(eiGot).length} / ${EI_W.size}` : ''}</p>` : `<p class="k-hero-title"><span class="big">英作文</span></p><p class="k-hero-sub">${kPhrases('型に、名詞と表現を入れて書く')}</p>`;
+  const go = due.length ? ['eiRev', '', '復習をやる', `${Math.min(10, due.length)}問`] : sd ? ['eiWrite', sNext, '文を書く', '前に書いた文'] : key ? ['eiSet', key, any ? '続きから' : 'はじめる', esc(eiSetT(key))] : ['eiWrite', sNext || '', '文を書く', '型を組み合わせる'];
+  const seg = eiTabs().map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" data-act="eiTab" data-t="${k}"><span>${t}</span></button>`).join('');
+  return `${studyHead()}<div class="k-kch" style="--hero-bg:var(--d-ei)"><section class="k-first gr-first"><article class="k-hero book-ei" aria-label="英作文"><div class="k-hero-top">${eiCover('hero')}<div class="k-hero-txt">${top}</div></div>${any && !due.length && !sd ? grSegs(st, false).replace('のポイント', 'の型') : ''}
+    <div class="k-hero-act"><button class="k-play" data-act="${go[0]}" data-id="${go[1]}">${K_ICO.play}<span class="k-play-t"><span class="k-play-main">${go[2]}</span><span class="k-play-sub"><span class="ln">${kPhrases(go[3])}</span></span></span></button>
+      ${kActs([(due.length || sd) && key ? {act: 'eiSet', id: key, ico: K_ICO.play, t: '続きから', say: `続きから、${eiSetName(key)}`} : go[0] !== 'eiWrite' && sNext && {act: 'eiWrite', id: sNext, ico: EI_ICO.pen, t: '文を書く'}, {act: 'eiOwn', ico: EI_ICO.own, t: '自分の問題で'}])}</div></article></section>
+  <div class="k-sent" id="dksent" aria-hidden="true"></div><div class="k-segw"><div class="k-segc n3" role="tablist" aria-label="英作の中身">${seg}</div></div>
+  <div class="kc-pg">${tab === 'w' ? eiTabW(key) : tab === 's' ? eiTabS() : eiTabP(key)}</div></div>`;
+}
+const eiBlkOf = (key, w, now) => { const ids = eiSetIds(key), s = eiStat(ids), [name, kj] = key[0] === 'g' ? EIS.G[+key.slice(1)] : [eiSetName(key), +key.slice(1) + 1]; return kcBlk('eiSetSheet', key, kcRing(s.f, kj, s.m === s.n ? ' on' : ''), name, eiSubT(s, w ? eiTu(s.n, w) : `${s.n}個`) || (key[0] === 'g' ? eiTu(s.n, w) : `<span lang="en">${ids.slice(0, 3).map(id => esc(eiName(id))).join(', ')}</span>`), now ? 'ここから' : ''); };
+const eiAllRow = (id, t) => kGroup([kGo('eiList', t, '', '', ` data-id="${id}"`)]);
+const eiTabP = now => `<ul class="k-blist">${eiKeys().map(k => eiBlkOf(k, '型', k === now)).join('')}</ul>${eiAllRow('p', `${EI_P.size}の型を一覧で見る`)}`;
+const eiTabW = now => [['N', '名詞'], ['E', '表現']].filter(([k]) => EIS[k]?.length).map(([k, t]) => `<h2 class="kc-sec">${t}</h2><ul class="k-blist">${eiWBlk(k).map((_, i) => eiBlkOf(k + i, '', k + i === now)).join('')}</ul>${eiAllRow(k, `${t}${EIS[k].length}を一覧で見る`)}`).join('');
+/* 文を書く: by level, then コツ, then one's own */
+const eiSRow = s => { const e = eiE(s.id), st = !e.n ? '<i class="kc-st" role="img" aria-label="まだ"></i>' : e.k >= 2 ? `<i class="kc-st ok" role="img" aria-label="書けた">${QI.check}</i>` : '<i class="kc-st hf" role="img" aria-label="もう一度"></i>'; return `<button class="kc-xr ei-sr" data-act="eiWrite" data-id="${s.id}">${st}<span><b>${esc(s.ja)}</b></span></button>`; };
+const eiOwns = () => Object.entries(S.eis || {}).filter(([k, e]) => k[0] === 'u' && e?.j).sort((a, b) => b[1].u - a[1].u);
+const eiOwnRow = ([k, e]) => `<button class="kc-xr ei-sr" data-act="eiOwnOpen" data-id="${k}"><span><b>${esc(e.j)}</b><small>${e.t ? `<span lang="en">${esc(e.t)}</span>` : '英語はまだ'}</small></span></button>`;
+function eiTabS(){
+  const own = eiOwns(), due = eiSDue(), lv = ['k', 'h', 't'].map(k => { const a = [...EI_S.values()].filter(s => s.lv === k && !due.includes(s.id)); return a.length ? `<h2 class="kc-sec">${EI_LV[k]}<small>${{k: '短い1文', h: '長めの1文', t: '2文から4文'}[k]}</small></h2><div class="kc-xl">${a.map(eiSRow).join('')}</div>` : ''; }).join('');
+  const m = EI_M.size ? `<h2 class="kc-sec">言いかえのコツ<small>英語にできない日本語を、できる日本語に</small></h2><ul class="k-blist">${[...EI_M.values()].map(x => { const b = eiE(x.id).b; return kcBlk('eiLec', x.id, kcRing(b == null ? 0 : b / 100, x.kj, b === 100 ? ' on' : ''), x.name, b == null ? esc(x.sub) : `最高${b}%`); }).join('')}</ul>` : '';
+  return `${due.length ? `<h2 class="kc-sec">今日、もう一度書く</h2><div class="kc-xl">${due.map(id => eiSRow(EI_S.get(id))).join('')}</div>` : ''}${own.length ? `<h2 class="kc-sec">自分の問題</h2><div class="kc-xl">${own.slice(0, 3).map(eiOwnRow).join('')}</div>${own.length > 3 ? eiAllRow('u', `${own.length}問を全部見る`) : ''}` : ''}${lv}${m}`;
+}
+/* everything on one page, to look back over: the English can be covered */
+function viewEiList(k){
+  const back = `<button class="k-hit44 k-back" data-act="eiBack" aria-label="英作にもどる"><span class="k-circ">${K_BACK}</span></button>`, p = k === 'p';
+  if (k === 'u') { const a = eiOwns(), t = '自分の問題'; return `<div class="k-dpage" style="--hero-bg:var(--d-ei)"><section class="k-dh" aria-label="${t}"><div class="k-dh-top">${back}</div><h1 class="k-dh-t">${t}</h1><p class="k-dh-meta">${a.length ? `${a.length}問、新しい順` : 'まだない'}</p></section><div class="k-sent" id="dksent" aria-hidden="true"></div><div class="kc-pg"><div class="kc-xl ei-l0">${a.map(eiOwnRow).join('')}</div></div><header class="k-mini" inert><div class="k-mini-in">${back}<p class="k-mini-t">${t}</p><div class="k-dh-r"></div></div></header></div>`; }
+  const t = p ? `${EI_P.size}の型` : `${k === 'N' ? '名詞' : '表現'}${EIS[k].length}`, s = eiStat(p ? [...EI_P.keys()] : EIS[k].map(x => x[0])), hide = !!route.ehide;
+  const row = id => `<button class="kc-xr ei-xr ei-ja" data-act="eiSheet" data-id="${id}">${eiState(id)}<span><b>${esc(eiMean(id))}</b><small lang="en"${hide ? ' aria-hidden="true"' : ''}>${p ? eiPat(eiName(id)) : esc(eiName(id))}</small></span></button>`;
+  const body = p ? EIS.G.map(([n], i) => `<h2 class="kc-sec">${esc(n)}</h2><div class="kc-xl">${eiGP(i).map(row).join('')}</div>`).join('') : `<div class="kc-xl ei-l0">${EIS[k].map(x => row(x[0])).join('')}</div>`;
+  return `<div class="k-dpage" style="--hero-bg:var(--d-ei)"><section class="k-dh" aria-label="${t}"><div class="k-dh-top">${back}</div><h1 class="k-dh-t">${t}</h1><p class="k-dh-meta">${s.m ? `覚えた${s.m}` : p ? 'どの話題でも使える文の骨組み' : '型の空きに入れる言葉'}</p></section>
+  <div class="k-sent" id="dksent" aria-hidden="true"></div><div class="k-segw"><div class="k-segc" role="tablist" aria-label="見せ方"><button role="tab" aria-selected="${!hide}" data-act="eiHide" data-t=""><span>全部見せる</span></button><button role="tab" aria-selected="${hide}" data-act="eiHide" data-t="1"><span>英語をかくす</span></button></div></div>
+  <div class="kc-pg${hide ? ' ei-hide' : ''}">${hide ? '<p class="ei-tip">押している間だけ、英語が見える</p>' : p ? eiLeg([...EI_P.values()].map(x => x.en).join(' ')) : ''}${body}</div><header class="k-mini" inert><div class="k-mini-in">${back}<p class="k-mini-t">${t}</p><div class="k-dh-r"></div></div></header></div>`;
+}
+/* a set's sheet */
+function eiSetSheet(key){
+  const ids = eiSetIds(key), s = eiStat(ids), left = eiLeft(key).length, p = key[0] === 'g', n = eiTake(key).length;
+  openSheet(`<div class="bs-top"><span class="k-badge" aria-hidden="true">${kcRing(s.f, p ? EIS.G[+key.slice(1)][1] : +key.slice(1) + 1, s.m === s.n ? ' on' : '')}</span><div class="bs-t"><span class="dk-pre">英作</span><h3>${esc(eiSetName(key))}</h3></div><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
+    <div class="kc-xl in">${ids.map(id => eiRow(id)).join('')}</div>
+    <div class="gr-pgo"><button class="btn btn-primary btn-block btn-go" data-act="eiSet" data-id="${key}">${I.play}${!left ? 'もう一度とく' : s.m + s.r ? '続きから' : 'はじめる'}<small>${n}つ、${n * 2}問</small></button></div>`);
+}
+const eiB = s => esc(s).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
+const eiExs = a => `<div class="gr-e ei-e">${a.map(e => `<div><p lang="en">${eiB(e.en)}</p><small>${esc(e.ja)}</small></div>`).join('')}</div>`;
+const eiTrap = a => a.length ? kcSec('減点されやすい所', `<div class="ei-tr">${a.map(t => `<div><p lang="en"><s>${esc(t[0])}</s></p><p lang="en"><b>${esc(t[1])}</b></p><small>${esc(t[2])}</small></div>`).join('')}</div>`) : '';
+const eiUse = a => a?.length ? kcSec('いっしょに使う形', `<div class="kc-s">${a.map(u => `<div><b lang="en">${esc(u[0])}</b><span>${esc(u[1])}</span></div>`).join('')}</div>`) : '';
+const eiNear = a => a.length ? kcSec('似た型とのちがい', a.map(n => `<button class="kc-xr ei-xr ei-in" data-act="eiSheet" data-id="${n[0]}"><span><b lang="en">${eiPat(eiName(n[0]))}</b><small>${esc(n[1])}</small></span></button>`).join('')) : '';
+/* in the middle of something: its sheets are to read, nothing new starts over it */
+const eiBusy = () => !!EI && EI.v !== 'end' && EI.v !== 'home';
+/* one 型, one 名詞 or 表現: what it is for, its sentences, what goes wrong */
+function eiSheet(id){
+  if (!EI_P.has(id) && !EI_W.has(id)) return;
+  eiWith([eiFile(id)], () => { const x = eiX(id), p = id[0] === 'p', st = eiGot(id) ? `覚えた、次は${ivlText(Math.max(0, eiE(id).nx - dayIdx()))}` : '';
+    openSheet(`<div class="sheet-h kc-xh"><div><h3 lang="en" class="ei-ph">${p ? eiPat(eiName(id)) : esc(eiName(id))}</h3><p>${esc(eiMean(id))}</p></div><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
+      <div class="kc kc-xs">${st ? `<p class="kc-xst">${st}</p>` : ''}${p ? `<section class="kc-x"><p>${esc(x.core)}</p></section>${kcSec('例文', eiExs([{ja: x.ex0[0], en: x.ex0[1]}, ...x.ex]))}${x.cue?.length ? kcSec('この日本語を見たら', `<p class="ei-cue">${x.cue.map(c => `<span>${esc(c)}</span>`).join('')}</p>`) : ''}${eiTrap(x.trap)}${eiNear(x.near)}` : `${eiUse(x.use)}${kcSec('例文', eiExs([x]))}${eiTrap([[x.opts[1], x.opts[0], x.ng[0]]])}<section class="kc-x"><p>${esc(x.tip)}</p></section>`}</div>
+      ${eiBusy() ? '' : `<div class="gr-pgo"><button class="btn btn-primary btn-block" data-act="eiOne" data-id="${id}">${eiN(id)}問とく</button></div>`}`); });
+}
+
+/* --- the screen: EI {v: 'q' | 'end' | 'w' (a 文) | 'cmp' | 'own' | 'lec', …} --- */
+let EI = null, EI_UNDO = null;
+const eiGo = fn => { kcHold(); if (!EI) { EI = {v: 'home'}; openScreen(); fitCheck(); } closeSheet(); fn(); };
+const eiTop = (mid, flag, b = EI.see || EI.v === 'cmp') => `<div class="qtop"><button class="iconbtn qx${b ? ' gr-bk0' : ''}" data-act="eiX" aria-label="${b ? 'もどる' : 'やめる'}"><span>${b ? K_BACK : QI.x}</span></button>${mid}${flag ? `<button class="iconbtn qx qrep" data-act="eiRep" aria-label="この問題を報告"><span>${QI.flag}</span></button>` : '<span></span>'}</div>`;
+/* a question: {id, i, t: 'p' which 型, then its sentence | 'f' the right form | 'o' its sentence | 'm' a コツ's, x: its content, o: the choices, c: the 型 chosen, w: the pieces put in, b: the pieces, a: null | '' わからない | the answer} */
+function eiMk(id, i, card){
+  const X = eiX(id), t = id[0] === 'p' ? 'p' : id[0] === 'm' ? 'm' : i ? 'o' : 'f', x = t === 'p' ? X.ex[i] : t === 'm' ? X.q[i] : X;
+  return {id, i, t, x, card: !!card && t === 'p' && !eiE(id).n, o: t === 'p' ? shuffle([id, ...x.mix]) : t === 'o' ? null : shuffle(x.opts), c: null, w: [], b: x.ch ? grScr(x.ch) : null, a: null, g0: eiGot(id)};
+}
+const eiIdx = (id, run = []) => { const n = eiN(id), q = eiE(id).q ?? -1, was = run.filter(a => a.id === id).map(a => a.i), ord = Array.from({length: n}, (_, j) => (q + 1 + j) % n); return ord.find(i => !was.includes(i)) ?? ord[0]; };
+const eiJoin = a => a.join(' '), eiOrdOK = a => [a.x.ch, ...(a.x.alts || [])].some(c => eiJoin(c).toLowerCase() === a.a.toLowerCase());
+const eiOK = a => a.a != null && a.a !== '' && (a.t === 'p' ? a.c === a.id && eiOrdOK(a) : a.t === 'o' ? eiOrdOK(a) : a.a === a.x.opts[0]);
+const eiPlain = s => s.replace(/<\/?b>/g, '');
+function eiRun(Q, o){ EI = {v: 'q', i: 0, see: false, ...o, Q}; eiQ(true); }
+/* a set: each twice in two sentences (a 名詞, a 表現: its gap, then the whole), a new 型 with its card first; never the same one twice in a row */
+function eiSet(key){ const ids = eiTake(key); if (!ids.length) return;
+  eiWith([eiFile(ids[0])], () => { eiPut(key, {a: Date.now()}); eiGo(() => { const one = ids.map(id => eiMk(id, eiIdx(id), true)), two = shuffle(ids); if (two.length > 1 && two[0] === ids.at(-1)) two.push(two.shift()); eiRun([...one, ...two.map(id => { const n = eiN(id), i = one.find(a => a.id === id).i; return eiMk(id, (i + 1) % n); })], {kind: 'set', key}); }); ga('eis_set', {id: key}); }); }
+function eiRev(){ const ids = eiDue().slice(0, 10); if (ids.length) eiWith(ids.map(eiFile), () => eiGo(() => eiRun(shuffle(ids).map(id => eiMk(id, eiIdx(id))), {kind: 'rev'}))); }
+const eiSentH = (x, fill) => fill ? eiB(x.en).replace('<b>', '<span class="kc-fill">').replace('</b>', '</span>') : esc(x.en).replace(/&lt;b&gt;.*?&lt;\/b&gt;/, '<span class="kc-gap" role="img" aria-label="空所"></span>');
+const eiOrder = a => `<div class="gr-slot ei-slot" lang="en"><div class="gr-box" role="group" aria-label="作った文"><div>${a.w.map(k => `<button class="gr-w" data-act="eiOff" data-i="${k}">${esc(a.b[k])}</button>`).join('')}</div><div class="gr-gh" aria-hidden="true">${a.b.map(w => `<span class="gr-w">${esc(w)}</span>`).join('')}</div></div></div><div class="gr-bank" lang="en">${a.b.map((w, k) => `<button class="gr-w${a.w.includes(k) ? ' off' : ''}" data-act="eiAdd" data-i="${k}"${a.w.includes(k) ? ' tabindex="-1" aria-hidden="true"' : ''}>${esc(w)}</button>`).join('')}</div>`;
+const eiRowsOf = (h, ids) => ids?.length ? kcSec(h, `<div class="ei-rows">${ids.map(id => eiRow(id)).join('')}</div>`) : '';
+const eiNote = a => `<div class="ei-note${a.c === a.id ? '' : ' ng'}">${a.gv ? '' : `<p>${a.c === a.id ? `${QI.check}合っている` : `${a.c ? QI.cross : ''}ここで使うのは、この型`}</p>`}<b lang="en">${eiPat(eiName(a.id))}</b><small>${a.c === a.id ? esc(eiMean(a.id)) : esc(a.x.why)}</small></div>`;   // gv: the 型 was given, not chosen
+const EI_Q = {p: 'どの型で書く？', o: '並べて、文にする', f: '空所に入るのは？', m: '英語にしやすい言いかえは？'};
+function eiQ(top){
+  const a = EI.Q[EI.i], {x, t} = a, d = a.a !== null, n = EI.Q.length, ok = d && eiOK(a), pick = t === 'f' || t === 'm' || (t === 'p' && a.c === null), en = x.en ? eiPlain(x.en) : '';
+  if (a.card && !d) return eiCardQ(a);
+  const segs = kcSegs(EI.Q.map((q, i) => q.a !== null ? (eiOK(q) ? 'ok' : 'ng') : i === EI.i ? 'now' : ''));
+  const ja = t === 'm' ? esc(x.s).replace(/〈(.*?)〉/, '<u>$1</u>') : esc(x.ja);
+  const lab = o => t === 'p' ? `<em lang="en" class="ei-pe">${eiPat(eiName(o))}</em>` : `<em lang="${jaEn(o)}">${esc(o)}</em>`;
+  const opts = !pick && t !== 'f' && t !== 'm' ? '' : `<div class="choices">${a.o.map((o, i) => d ? kcOpt(o, x.opts[0], a.a, '') : `<button class="choice" data-act="eiPick" data-i="${i}"><span class="key">${i + 1}</span><span class="ctext">${lab(o)}</span></button>`).join('')}</div>`;
+  const stage = `<p class="gr-hint ei-ja">${ja}</p>${t === 'f' ? `<p class="gr-st" lang="en">${eiSentH(x, d)}</p>` : ''}${t === 'p' && a.c !== null ? eiNote(a) : ''}${!pick && !d && a.b ? eiOrder(a) : ''}`;
+  const foot = pick ? kcFoot(false, 'eiNo', '', false, '', '') : a.b && !d ? `<div class="kc-go"><div class="gr-tools"><button data-act="eiUndo" aria-label="1つもどす"${a.w.length ? '' : ' disabled'}>${QI.undo}<em>1つもどす</em></button><button data-act="eiNo">わからない</button></div><button class="btn btn-primary btn-block" data-act="eiOrd"${a.w.length === a.b.length ? '' : ' disabled'}>答え合わせ</button></div>` : '';
+  kcDraw(`${eiTop(grCount(EI.i + 1, n, '問'), true)}${segs}<div class="qhead"><span class="obi-tag" style="--bk:var(--c-ei)">英作</span><span class="qtype">${EI_Q[t === 'p' && a.c !== null ? 'o' : t]}</span></div>${d ? eiAnsSheet(a, ok, en) : ''}<div class="kc-q"${d ? ' inert' : ''}><div class="kc-stage">${stage}</div>${opts}${foot}</div>`, 'grq eiq', !!top);
+  if (a.b) { const s = $('#screen'); if (s.scrollHeight > s.clientHeight + (document.documentElement.classList.contains('vshort') ? 1 : 12)) $('.gr-gh', s)?.remove(); }
+  EI.lock = performance.now() + 250;
+}
+function eiAnsSheet(a, ok, en){
+  const {x, t, id} = a, X = eiX(id), next = EI.see ? '結果にもどる' : EI.i + 1 < EI.Q.length ? '次へ' : '結果を見る', base = {ok, dk: a.a === '', act: 'eiNext', next, still: EI.see};
+  const full = () => `${qaT(eiB(x.en).replace(/<(\/?)b>/g, '<$1u>'), en.length)}<p class="cmp-m">${esc(x.ja)}</p>`, rest = h => `<div class="ei-rest">${h}</div>`;
+  const own = !ok && a.a ? `<span class="cmp-dk en" lang="en">${esc(a.a[0].toUpperCase() + a.a.slice(1))}</span>` : '';
+  if (t === 'm') { const no = !ok && a.a ? x.ng[x.opts.indexOf(a.a) - 1] : null; return qaSheet({...base, right: `<p class="cmp-t"><b>${esc(x.opts[0])}</b></p>`, mine: !ok && a.a ? `<s>${esc(a.a)}</s>` : '', no: no ? (no[0] === 'かたい' ? `意味は合っている。でも、英語にしにくい。${no[1]}` : no[1]) : '', why: x.why, rest: rest(kcSec('英語にすると', `<p lang="en" class="ei-en">${esc(x.en)}</p>`))}); }
+  if (t === 'f') { const j = x.opts.indexOf(a.a) - 1; return qaSheet({...base, right: full(), mine: !ok && a.a ? `<s lang="en" class="en">${esc(a.a)}</s>` : '', no: ok || !a.a ? '' : x.ng[j], why: x.tip, rest: rest(`${kcSec('ほかがだめな理由', x.opts.slice(1).map((c, i) => c === a.a ? '' : `<div class="kc-o"><b lang="en">${esc(c)}</b><p>${esc(x.ng[i])}</p></div>`).join(''))}<div class="gr-key"><div class="gr-pn"><h2 lang="en">${esc(eiName(id))}</h2></div><p>${esc(eiMean(id))}</p></div>${eiUse(X.use)}${eiRowsOf('使った型', x.p)}`)}); }
+  const words = [...(x.n || []), ...(x.e || [])];
+  if (t === 'o') return qaSheet({...base, right: full(), mine: own, why: x.tip, rest: rest(`<div class="gr-key"><div class="gr-pn"><h2 lang="en">${esc(eiName(id))}</h2></div><p>${esc(eiMean(id))}</p></div>${eiUse(X.use)}${eiRowsOf('使った型', x.p)}`)});
+  const slip = a.c !== id, ord = eiOrdOK(a);   // the 型 wrong, the sentence right after it was shown
+  return qaSheet({...base, right: full(), mine: slip && a.c ? `<s lang="en" class="en">${esc(eiName(a.c))}</s>${a.a && !ord ? own : ''}` : own, no: slip && a.a && ord ? '型がわかったあとの文は、正しく作れた' : '', why: x.why,
+    rest: rest(`<div class="gr-key"><div class="gr-pn"><h2 lang="en">${eiPat(eiName(id))}</h2></div><p>${esc(eiMean(id))}</p></div><section class="kc-x"><p>${esc(X.core)}</p></section>${eiRowsOf('使った名詞と表現', words)}${eiRowsOf('組み合わせた型', x.p)}${eiTrap(X.trap)}${eiNear(X.near)}`)});
+}
+/* a 型 met for the first time: what it is, one sentence, what goes wrong */
+function eiCardQ(a){
+  const X = eiX(a.id), p = EI_P.get(a.id);
+  kcDraw(`${eiTop(grCount(EI.i + 1, EI.Q.length, '問'), true)}${kcSegs(EI.Q.map((q, i) => q.a !== null ? (eiOK(q) ? 'ok' : 'ng') : i === EI.i ? 'now' : ''))}<div class="gr-lec ei-card"><p class="gr-from">新しい型</p><h2>${esc(p.ja)}</h2><p class="ei-pt" lang="en">${eiPat(p.en)}</p>${[...EI_P.keys()].filter(id => eiE(id).n).length < 10 ? eiLeg(p.en) : ''}<p class="p">${esc(X.core)}</p>${eiExs([{ja: X.ex0[0], en: X.ex0[1]}])}${X.trap[0] ? `<div class="ei-tr one"><div><p lang="en"><s>${esc(X.trap[0][0])}</s></p><p lang="en"><b>${esc(X.trap[0][1])}</b></p><small>${esc(X.trap[0][2])}</small></div></div>` : ''}</div>
+    <div class="kc-go"><button class="btn btn-primary btn-block" data-act="eiCardOn">ほかの文で書いてみる</button></div>`, 'gr-lecw', true);
+  EI.lock = performance.now() + 250;
+}
+const eiCur = () => EI?.v === 'q' && !EI.see && performance.now() >= (EI.lock || 0) ? EI.Q[EI.i] : null;
+function eiDone(a, v){
+  a.a = v; const ok = eiOK(a); if (a.t !== 'm') eiAnswered(a.id, a.i, ok, EI.kind === 'one'); kgAdd(1, EI.Q); sfx(ok ? 'ok' : 'ng'); haptic(ok); eiQ(true); srSay(`${ok ? '正解' : v === '' ? '答え' : '不正解'}。${a.x.en ? eiPlain(a.x.en) : ''}`);
+}
+function eiPick(i){   // -1 = わからない
+  const a = eiCur(); if (!a || a.a !== null) return; const v = i < 0 ? '' : a.o[i];
+  if (a.t === 'p' && a.c === null) { a.c = v; const ok = v === a.id; sfx(ok ? 'ok' : 'ng'); haptic(ok); eiQ(true); return srSay(`${ok ? '合っている' : `ここで使うのは ${eiName(a.id)}`}。並べて文にする`); }
+  eiDone(a, v);
+}
+function eiWord(f){ const a = EI?.v === 'q' && !EI.see && EI.Q[EI.i]; if (!a || !a.b || a.a !== null || (a.t === 'p' && a.c === null) || performance.now() < (EI.lock || 0)) return; f(a); haptic(true); eiQ(false); EI.lock = 0; ($('.gr-bank .gr-w:not(.off)') || $('[data-act=eiOrd]'))?.focus({preventScroll: true}); srSay(a.w.map(k => a.b[k]).join(' ') || '空'); }
+function eiNext(){ if (EI?.v !== 'q' || performance.now() < (EI.lock || 0) || EI.Q[EI.i].a === null) return; if (EI.see) return eiRes(true); if (++EI.i < EI.Q.length) return eiQ(true); sfx('done'); flush(); ga('eis_done', {kind: EI.kind, n: EI.Q.length, ok: EI.Q.filter(eiOK).length}); if (EI.kind === 'lec') { const b = Math.round(EI.Q.filter(eiOK).length / EI.Q.length * 100); eiPut(EI.m, {b: Math.max(eiE(EI.m).b || 0, b), l: dayIdx()}); } eiRes(); }
+function eiRes(back){
+  kcHold(); EI.v = 'end'; EI.see = false; const {Q, kind, key} = EI, bad = [...new Set(Q.filter(a => !eiOK(a)).map(a => a.id))], left = key ? eiLeft(key).length : 0, now = key && !left ? eiNow() : null, due = kind === 'rev' ? eiDue().length : 0, sn = eiSNext(), n5 = left ? eiTake(key).length : 0;
+  const go = kind === 'lec' ? (sn ? {a: 'eiWrite', id: sn, t: '文を書いてみる', s: ['言いかえてから、英語にする']} : null) : bad.length && !EI.redo ? {a: 'eiAgain', t: 'まちがえた所をもう一度', s: kind === 'one' ? [] : [bad.every(id => id[0] === 'p') ? 'ちがう文で' : '形を変えて'], n: bad.length} : left ? {a: 'eiSet', id: key, t: '続きへ', s: [`${esc(eiSetName(key))}、あと${eiTu(left, key[0] === 'g' ? '型' : '')}`], n: n5 * 2} : now ? {a: 'eiSet', id: now, t: '次へ', s: [esc(eiSetName(now))]} : due ? {a: 'eiRev', t: '復習を続ける', s: [`${Math.min(10, due)}問`], n: Math.min(10, due)} : sn ? {a: 'eiWrite', id: sn, t: '文を書く', s: ['型を組み合わせる']} : null;
+  const row = a => a.t === 'm' ? [`<span class="w" lang="ja">${esc(a.x.opts[0])}</span>`, ''] : [`<span class="w st" lang="en">${esc(eiPlain(a.x.en))}</span>`, `<span class="m fm" lang="en">${esc(eiName(a.id))}</span>`];
+  rsDraw({top: eiTop('', false), cover: eiCover('hero'), Q, y: eiOK, act: 'eiSee', row, tm: a => a.t !== 'm' && !eiGot(a.id) && !eiE(a.id).k && !!eiE(a.id).n, got: a => a.t !== 'm' && !a.g0 && eiGot(a.id), note: key && !left ? `「${esc(eiSetName(key))}」は全部覚えた` : '', go, out: ['eiX', route.tab === 'eis' ? '英作へもどる' : 'ホームへ']});
+  if (back === true) rsBack(EI.y);
+  EI.lock = performance.now() + 250;
+}
+
+/* --- 文を書く: the 日本語 with its hard parts to press, one's own English (typed, or on paper), then the two models side by side --- */
+const eiSNext = () => { const due = eiSDue(); if (due.length) return due[0]; const st = eiStat([...EI_P.keys()]), lv = st.m >= 60 ? 'kht' : st.m >= 25 ? 'kh' : 'k', a = [...EI_S.values()].filter(s => !eiE(s.id).n); return (a.find(s => lv.includes(s.lv)) || a[0] || [...EI_S.values()].sort((x, y) => (eiE(x.id).nx || 0) - (eiE(y.id).nx || 0))[0])?.id || ''; };   // all written, none due: the one whose day comes first
+const EI_DR = 'kiwami.eidraft';   // what is being written, kept at every letter: {a 文's id: its English, 'own:' + the id of one's own question or '': {j, t}}
+const eiDraft = (id, v) => { let d = {}; try { d = JSON.parse(lsGet(EI_DR) || '{}') || {}; } catch(e) {} if (v === undefined) return d[id] || ''; if (v) d[id] = typeof v === 'string' ? v.slice(0, 1200) : v; else delete d[id]; lsSet(EI_DR, JSON.stringify(d)); return v; };
+const eiNoDraft = () => { EI_UNDO = null; try { localStorage.removeItem(EI_DR); } catch(e) {} };   // another account, or a reset
+function eiWrite(id){ if (!EI_S.has(id)) return; eiWith(['s', 'c'], () => { eiGo(() => { EI = {v: 'w', id, x: EIS_B.s[id], t: eiDraft(id), op: {}, on: -1, bits: 0, plan: false}; eiW(true); }); ga('eis_write', {id}); }); }
+const eiHard = x => x.parts.filter(p => typeof p === 'object');   // every part can be pressed: a hard one (q) asks first, then the やさしい日本語, then the English; the others go to the English
+const eiTa = (id, v, ph) => `<textarea class="textarea ei-ta" id="${id}" rows="4" maxlength="1200" lang="en" autocapitalize="sentences" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${ph}" aria-label="${ph}">${esc(v)}</textarea>`;
+function eiW(top){
+  const {x, on, op} = EI, hs = eiHard(x); let j = -1;
+  const ja = x.parts.map(p => { if (typeof p === 'string') return esc(p); j++; return `<span class="ei-hp${p.q ? '' : ' ez'}${on === j ? ' on' : ''}" role="button" tabindex="0" data-act="eiPart" data-i="${j}" aria-expanded="${on === j}">${esc(p.t)}</span>`; }).join(''), h = hs[on], s = op[on] || 0;
+  const hint = !h ? '' : !h.q ? `<div class="ei-hint" role="status"><p class="q">${esc(h.t)}</p>${s ? `<p class="n" lang="${jaEn(h.en)}">${esc(h.en)}</p>` : '<button data-act="eiMore">英語を見る</button>'}</div>` : `<div class="ei-hint" role="status"><p class="q">${esc(h.q)}</p>${s ? `<p class="e">${esc(h.e)}</p>` : ''}${s > 1 ? `<p class="n" lang="${jaEn(h.en)}">${esc(h.en)}</p>` : ''}${s < 2 ? `<button data-act="eiMore">${s ? '英語を見る' : 'やさしい日本語を見る'}</button>` : ''}</div>`;
+  kcDraw(`${eiTop('<p class="qcount">文を書く</p>', true)}<div class="ei-w"><div class="ei-src"><p class="ei-ja2">${ja}</p>${hint || (hs.length ? '<p class="ei-tip">止まった所を押すと、ヒントが出る</p>' : '')}</div>
+    ${eiTa('eita', EI.t, 'ここに英語を書く')}
+    <div class="ei-btn"><button class="btn btn-ghost" data-act="eiPaper">紙に書いた</button><button class="btn btn-primary" data-act="eiCmp"${EI.t.trim() ? '' : ' disabled'}>見本とくらべる</button></div>
+    ${EI.plan ? `<section class="ei-plan"><h3>見本で使った型</h3>${x.plan.map(id => eiRow(id)).join('')}${x.words?.length ? `<h3>見本で使った名詞と表現</h3>${x.words.map(id => eiRow(id)).join('')}` : ''}</section>` : `<button class="kc-prev ei-pb" data-act="eiPlan">使える型を見る</button>`}</div>`, 'eiw', !!top);
+}
+document.addEventListener('input', e => { const t = e.target; if (t.id === 'eita' && EI) { EI.t = t.value; if (EI.v === 'w') eiDraft(EI.id, EI.t.trim() ? EI.t : ''); const b = $('[data-act=eiCmp]'); if (b) b.disabled = !EI.t.trim(); } else if (t.id === 'eija' && EI) { if (EI.t.trim() && eiCut(EI.t) !== EI.b.t) eiOwnSave(true); EI.j = t.value; const b = $('[data-act=eiFind]'); if (b) b.disabled = EI.j.trim().length < 4; } if (EI?.v === 'own' && (t.id === 'eita' || t.id === 'eija')) eiDraft('own:' + EI.id, EI.j.trim() || EI.t.trim() ? {j: EI.j.slice(0, 1200), t: EI.t.slice(0, 1200), u: EI.b.u} : ''); });
+/* the words the 辞書 leaves out: small ones, numbers, past forms */
+const EI_KNOWN = new Set('anyone anything awoke beaten became burnt cannot could couldn crept doesn doing dreamt eight eighteen eighty eleven everybody everyone everything fifteen fifty forty fourteen going hadn haven herself himself hundred islander itself kneel knelt learnt mightn million misled mustn myself needn ninety nineteen nobody nothing ourselves proven rebuild rebuilt retell retold seven seventeen seventy shall shone should shouldn sixteen sixty slept somebody someone something spite sprang sprung swept swollen tenth their theirs themselves these thirteen thirty those thousand three twelve twenty warehouse weren where which whose would wouldn wring wrung yours yourself yourselves airline blackout carelessness conditioner practise practised practising judgement enrol enrolment fulfil fulfilment skilful skilfully behavioural marvellous sceptical pyjamas rewrote rewritten overtaken overtook outgrown outgrew whomever oughtn onsen matcha natto'.split(' '));
+/* the places worth another look, in one's own English: written rules (EIS_B.c.r: 正規表現, what it is, why), then spelling (a word the 辞書 doesn't have, one letter from one it has).
+   They are never called wrong: some correct sentences look like these too */
+/* sentence by sentence, a.m. and U.S. not ending one, nor the words quoted in it ("Why?" he asked). No lookbehind anywhere here: iOS before 16.4 can't read the whole script then */
+const eiSents = t => t.replace(/\b(a\.m|p\.m|U\.S|U\.K|D\.C|etc|e\.g|i\.e|approx|Mr|Mrs|Ms|Dr|Jr|St|Co|Inc|Ltd|Prof|vs|No)\. +(?=[A-Za-z"])/g, '$1.\u0002').replace(/([.?!])\s+(?=[A-Za-z"])/g, '$1\u0001').replace(/([.?!]["'])\s+(?=[A-Z"])/g, '$1\u0001').split('\u0001').map(s => s.replace(/\u0002/g, ' '));
+/* British spellings, and -men: known when the form the 辞書 has is */
+const eiAlso = w => [w.replace(/men$/, 'man'), w.replace(/our(?=s?$|ed$|ing$|ful|ite|able|hood)/, 'or'), w.replace(/is(?=e[ds]?$|ing$|ation)/, 'iz'), w.replace(/ys(?=e[ds]?$|ing$)/, 'yz'), w.replace(/tre(?=s?$)/, 'ter'), w.replace(/ogue(?=s?$)/, 'og'), w.replace(/mme(?=s?$)/, 'm'), w.replace(/^(def|off|lic|pret)ence(?=s?$)/, '$1ense'), w.replace(/ll(?=ed$|ing$|er)/, 'l'), w.replace(/^grey/, 'gray')].filter(x => x !== w);
+function eiLook(text){
+  const out = [], T = text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim(), R = EIS_B.c.r; if (!T) return out;
+  if (/[ぁ-んァ-ヶ一-龠]/.test(T)) out.push(['日本語がまざっている', '英語にできるやさしい日本語に、先に言いかえる']);
+  for (const s of eiSents(T)) for (const r of R) {
+    r.re ||= new RegExp(r.r, r.f === '-' ? '' : r.f || 'i'); r.sk ||= r.k ? new RegExp(r.k, 'i') : null; const m = r.re.exec(s); if (!m || r.sk && r.sk.test(s) || out.some(o => o[3] === r.n)) continue;
+    const b = r.n === 242 || r.n === 255 ? s.split(/\s+/).slice(...(r.n === 242 ? [0, 3] : [-3])).join(' ') : m[0].trim(), at = T.indexOf(s) + m.index, end = at + m[0].length;
+    if (!out.some(o => Math.min(o[5], end) - Math.max(o[4], at) > .6 * Math.max(o[5] - o[4], end - at))) out.push([b, r.w, r.g, r.n, at, end]);   // the same words once
+  }
+  const {map} = dictIndex(), seen = new Set(), has = w => map.has(w) || EI_KNOWN.has(w) || EI_KNOWN.has(w.replace(/s$/, '')) || dictBases(w, true).some(b => map.has(b)), know = w => has(w) || eiAlso(w).some(has);
+  for (const w0 of T.match(/[A-Za-z]{5,}/g) || []) { const w = w0.toLowerCase(); if (seen.has(w) || /^[A-Z]/.test(w0) || know(w)) continue; seen.add(w); const k = [...map.keys()].filter(k => k[0] === w[0] && Math.abs(k.length - w.length) < 2 && /^[a-z]+$/.test(k) && osa(k, w, 1) <= 1); if (k.length === 1) out.push([w0, `つづりは ${k[0]} かもしれない`]); }
+  return out.slice(0, 6);
+}
+const eiLookH = a => a.length ? `<section class="kc-x ei-look"><h3>確かめたい所</h3><p class="ei-tip">正しい文に出ることもある</p>${a.map(([b, w, g]) => `<div class="kc-o"><b lang="${jaEn(b)}">${esc(b)}</b><p>${esc(w)}${g ? `<br><span lang="en">${esc(g)}</span>` : ''}</p></div>`).join('')}</section>` : '';
+function eiCmp(){ if (EI?.v !== 'w') return; kcHold(); const e = eiE(EI.id); EI.v = 'cmp'; EI.paper = !EI.t.trim(); EI.old = e.t && e.t !== EI.t.trim() ? [e.t, e.l] : null; EI.yes = EI.x.must.map(() => null); EI.look = EI.paper ? [] : eiLook(EI.t); eiC(true); }
+const eiAiRow = `<button class="kc-lg ei-ai" data-act="eiAi"><span><small>いつも使っている AI に見てもらう</small><b>採点のたのみ方をコピー</b></span><span class="r">${QI.chev}</span></button>`;
+function eiC(top){
+  const {x, yes, old} = EI, left = yes.filter(v => v === null).length, all = !left, no = all && yes.includes(0), model = (m, i) => `<div class="ei-md"><h4>見本${i + 1}</h4><p lang="en">${esc(m.en)}</p><p class="j">${esc(m.ja)}</p><small>${esc(m.n)}</small></div>`;
+  kcDraw(`${eiTop('<p class="qcount">見本とくらべる</p>', true)}<div class="ei-w"><p class="ei-ja2 sm">${esc(x.ja)}</p>${EI.paper ? '' : `<div class="ei-md me"><h4>あなたの英文</h4><p lang="en">${esc(EI.t.trim())}</p><button data-act="eiX">書き直す</button></div>`}${old ? `<div class="ei-md me"><h4>前に書いた英文${old[1] ? `、${endLabel(old[1])}` : ''}</h4><p lang="en">${esc(old[0])}</p></div>` : ''}${x.ans.map(model).join('')}
+    ${eiLookH(EI.look)}
+    <section class="kc-x ei-must"><h3>この内容は、英文に入っている？</h3>${x.must.map((m, i) => `<div><p>${esc(m[0])}<small lang="en">${esc(m[1])}</small></p><div role="group" aria-label="${esc(m[0])}"><button data-act="eiYes" data-i="${i}" data-v="1" aria-pressed="${yes[i] === 1}">はい</button><button data-act="eiYes" data-i="${i}" data-v="0" aria-pressed="${yes[i] === 0}">いいえ</button></div></div>`).join('')}</section>
+    ${kcSec('意味がずれた例', `<div class="ei-tr"><div><p lang="en">${esc(x.bad.en)}</p><small>${esc(x.bad.why)}</small></div></div>`)}
+    ${x.ng?.length ? eiTrap(x.ng) : ''}${eiRowsOf('見本で使った型', x.plan)}${eiRowsOf('見本で使った名詞と表現', x.words)}
+    ${x.w?.length ? kcSec('文に出てきた言葉', `<dl class="kc-w">${x.w.map(w => `<div><dt lang="en">${esc(w[0])}</dt><dd>${esc(w[1])}</dd></div>`).join('')}</dl>`) : ''}
+    ${EI.paper ? '' : eiAiRow}</div>
+    <div class="kc-go">${all ? `<div class="gr-two ei-two"><button class="btn ${no ? 'btn-primary' : 'btn-ghost'}" data-act="eiEnd" data-v="1">明日もう一度</button><button class="btn ${no ? 'btn-ghost' : 'btn-primary'}" data-act="eiEnd" data-v="2">書けた</button></div>` : `<button class="btn btn-primary btn-block" data-act="eiToMust">中身を確かめる<small>あと${eiTu(left)}</small></button>`}</div>`, 'eiw', !!top);
+}
+/* 書けた on its day (or for the first time): the next stage; before its day it is practice, and the day stays */
+function eiEnd(k){
+  if (EI?.v !== 'cmp') return; EI.v = 'done'; kcHold(); const {id} = EI, e = eiE(id), t = dayIdx(), early = k === 2 && e.k === 2 && e.nx > t, h = early ? e.h || 0 : k === 2 ? Math.min((e.h || 0) + 1, 4) : 0, nx = early ? e.nx : t + (k === 2 ? [3, 3, 10, 30, 90][h] : 1);
+  eiPut(id, {n: (e.n || 0) + 1, k, nx, h, l: t, x: (e.x || 0) | EI.bits, ...(EI.paper ? {} : {t: EI.t.trim().slice(0, 1200)})}); eiDraft(id, ''); kgAdd(1, {}); flush(); sfx('done'); closeScreen(); toast(k === 2 ? `記録した。次は${ivlText(nx - t)}` : '記録した。明日、もう一度出る');
+}
+/* what is given to the AI one uses: the question, one's own English, how to mark it */
+const eiAiText = (ja, en) => `大学入試の英作文を採点してください。\n\n【問題】次の日本語を英語にする。\n${ja}\n\n【私の英文】\n${en}\n\n【見てほしいこと】\n1. 日本語の中身で、落ちた所、ずれた所、足しすぎた所\n2. 文法、語の使い方、つづりのまちがいと、その理由\n3. 10点満点の点数と、点を引いた所\n4. 私の英文をなるべく残した直し\n高校生が書ける英語で直してください。正しい所は、直さないでください。`;
+
+/* --- 自分の問題で: any 日本語, the 型 its words point to (EIS_B.c.s: 正規表現), one's own English --- */
+/* EI.b: the question as the record has it. What is typed stays on the device at every letter (eiDraft) and goes to the record at a button, at ×, and, the English, before the 日本語 starts to change */
+const eiCut = v => (v || '').trim().slice(0, 1200), eiOwnB = id => { const e = id ? eiE(id) : {}; return {j: e.j || '', t: e.t || '', u: e.u || 0}; };
+const eiOwnId = () => { let n = Date.now(); while (S.eis?.['u' + n.toString(36)]) n++; return 'u' + n.toString(36); };
+function eiOwn(id){
+  if (!id && !eiDraft('own:') && eiOwns().length >= 100) return toast('100問たまっている。終わった問題を消すと、新しく書ける');
+  eiWith(['c', 'p'], () => {
+    const b = eiOwnB(id); let d = eiDraft('own:' + id);
+    if (d && id && b.u > (d.u || 0) && !(d.j?.trim() && eiFar(b.j, d.j)) && eiCut(d.t).length <= b.t.length) { d = ''; eiDraft('own:' + id, ''); }   // written further on another device since: that, not the old half of it
+    eiGo(() => { EI = {v: 'own', id, b, j: d?.j?.trim() ? d.j : b.j, t: d ? d.t ?? b.t : b.t, hit: null, look: null}; if (EI.j) EI.hit = eiSignals(EI.j); eiO(true); }); ga('eis_own');
+  });
+}
+/* another question, not a correction of the first: less than half of its pairs of letters in common, or one sentence taken out of several */
+const eiFar = (a, b) => { a = (a || '').trim(); b = (b || '').trim(); if (a && b.includes(a)) return false; if (/[。？！?!]./.test(a) && b.length < a.length * .8 && a.includes(b)) return true; const g = s => { s = s.replace(/[\s。、「」]/g, ''); const o = []; for (let i = 0; i < s.length - 1; i++) o.push(s.slice(i, i + 2)); return o; }, x = g(a), y = g(b); if (!x.length || !y.length) return x.length !== y.length; const r = [...y]; let n = 0; for (const p of x) { const i = r.indexOf(p); if (i >= 0) { n++; r.splice(i, 1); } } return 2 * n / (x.length + y.length) < .5; };
+/* the 型 a 日本語 points to, in the order their words stand. The rules go from the exact to the general: the first to take a place (half of the shorter one or more) keeps it. The same rule stands in 合図.py */
+/* the words shown for it: from the head of the word the match is in (a kanji or katakana after a kana), at most 6 letters before */
+const eiCueW = (s, at, end) => { let a = at; while (a > 0 && at - a < 6 && !/[、。「」？！\s]/.test(s[a - 1])) { if (/[一-龠々ァ-ヶー]/.test(s[a]) && !/[一-龠々ァ-ヶー]/.test(s[a - 1])) break; a--; } if (at - a === 6 && !/[一-龠々ァ-ヶー]/.test(s[a])) a = at; return s.slice(a, end).replace(/^[、。]|[、。]$/g, ''); };
+function eiSignals(ja){
+  const s = ja.normalize('NFKC'), out = [];
+  for (const [id, re] of EIS_B.c.s) { if (!EI_P.has(id)) continue; const m = [...s.matchAll(new RegExp(re, 'g'))].find(m => m[0] && !out.some(o => 2 * (Math.min(m.index + m[0].length, o.end) - Math.max(m.index, o.at)) >= Math.max(1, Math.min(m[0].length, o.end - o.at)))); if (m) { const at = m.index, end = at + m[0].length; out.push({id, at, end, w: eiCueW(s, at, end)}); } }
+  return out.sort((a, b) => a.at - b.at).slice(0, 8);
+}
+function eiO(top){
+  const {hit} = EI, long = (EI.j.match(/[。？！?!]/g) || []).length > 1;
+  kcDraw(`${eiTop('<p class="qcount">自分の問題で</p>', false)}<div class="ei-w"><label class="ei-lab" for="eija">英語にしたい日本語</label><textarea class="textarea ei-ta ei-taj" id="eija" rows="3" maxlength="1200" placeholder="過去問や問題集の文を入れる" autocomplete="off">${esc(EI.j)}</textarea>
+    <button class="btn ${hit ? 'btn-ghost' : 'btn-primary'} btn-block" data-act="eiFind"${EI.j.trim().length < 4 ? ' disabled' : ''}>使えそうな型をさがす</button>
+    ${!hit ? '' : `<section class="ei-plan"><h3>${hit.length ? '使えそうな型' : '決まった型は見つからない'}</h3>${hit.length ? hit.map(h => eiRow(h.id, `<mark>${esc(h.w)}</mark>　${esc(eiMean(h.id))}`)).join('') : `<p class="ei-tip">「だれが、どうする」に言いかえてから、もう一度さがす</p>`}${long ? '<p class="ei-tip">長い文は、1文ずつ入れるとさがしやすい</p>' : ''}</section>
+    <label class="ei-lab" for="eita">英語</label>${eiTa('eita', EI.t, 'ここに英語を書く')}<button class="btn btn-primary btn-block" data-act="eiLookGo">まちがいをさがす</button>${EI.look ? `<div class="ei-res">${EI.look.length ? eiLookH(EI.look) : '<p class="ei-tip">よくあるまちがいは見つからない。中身が残っているかは、自分で読み直す</p>'}</div>` : ''}
+    ${eiAiRow}
+    ${EI.id ? '<button class="kc-prev ei-pb" data-act="eiOwnDel">この問題を消す</button>' : ''}`}</div>`, 'eiw', !!top);
+}
+/* to the record, when something changed. The 日本語 changed into another question: the first is left as the record has it, this one is new, and the first one's English doesn't come along (keep: it is for the new one) */
+function eiOwnSave(keep){
+  if (EI?.v !== 'own') return; const {b} = EI; if (!EI.j.trim()) { if (!b.j) return; EI.j = b.j; }
+  const j = eiCut(EI.j); let t = eiCut(EI.t); eiDraft('own:' + EI.id, '');
+  if (b.j && eiFar(b.j, j)) { if (t === b.t && !keep) EI.t = t = ''; EI.id = ''; EI.look = null; toast('前の問題は、「文を書く」に残した'); }
+  if (EI.id && j === b.j && t === b.t) return;
+  EI.id ||= eiOwnId(); eiPut(EI.id, {j, t}); EI.b = eiOwnB(EI.id);
+}
+
+/* --- 言いかえのコツ: a lecture's cards, then its questions --- */
+const EI_CARD = {
+  ask: (c, st) => GR_CARD.ask(c, st), table: c => GR_CARD.table(c),
+  turn: c => `<div class="gr-e ei-tn">${c.rows.map(r => `<div><small>${esc(r.a)}</small><p lang="ja">${eiB(r.b)}</p><p class="n" lang="en">${esc(r.en)}</p></div>`).join('')}</div>`,
+  step: c => `<div class="gr-pic"><p class="ei-a">${esc(c.a)}</p><dl class="gr-nm">${c.steps.map(s => `<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('')}</dl><p class="ei-a b">${esc(c.b)}</p><p class="n" lang="en">${esc(c.en)}</p></div>`,
+  but: c => `<div class="gr-e ei-tn">${c.rows.map(r => `<div><small>${esc(r.a)}</small><p lang="ja" class="x"><s>${esc(r.x)}</s></p><p lang="ja">${esc(r.b)}</p><p class="n" lang="en">${esc(r.en)}</p></div>`).join('')}</div>`,
+  end: c => `<p class="gr-keep" lang="ja">${esc(c.s)}</p>`};
+function eiLec(id){ if (!EI_M.has(id)) return; eiWith(['m'], () => { eiGo(() => { EI = {v: 'lec', m: id, C: EIS_B.m[id].lec.cards, i: 0, st: []}; eiLc(true); }); ga('eis_lec', {id}); }); }
+function eiLc(top){
+  const {C, i, m} = EI, c = C[i], st = EI.st[i], free = c.k !== 'ask' || st != null, last = i === C.length - 1, q = EIS_B.m[m].q.length;
+  kcDraw(`${eiTop(grCount(i + 1, C.length, '枚'), true)}${kcSegs(C.map((_, j) => j < i ? 'an' : j === i ? 'now' : ''))}<div class="gr-lec${i ? '' : ' first'}">${i ? '' : `<p class="gr-from">${esc(EI_M.get(m).name)}</p><p class="gr-lt">${esc(EIS_B.m[m].lec.title)}</p>`}<h2>${esc(c.h)}</h2>${c.p ? `<p class="p">${eiB(c.p)}</p>` : ''}${EI_CARD[c.k](c, st).replaceAll('data-act="grAsk"', 'data-act="eiAsk"')}</div>
+    <div class="kc-go"><div class="gr-two${i ? '' : ' one'}">${i ? '<button class="btn btn-ghost" data-act="eiLcGo" data-i="-1">もどる</button>' : ''}<button class="btn btn-primary" data-act="${last ? 'eiLecQ' : 'eiLcGo'}" data-i="1"${free ? '' : ' disabled'}>${last ? `${q}問とく` : '次へ'}</button></div></div>`, 'gr-lecw', top);
+}
+
+function eiX0(){   // ×
+  if (!EI) return; kcHold(); if (EI.v === 'q' && EI.see) return eiRes(true); if (EI.v === 'cmp') { EI.v = 'w'; return eiW(true); } const n = EI.v === 'own' && !EI.id && EI.j.trim(); eiOwnSave(); const kept = n && EI.id; closeScreen(); if (kept) toast('保存した。「文を書く」の「自分の問題」にある');
+}
+function eiAgain(){ if (EI?.v !== 'end' || performance.now() < EI.lock) return; const {Q, kind, key} = EI, ids = [...new Set(Q.filter(a => !eiOK(a)).map(a => a.id))]; if (ids.length) eiRun(ids.map(id => eiMk(id, eiIdx(id, Q))), {kind, key, redo: true}); }
+function eiRep(){
+  const a = EI?.v === 'q' && EI.Q[EI.i], w = a ? `${a.id} ${a.i + 1}（${eiName(a.id) || EI_M.get(a.id)?.name || ''}）` : EI?.v === 'lec' ? `講義 ${EI.m} ${EI.i + 1}枚目` : EI?.id && EI.v !== 'own' ? `文 ${EI.id}` : '';
+  if (w) window.open(REP_FORM + encodeURIComponent(`【英作の報告】\n場所：${w}\n\nくわしく：\n`), '_blank');
+}
+const eiHomeRow = () => { const n = eiDue().length, s = n ? 0 : eiSDue().length; return n ? kGo('eiRev', '英作の復習', '', `<b><span class="num">${n}</span>個</b>`) : s ? kGo('eiWrite', '英作、もう一度書く文', '', `<b><span class="num">${s}</span>文</b>`) : ''; };
+/* the home's row under 会話 and 文法: the set to go on with */
+const eiHomeStudy = () => { const k = eiNow(), w = k && k[0] !== 'g' ? k[0] : '', t = w === 'N' ? '名詞' : w ? '表現' : '型'; return [k ? 'eiSet' : 'eiPage', k || '', ['英作', '書', t, 'ei'], `英作 ${t}`, k ? eiSetT(k).replace(/^(名詞|表現) /, '') : '文を書く', eiStat(w ? EIS[w].map(x => x[0]) : [...EI_P.keys()])]; };
+/* drawn again: back to the button that was pressed, for a keyboard or a screen reader */
+/* an answer drawn under its button: moved into view when it is below the screen */
+const eiSee = q => $('#screen').querySelector(q)?.scrollIntoView({block: 'nearest'});
+const eiFoc = (q, say) => { $('#screen').querySelector(q)?.focus({preventScroll: true}); if (say) srSay(say); };
+const eiKeep = f => { const y = dtabsY(), at = scrollY; f(); render(); scrollTo(0, Math.min(at, y)); };
+const EI_ACT = {
+  eiPage: () => { closeSheet(); SCROLL[route.tab] = scrollY; route.pfrom = studyAt() ? null : route.tab; route.tab = route.side = 'eis'; route.epg = null; render(); scrollTo(0, 0); ga('eis_page'); },
+  eiTab: t => eiKeep(() => { route.etab = t.dataset.t; }), eiHide: t => eiKeep(() => { route.ehide = !!t.dataset.t; }),
+  eiList: t => { SCROLL.eisTop = scrollY; route.epg = t.dataset.id; route.ehide = false; render(); scrollTo(0, 0); }, eiBack: () => { route.epg = null; render(); scrollTo(0, SCROLL.eisTop || 0); },
+  eiSetSheet: t => eiSetSheet(t.dataset.id), eiSheet: t => eiSheet(t.dataset.id), eiSet: t => { if (EI?.v !== 'end' || performance.now() >= EI.lock) eiSet(t.dataset.id); }, eiRev: () => { if (EI?.v !== 'end' || performance.now() >= EI.lock) eiRev(); },
+  eiOne: t => { const id = t.dataset.id; if (eiBusy()) return; eiWith([eiFile(id)], () => eiGo(() => eiRun(Array.from({length: eiN(id)}, (_, i) => { const a = eiMk(id, i); return a.t === 'p' ? {...a, c: id, gv: true} : a; }), {kind: 'one'}))); },
+  eiPick: t => eiPick(+t.dataset.i), eiNo: () => { const a = eiCur(); if (!a || a.a !== null) return; if (a.b && !(a.t === 'p' && a.c === null)) eiDone(a, ''); else eiPick(-1); }, eiCardOn: () => { const a = eiCur(); if (a?.card) { a.card = false; kcHold(); eiQ(true); } },
+  eiAdd: t => eiWord(a => { const i = +t.dataset.i; if (!a.w.includes(i)) a.w.push(i); }), eiOff: t => eiWord(a => { a.w = a.w.filter(k => k !== +t.dataset.i); }), eiUndo: () => eiWord(a => a.w.pop()),
+  eiOrd: () => { const a = eiCur(); if (a?.b && a.a === null && a.w.length === a.b.length) eiDone(a, eiJoin(a.w.map(k => a.b[k]))); }, eiNext: () => eiNext(), eiAgain: () => eiAgain(),
+  eiSee: t => { if (EI?.v !== 'end' || performance.now() < EI.lock) return; EI.y = rsAt(); EI.i = +t.dataset.i; EI.v = 'q'; EI.see = true; kcHold(); eiQ(true); }, eiX: () => eiX0(), eiRep: () => eiRep(),
+  eiWrite: t => { if (EI?.v !== 'end' || performance.now() >= EI.lock) eiWrite(t.dataset.id || eiSNext()); },
+  eiPart: t => { const i = +t.dataset.i; EI.on = EI.on === i ? -1 : i; eiW(false); eiFoc(`[data-act=eiPart][data-i="${i}"]`, EI.on < 0 ? 'ヒントを閉じた' : $('.ei-hint .q')?.textContent); },
+  eiMore: () => { const i = EI.on; kcHold(); EI.op[i] = Math.min(2, (EI.op[i] || 0) + 1); EI.bits |= 1 << i; eiW(false); eiFoc($('[data-act=eiMore]') ? '[data-act=eiMore]' : `[data-act=eiPart][data-i="${i}"]`, $a('.ei-hint p').at(-1)?.textContent); }, eiPlan: () => { EI.plan = true; eiW(false); eiFoc('.ei-plan button'); },
+  eiPaper: () => eiCmp(), eiCmp: () => eiCmp(), eiYes: t => { const {i, v} = t.dataset; EI.yes[+i] = +v; haptic(true); eiC(false); eiFoc(`[data-act=eiYes][data-i="${i}"][data-v="${v}"]`); }, eiToMust: () => { const m = $('.ei-must'), i = EI.yes.indexOf(null); m.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); eiFoc(`[data-act=eiYes][data-i="${i}"]`); }, eiEnd: t => eiEnd(+t.dataset.v),
+  eiAi: () => { const own = EI.v === 'own', t = EI.t.trim(); if (!t) return toast('先に英語を書く'); if (own) eiOwnSave(true); copyText(eiAiText(own ? EI.j.trim() : EI.x.ja, t), 'コピーした。いつも使っている AI に貼る'); },
+  eiOwn: () => eiOwn(''), eiOwnOpen: t => eiOwn(t.dataset.id), eiFind: () => { if (EI.j.trim().length < 4) return; EI.hit = eiSignals(EI.j); eiOwnSave(); eiO(false); eiSee('.ei-plan'); eiFoc('[data-act=eiFind]', EI.hit.length ? `使えそうな型が${EI.hit.length}つ` : '見つからない'); }, eiLookGo: () => { if (!EI.t.trim()) return toast('先に英語を書く'); eiOwnSave(true); EI.look = eiLook(EI.t); eiO(false); eiSee('.ei-res'); eiFoc('[data-act=eiLookGo]', EI.look.length ? `確かめたい所が${eiTu(EI.look.length)}` : 'よくあるまちがいは見つからない'); },
+  eiOwnDel: () => { const {id, b} = EI, far = EI.j.trim() && eiFar(b.j, EI.j), o = {id: far ? '' : id, j: eiCut(EI.j) || b.j, t: eiCut(EI.t)}; kcHold(); eiDraft('own:' + id, ''); EI = {v: 'home'}; if (!far) eiPut(id, {j: '', t: ''}); closeScreen(); EI_UNDO = o; toast('消した', {act: 'eiUndel', label: 'もどす'}, 5000); },
+  eiUndel: () => { const o = EI_UNDO; EI_UNDO = null; $('#toastroot').innerHTML = ''; if (o) { eiPut(o.id || eiOwnId(), {j: o.j, t: o.t}); render(); } },
+  eiLec: t => eiLec(t.dataset.id), eiLcGo: t => { const i = EI.i + +t.dataset.i; if (i < 0 || i >= EI.C.length) return; kcHold(); EI.i = i; eiLc(true); srSay(EI.C[i].h); }, eiAsk: t => { if (EI?.v !== 'lec' || EI.st[EI.i] != null) return; const j = +t.dataset.i, c = EI.C[EI.i]; EI.st[EI.i] = j; haptic(j === c.ans); eiLc(false); srSay(j === c.ans ? c.ok : c.ng); },
+  eiLecQ: () => { const m = EI.m; eiRun(shuffle(EIS_B.m[m].q.map((_, i) => i)).map(i => eiMk(m, i)), {kind: 'lec', m}); },
+};
+function eiKeyDown(e){
+  if (e.isComposing || e.keyCode === 229) return;   // Escape while a 日本語 is being converted takes back the conversion, not the screen
+  if (e.key === 'Escape') return e.repeat ? undefined : eiX0();
+  if (e.repeat || e.isComposing || e.target.closest?.('textarea,input') || (e.target.closest?.('button,summary,a') && (e.key === 'Enter' || e.key === ' '))) return;
+  const go = s => { const b = $('#screen').querySelector(s); if (b && !b.disabled) { e.preventDefault(); b.click(); } }, i = /^[1-4]$/.test(e.key) ? e.key - 1 : -1;
+  if (EI.v === 'lec') { if (e.key === 'ArrowRight' || e.key === 'Enter') go('.gr-two .btn-primary'); else if (e.key === 'ArrowLeft') go('.gr-two .btn-ghost'); else if (i >= 0) go(`[data-act=eiAsk][data-i="${i}"]`); }
+  else if (EI.v === 'q' || EI.v === 'end') { const bank = $a('.gr-bank .gr-w:not(.off)'); if (e.key === 'Enter') go('.kc-go .btn-primary,.rs-hero .rb.main,.rs-home'); else if (bank.length && /^[1-9]$/.test(e.key)) { e.preventDefault(); bank[e.key - 1]?.click(); } else if (i >= 0) go(`[data-act=eiPick][data-i="${i}"]`); else if (e.key === '0') go('[data-act=eiNo]'); else if (e.key === 'Backspace') go('[data-act=eiUndo]'); }
 }
 
 /* ---------- custom decks ---------- */
@@ -14456,9 +14890,10 @@ const ACT = {
   // (for 単語帳: back to the list, as does すべて見る)
   tab: t => { const bar = !!t.classList?.contains('tab'), to = t.dataset.tab !== 'study' ? t.dataset.tab : studyAt() ? route.tab : route.side || 'decks', same = to === route.tab; if (to === 'friends') grpLoad().then(grpPend); if (same) route.fr = null;
     const wk = !!route.weak && route.tab === 'home'; if (route.weak) { route.weak = route.wfrom = null; PEEK.clear(); }   // the list's place is not the home's
-    SCROLL[route.tab] = same || wk ? 0 : scrollY; route.from = route.pfrom = null; if (to === 'decks' || to === 'prac' || to === 'gram') route.side = to;   // 学習: the side it was left on
+    SCROLL[route.tab] = same || wk ? 0 : scrollY; route.from = route.pfrom = null; if (to === 'decks' || to === 'prac' || to === 'gram' || to === 'eis') route.side = to;   // 学習: the side it was left on
     if (to === 'prac') SCROLL.prac = 0;
     if (to === 'gram' && (same || !bar)) { route.gbook = null; route.gq = ''; SCROLL.gram = 0; }
+    if (to === 'eis' && (same || !bar)) { route.epg = null; SCROLL.eis = 0; }
     if (to === 'decks' && (same || !bar)) { if (route.scan) { scanState().stop?.(); route.scan = false; } PEEK.clear(); route.deck = null; SCROLL.decks = 0; if (!same) route.dq = ''; }   // the home's 単語帳を選ぶ / 切りかえ: the shelves, not a search left there
     route.tab = to; render(); scrollTo(0, SCROLL[to] || 0); },
   openDeck: t => { if (route.tab !== 'decks') SCROLL[route.tab] = scrollY; PEEK.clear(); route.tab = route.side = 'decks'; route.deck = t.dataset.id; route.scan = false; route.from = null; route.filter = 'all'; route.cat = ''; route.q = ''; route.limit = 150; route.sec = null; route.dtab = 'path'; render(); scrollTo(0,0); },
@@ -14806,16 +15241,17 @@ const ACT = {
       if (S.ach) markDirty('ach'); achGrant(true);   // a backup from before 実績 (or before a badge was added): what it reaches, quietly
       if (S.dojo) markDirty('dojo');
       grKeep(null); if (S.gram) { for (const x of Object.values(S.gram)) if (x && typeof x === 'object') { x.d = kcDay(x); x.u = x.z = now; if (x.su) x.su = now; } markDirty('gram'); }
+      if (S.eis) { for (const x of Object.values(S.eis)) if (x && typeof x === 'object') { x.d = kcDay(x); x.u = x.z = now; } markDirty('eis'); }
       KC_MID = KC_TST = null; KC_LA = {}; if (S.kaiwa) { for (const x of Object.values(S.kaiwa)) if (x && typeof x === 'object') { x.d = kcDay(x); x.u = x.z = now; } markDirty('kaiwa'); }
       markDirty('meta', true); invalidateDecks(); saveNow(); closeSheet(); applyZoom(); render(); toast('バックアップから戻しました');
     } catch(e) { $('#rinfo').innerHTML = '<span style="color:var(--again-t)">このアプリのバックアップとして読み取れませんでした。</span>'; }
   },
   resetSheet: () => openSheet(`<div class="sheet-h"><h3>学習記録をリセット</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
-    <div class="k-confirm"><p class="t">すべての単語の学習記録と、毎日の記録が消える</p><p class="s">覚えた単語、会話問題と文法の記録、連続日数も消える。自作の単語帳と設定は残る</p><p class="s">元に戻せないので、先にバックアップをとると安心</p></div>
+    <div class="k-confirm"><p class="t">すべての単語の学習記録と、毎日の記録が消える</p><p class="s">覚えた単語、会話、文法、英作の記録、連続日数も消える。自作の単語帳と設定は残る</p><p class="s">元に戻せないので、先にバックアップをとると安心</p></div>
     <button class="btn btn-danger btn-block" data-act="resetGo">リセットする</button><button class="btn btn-ghost btn-block" data-act="backup">バックアップをとる</button><button class="btn btn-ghost btn-block" data-act="closeSheet">やめる</button>`),
   resetGo: () => { const now = Date.now();
     for (const deck of Object.keys(S.prog)) { for (const k of Object.keys(S.prog[deck])) S.prog[deck][k] = {st:0, last:now}; markDirty('prog_'+deck); }
-    S.daily = {}; S.ach = {}; S.dojo = {}; runSet({n: 0, b: 0}); KC_MID = KC_TST = null; KC_LA = {}; for (const k of Object.keys(S.kaiwa || {})) S.kaiwa[k] = {u: now, z: now}; grKeep(null); for (const k of Object.keys(S.gram || {})) S.gram[k] = {u: now, z: now}; markDirty('gram', true); S.settings.upd = now; markDirty('meta', true); markDirty('ach', true); markDirty('dojo', true); markDirty('kaiwa', true); saveNow(); invalidateDecks(); closeSheet(); render(); toast('リセットしました'); },
+    S.daily = {}; S.ach = {}; S.dojo = {}; runSet({n: 0, b: 0}); KC_MID = KC_TST = null; KC_LA = {}; for (const k of Object.keys(S.kaiwa || {})) S.kaiwa[k] = {u: now, z: now}; grKeep(null); for (const k of Object.keys(S.gram || {})) S.gram[k] = {u: now, z: now}; markDirty('gram', true); for (const k of Object.keys(S.eis || {})) S.eis[k] = {u: now, z: now}; markDirty('eis', true); eiNoDraft(); S.settings.upd = now; markDirty('meta', true); markDirty('ach', true); markDirty('dojo', true); markDirty('kaiwa', true); saveNow(); invalidateDecks(); closeSheet(); render(); toast('リセットしました'); },
 };
 document.addEventListener('click', e => {
   if (Date.now() < TAPHOLD) { if (e.isTrusted) e.preventDefault(); return; }   // nor a switch, a link or a box under a sheet just closed
@@ -14843,6 +15279,7 @@ document.addEventListener('keydown', e => {
   if ($('#screen').hidden || (e.target.classList?.contains('grab') && (e.key === 'Enter' || e.key === ' '))) return;   // the answer sheet's handle: pressed itself
   if (KC) return kcKeyDown(e);
   if (GR) return grKeyDown(e);
+  if (EI) return eiKeyDown(e);
   if (DJ && !DJ.done) { if (e.key === 'Escape') djQuitAsk(); else if (/^[1-4]$/.test(e.key)) djAnswer(+e.key - 1); else if (e.key === '0') djAnswer(-1); return; }
   if (Q && !Q.done) {
     const it = Q.cur; const inInput = e.target.id === 'spellin' || e.target.id === 'retypein';
@@ -14880,6 +15317,7 @@ Object.assign(ACT, ADD_ACT);
 Object.assign(ACT, WT_ACT);
 Object.assign(ACT, KC_ACT);
 Object.assign(ACT, GR_ACT);
+Object.assign(ACT, EI_ACT);
 document.addEventListener('change', e => {
   if (e.target.id === 'scanfile' || e.target.id === 'scanmore' || e.target.id === 'scancam') { const fs = [...(e.target.files || [])]; e.target.value = ''; if (fs.length) scanPhoto(fs, e.target.id === 'scanmore'); return; }
   if (e.target.id === 'dkind') { const p = $('.k-dev-promo'); if (p) p.hidden = e.target.value !== 'promo'; }
