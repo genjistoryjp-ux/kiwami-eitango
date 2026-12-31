@@ -3648,7 +3648,7 @@ a.k-pl-s b{color:var(--blue)}
 <div id="toastroot" lang="ja"></div>
 <div id="sr" class="sr-only" aria-live="polite" lang="ja"></div>
 
-<script src="../d/deck_j1.93d652d903.js"></script><script src="../d/deck_j2.a1fe5e6e6a.js"></script><script src="../d/deck_j3.23e079081a.js"></script><script src="../d/deck_idioms.48ae0fd647.js"></script><script src="../d/deck_toeic.ee62a5ac76.js"></script><script src="../d/deck_junior.b556b0c816.js"></script><script src="../d/deck_tagi.e54ab562d5.js"></script><script src="../d/deck_theme.23065c6f5b.js"></script><script src="../d/aud.1562977c09.js"></script><script src="../d/exi.e5db283db7.js"></script><script src="../d/mekuru.80e52ef710.js"></script><script src="../d/extra.ec33f24471.js"></script><script src="../d/kaiwa.d7ff7b60f7.js"></script><script src="../d/gram.35e474e482.js"></script><script src="../d/eis.0827ec40c7.js"></script>
+<script src="../d/deck_j1.9c5eb2c356.js"></script><script src="../d/deck_j2.ceee6ef680.js"></script><script src="../d/deck_j3.a6617ab6e4.js"></script><script src="../d/deck_idioms.ee17d2204b.js"></script><script src="../d/deck_toeic.ee62a5ac76.js"></script><script src="../d/deck_junior.b556b0c816.js"></script><script src="../d/deck_tagi.71c8142c30.js"></script><script src="../d/deck_theme.23065c6f5b.js"></script><script src="../d/aud.1562977c09.js"></script><script src="../d/exi.e5db283db7.js"></script><script src="../d/mekuru.80e52ef710.js"></script><script src="../d/extra.a173a04710.js"></script><script src="../d/kaiwa.d7ff7b60f7.js"></script><script src="../d/gram.35e474e482.js"></script><script src="../d/eis.0827ec40c7.js"></script>
 <script>
 'use strict';
 /* the web build keeps the data (each deck, the audio indexes…) in files of their own (d/), read into self.__KD by the <script>
@@ -3664,6 +3664,10 @@ if (document.querySelectorAll('script[src^="d/"],script[src^="../d/"]').length >
   }
   throw new Error('data files missing');
 }
+/* iPhones on iOS 15.0-15.3 (the site) have none of these */
+for (const [P, k, f] of [[Array.prototype, 'at', function(i){ i = Math.trunc(i) || 0; return this[i < 0 ? this.length + i : i]; }], [String.prototype, 'at', function(i){ i = Math.trunc(i) || 0; return this[i < 0 ? this.length + i : i]; }],
+  [Array.prototype, 'findLastIndex', function(f, t){ for (let i = this.length - 1; i >= 0; i--) if (f.call(t, this[i], i, this)) return i; return -1; }], [Array.prototype, 'findLast', function(f, t){ return this[this.findLastIndex(f, t)]; }]])
+  if (!P[k]) Object.defineProperty(P, k, {value: f, writable: true, configurable: true});
 const RAW = {"j1":self.__KD["deck:j1"],"j2":self.__KD["deck:j2"],"j3":self.__KD["deck:j3"],"idioms":self.__KD["deck:idioms"],"toeic":self.__KD["deck:toeic"],"junior":self.__KD["deck:junior"],"tagi":self.__KD["deck:tagi"],"theme":self.__KD["deck:theme"]};
 /* Kokoro word audio: a = {key: [sprite, startMs, durMs]}, i = {key: pronunciation symbols}, h = heteronyms {word: {N, V}} */
 const AUD = unpackAud(self.__KD["aud"]);
@@ -4315,58 +4319,117 @@ function ivlShort(days){
 function fmtMs(ms){ const s = Math.round(ms/1000); return s < 60 ? `${s}秒` : `${Math.floor(s/60)}分${String(s%60).padStart(2,'0')}秒`; }
 
 /* ---------- state ---------- */
-function blank(){ return {v:1, prog:{}, daily:{}, settings:{...DEF}, custom:{}, notes:{}, mo:clone(EXTRA.mo || {})}; }
-/* 意味の並び替え: build.py puts a word's most-asked meaning first (EXTRA.mo = {deck: {word: perm}}, perm[new] = old, old being
-   the data's original order; a word not listed keeps it). A record sits on its meaning's place (0 = the word, i = "word#i"),
-   so when the order changes it moves to where its meaning is now. S.mo is the order S's records are in. The cloud keeps
-   the original order (what an older version reads and writes): a push goes back to it, a pull comes from it. Notes stay
-   on the word (a memo is the word's, for all its meanings). With 意味を1つずつ覚える off the word's record is the whole
-   word's (it asks every meaning), so it stays on the word and only the meaning cards' records move */
+let ORD = null, moDue = false;   // the order the built-in cards' meanings are in ({deck: {word: perm}}, always S.mo); moDue: to be worked out again (moSettle)
+function blank(){ return {v:1, prog:{}, daily:{}, settings:{...DEF}, custom:{}, notes:{}, mo:ORD || clone(EXTRA.mo || {})}; }
+/* 意味の並び替え: build.py puts a word's meanings in the order the exams use them (EXTRA.mo = {deck: {word: perm}}, perm[new] = old,
+   old being the data's original order; a word not listed keeps it). A word already started keeps its order here: the meanings
+   learned stay at their numbers, so the word stays learned, and the ones still to come follow in the exams' order (moWant).
+   With 意味を1つずつ覚える off the record of place 0 is the whole word's, so the cloud keeps it as the word's (remapProg's keep0).
+   S.mo is that order, the learner's own; the built-in cards are laid in it (moLay). A record sits on its meaning's place (0 = the
+   word, i = "word#i"). The cloud keeps the original order (what an older version reads and writes): a push goes back to it, a
+   pull comes from it. Notes stay on the word (a memo is the word's, for all its meanings) */
 const permOk = p => Array.isArray(p) && p.every((x, i) => Number.isInteger(x) && x >= 0 && x < p.length && p.indexOf(x) === i);
 const samePerm = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] ?? i) !== (b[i] ?? i)) return false; return true; };
 /* one deck's prog map from order a to order b ({word: perm} each, missing = original): the record at place j is meaning
-   a[j], which goes to place b.indexOf(a[j]); places past a perm's end keep their meaning. keep0: place 0 stays (the whole
-   word's record) and the meaning cards follow their meanings, the one whose meaning comes to place 0 taking the place that
-   the card of meaning 0 would have. A new map, or the same one when nothing moves */
+   a[j], which goes to place b.indexOf(a[j]); places past a perm's end keep their meaning. keep0 (to and from the cloud, with
+   意味を1つずつ覚える off): place 0 stays (the whole word's record) and the meaning cards follow their meanings, the one whose meaning
+   comes to place 0 taking the place that the card of meaning 0 would have. A new map, or the same one when nothing moves */
+const moAt = (o, w) => { const p = o && Object.prototype.hasOwnProperty.call(o, w) ? o[w] : null; return permOk(p) ? p : []; };
 function remapProg(map, a, b, keep0 = false){
-  const P = (o, w) => { const p = o && Object.hasOwn(o, w) ? o[w] : null; return permOk(p) ? p : []; };
-  const ws = new Set([...Object.keys(a || {}), ...Object.keys(b || {})].filter(w => !samePerm(P(a, w), P(b, w))));
+  const ws = new Set([...Object.keys(a || {}), ...Object.keys(b || {})].filter(w => !samePerm(moAt(a, w), moAt(b, w))));
   if (!map || !ws.size) return map;
   const out = {}; let moved = false;
   for (const [k, v] of Object.entries(map)) {
     const m = /^(.+)#([1-9]\d*)$/.exec(k), w = m ? m[1] : k;
     if (!ws.has(w)) { out[k] = v; continue; }
-    const pa = P(a, w), pb = P(b, w), j = m ? +m[2] : 0, at = i => pa[i] ?? i, of = o => { const t = pb.indexOf(o); return t >= 0 ? t : o; };
-    let n;
-    if (!keep0) n = of(at(j));
-    else if (!j) n = 0;
-    else { n = of(at(j) || at(0)); if (!n) n = of(0); }
-    const nk = n ? w + '#' + n : w;
+    const pa = moAt(a, w), pb = moAt(b, w), j = m ? +m[2] : 0, at = i => pa[i] ?? i, of = o => { const t = pb.indexOf(o); return t >= 0 ? t : o; };
+    const n = !keep0 ? of(at(j)) : !j ? 0 : of(at(j) || at(0)) || of(0), nk = n ? w + '#' + n : w;
     out[nk] = v; if (nk !== k) moved = true;
   }
   return moved ? out : map;
 }
-/* S's records from the order they were saved in (S.mo) to this build's (the cloud's docs keep the original order, so only
-   a custom deck that changed is saved again: MO_MOVED) */
-const MO_MOVED = new Set();
-function moMigrate(st){
-  const to = EXTRA.mo || {}, from = st.mo || {}, k0 = !st.settings.senseCards;
-  for (const deck of Object.keys(st.prog)) st.prog[deck] = remapProg(st.prog[deck], from[deck], to[deck], k0);
-  for (const [id, d] of Object.entries(st.custom)) for (const x of Array.isArray(d?.cards) ? d.cards : []) {   // a reference to a meaning card (a word or a derivative keeps its key)
-    const i = typeof x?.ref === 'string' ? x.ref.indexOf('|') : -1; if (i < 0) continue;
-    const deck = x.ref.slice(0, i), k = x.ref.slice(i + 1); if (!k.includes('#')) continue;
-    const nk = Object.keys(remapProg({[k]: 1}, from[deck], to[deck], k0))[0];
-    if (nk !== k) { x.ref = deck + '|' + nk; d.upd = Date.now(); MO_MOVED.add('deck_' + id); }
+/* the order this learner's words are to be in, from st's records (in the order st.mo). A word with nothing learned, waiting, marked 苦手
+   or set to 出題しない takes the exams' order. Otherwise each such meaning stays at its place and the others fill the places left, in
+   the exams' order; only the meaning that comes first may change with another (moFirst). With 意味を1つずつ覚える off a word with any
+   record keeps its first one: that record is the word's */
+const moOn = p => !!p && (p.st > 0 || !!p.sus || !!p.wk);
+function moWant(st){
+  const out = {}, to = EXTRA.mo || {}, from = st.mo || {}, whole = st.settings?.senseCards === false;
+  for (const deck of new Set([...Object.keys(to), ...Object.keys(from)])) {
+    const P = st.prog[deck] || {}, D = {}, N = new Map((RAW[deck] || []).map(r => [r[0], r[1].length]));
+    for (const w of new Set([...Object.keys(to[deck] || {}), ...Object.keys(from[deck] || {})])) {
+      const a = moAt(from[deck], w), b = moAt(to[deck], w), all = Array.from({length: Math.max(a.length, b.length)}, (_, i) => i);
+      const cur = all.map(i => a[i] ?? i), ex = all.map(i => b[i] ?? i), ps = all.map(i => P[i ? w + '#' + i : w]); let o = ex;
+      if ((ps.some(moOn) || (whole && ps[0])) && !(a.length > N.get(w))) {   // longer: a meaning was taken out of the data since, and the places it names are not there
+        const keep = cur.map((m, i) => moOn(ps[i]) || (!i && ps[0]) ? m : null), f = moFirst(ps, i => ps[i].f ? ex.indexOf(cur[i]) : cur[i], whole);
+        if (f) { keep[0] = cur[f]; keep[f] = moOn(ps[0]) ? cur[0] : null; }
+        const rest = ex.filter(m => !keep.includes(m)); o = keep.map(m => m ?? rest.shift());
+      }
+      if (!samePerm(o, [])) D[w] = o;
+    }
+    if (Object.keys(D).length) out[deck] = D;
   }
-  st.mo = clone(to);
-  return st;
+  return out;
+}
+/* the place whose meaning is the word's first one, so that the word is learned here when it is learned anywhere. From the records alone,
+   the same on every device: the meaning learned first (f), then by ex, the exams' order (records from before f: the data's, which they
+   were learned in). One not learned stays first when it was put back to new after the others were learned (記録をリセット) or is set to
+   出題しない. whole: with 意味を1つずつ覚える off the word's record is the word's */
+function moFirst(ps, ex, whole){
+  const h = ps[0], L = ps.map((p, i) => p?.st === 2 ? i : -1).filter(i => i >= 0);
+  if (!L.length) return h ? 0 : ps.findIndex(moOn);
+  const first = L.reduce((x, y) => ((ps[y].f || 0) - (ps[x].f || 0) || ex(y) - ex(x)) < 0 ? y : x);
+  if (!h) return first;
+  if (whole || h.st === 2) return whole ? 0 : first;
+  if (h.sus) return 0;
+  const t = Math.max(h.u || 0, h.last || 0), d = dayIdx(t);
+  return h.st || !h.last || L.some(i => ps[i].f > d || (ps[i].f === d && ps[i].last > t)) ? first : 0;
+}
+/* st's records into the order ord (keep0: st's 意味を1つずつ覚える is off and ord is not its own: the word's record stays the word's) */
+function moTo(st, ord, keep0 = false){
+  for (const deck of Object.keys(st.prog)) st.prog[deck] = remapProg(st.prog[deck], st.mo?.[deck], ord[deck], keep0);
+  st.mo = ord; return st;
+}
+/* a pull with 意味を1つずつ覚える switched on one side since: this device's records and the cloud's do not mean the same by place 0 (off, k0:
+   the word's record; on: that of the meaning that was first there). A deck's records M, kept the other way, turn into k0's way; the
+   ones kept by meaning (M or the other side's, N) tell which meaning was first (moFirst) */
+function moTurn(deck, M, N, k0){
+  const o = S.mo?.[deck], a = moWant({mo: S.mo, prog: {[deck]: k0 ? M : N}, settings: {}})[deck];
+  return remapProg(remapProg(M, o, a, !k0), a, o, k0);
+}
+/* each built-in card's meanings, with what sits on them, from the order they were built in (EXTRA.mo) into ORD */
+const MO_BUILT = new Map();   // a card laid in another order → its meanings and its 語源's lines as built
+function moLay(){
+  for (const d of BUILTIN) for (const c of d.cards) {
+    const b = moAt(EXTRA.mo?.[d.id], c.k), o = moAt(ORD[d.id], c.k); if (samePerm(b, o) && !MO_BUILT.has(c)) continue;
+    const B = MO_BUILT.get(c) || {s: c.s, sb: c.ety?.sb}, at = B.s.map((_, i) => { const m = o[i] ?? i, j = b.indexOf(m); return j >= 0 ? j : m; }); if (!permOk(at)) continue;
+    MO_BUILT.set(c, B); c.s = at.map(i => B.s[i]); if (B.sb?.length) c.ety.sb = at.map(i => B.sb[i] || '');
+    [c, ...c.sc].forEach((x, i) => { const s = c.s[i]; if (i) x.s = [s]; Object.assign(x, {p: s.p, m: s.m, e: s.e, j: s.j, pat: s.pat || ''}); });
+  }
+}
+/* records came in from elsewhere (another device or tab, a backup, another account) or all were reset: the order is worked out again,
+   before a page is drawn and never while something is being studied, a sheet is open (its buttons name places) or a 元に戻す is up
+   (it holds a card with its record); until then they lie in the order the cards are in. next: a button that picks the words of a new
+   set (MO_NEXT) was pressed, on a set's results or in a sheet, with no home drawn in between: worked out before they are picked,
+   or a word learned on another device by its other meaning would be asked as a new one */
+const MO_NEXT = new Set('study studyReview studyCheck goNew again againNormal studyMore studyDeck studyDeckNew nextDeck secGo studySec drill manyGo studyFiltered uvGo uvAgain uvTry swipe swipeGo swipeDeck'.split(' '));
+function moSettle(next = false){
+  if (!moDue || (!next && (!$('#screen').hidden || sheetOpen())) || (Q && !Q.done) || SW || $('#toastroot :is([data-act="undoReset"],[data-act="dictUndo"],[data-act="scanUndo"])')) return;
+  moDue = false; const w = moWant(S); if (!sameObj(w, ORD)) { moSet(w); save(); }
+}
+function moSet(w, old){   // old: records in the same order as S's, which go along
+  const its = Q ? [...new Set([...Q.items, ...Q.queue, ...(Q.hist || []).map(h => h.it)])].filter(x => x?.c?.s && !x.c.isD).map(x => [x, x.c.p, x.c.m, x.c.parent || x.c]) : [];   // a set's results can stay up, with 1問もどす: their cards go on with the meaning asked
+  moTo(S, w); if (old) moTo(old, w, old.settings.senseCards === false); ORD = w; exOff(); moLay(); invalidateDecks();
+  for (const [x, p, m, c] of its) x.c = [c, ...(c.sc || [])].find(y => y.m === m && y.p === p) || x.c;
 }
 /* 出題の形式 was 段階式 / 4択だけ / カード, but 4択だけ only meant 段階式 without spelling (2026-10): now 4択 or カード, and
    spelling is スペル入力を出す alone. A record from then (or from an older version on another device) keeps its no-spelling */
 const fixMode = st => { if (st.mode === 'choice') { st.mode = 'auto'; st.spell = false; } return st; };
 function normalize(o){
   const b = blank();
-  return moMigrate({...b, ...o, settings:fixMode({...DEF, ...(o.settings||{})}), prog:o.prog||{}, daily:o.daily||{}, custom:o.custom||{}, notes:o.notes||{}, mo:o.mo||{}});
+  const st = {...b, ...o, settings:fixMode({...DEF, ...(o.settings||{})}), prog:o.prog||{}, daily:o.daily||{}, custom:o.custom||{}, notes:o.notes||{}, mo:o.mo||{}};
+  if (!ORD) return moTo(st, moWant(st));   // the first (ORD is set from it), or a backup in its own
+  moDue = true; return moTo(st, ORD, st.settings.senseCards === false);
 }
 function loadLocal(){
   try { const raw = localStorage.getItem(LS_KEY); if (raw) return normalize(JSON.parse(raw)); } catch(e) {}
@@ -4380,7 +4443,7 @@ const REV_KEY = LS_KEY + '.rev', TAB_ID = Math.random().toString(36).slice(2, 8)
 const RST_KEY = 'tangoloop.rst';   // a backup restored here: {uid, at}. Logged in: until its records are pushed, a pull takes nothing older from the cloud (pull, flush)
 const lsRaw = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
 let tabRev = lsRaw(REV_KEY) || '', revTop = parseInt(tabRev) || 0, mineRev = '', savedRaw = lsRaw(LS_KEY), tabRst = lsRaw(RST_KEY);
-let S = loadLocal();
+let S = loadLocal(); ORD = S.mo;
 let savedJ = JSON.stringify(S);
 let saveT = null;
 let saveWarned = false;
@@ -4427,7 +4490,8 @@ function saveNow(){
 }
 function save(){ clearTimeout(saveT); saveT = setTimeout(saveNow, 300); }
 function setSetting(k, v){
-  S.settings[k] = v; S.settings.upd = Date.now(); save(); markDirty('meta', true); if (k === 'nick' || k === 'icon') grpSoon(); }
+  S.settings[k] = v; S.settings.upd = Date.now(); if (k === 'senseCards') { moDue = true; for (const d of Object.keys(S.prog)) if (ORD[d]) markDirty('prog_' + d); }   // what the word's record is in the cloud changes with it
+  save(); markDirty('meta', true); if (k === 'nick' || k === 'icon') grpSoon(); }
 
 /* ---------- decks ---------- */
 /* A card holds every meaning of a word: s = [{p 品詞, m 意味, e 例文, j 訳}], most important first. */
@@ -4513,6 +4577,7 @@ function senseCards(cards){
   return out;
 }
 const BUILTIN = DECK_META.map(m => { const cards = parseRaw(RAW[m.id], m.id); return {...m, builtin:true, cards, dcards:derivCards(cards), scards:senseCards(cards)}; });
+moLay();
 /* a built-in headword or derivative card by "deck|key", what a custom deck's reference points to */
 let BKEYS = null;
 function builtinCard(ref){
@@ -4528,8 +4593,9 @@ let EX_ON = []; const EX_AT = new Map();   // EX_AT: a word → the deck its lat
 const exSi = (c, q) => Math.max(0, c.s.findIndex(s => s.m === q.m)), exBase = s => 'e0' in s ? s.e0 : s.e;
 /* the cards with own sentences (of one word: ref), the latest first */
 const exCards = ref => Object.values(S.custom).filter(d => d && !d.del && Array.isArray(d.cards)).flatMap(d => d.cards.filter(x => x?.ref && (!ref || x.ref === ref) && Array.isArray(x.ex) && x.ex.length).map(x => [d, x])).sort((a, b) => (b[1].xu || 0) - (a[1].xu || 0));
+const exOff = () => { for (const [o, e, j] of EX_ON.reverse()) { o.e = e; o.j = j; delete o.e0; delete o.xq; } EX_ON = []; };
 function exLay(){
-  for (const [o, e, j] of EX_ON.reverse()) { o.e = e; o.j = j; delete o.e0; delete o.xq; } EX_ON = [];
+  exOff();
   const on = new Set(); EX_AT.clear();
   for (const [d, x] of exCards()) {
     const c = builtinCard(x.ref); if (!c) continue; if (!EX_AT.has(x.ref)) EX_AT.set(x.ref, d.id);
@@ -5139,7 +5205,7 @@ const cap = () => Promise.resolve(null);
    document is cut into parts (prog_j1, prog_j1~1, prog_j1~2 ...). Docs that older versions saved as maps are still read. */
 /* synced: the collection whose records were last read from the server; nothing is written to a collection before that
    (an offline start reads an empty cache, and writing then would replace what other devices saved) */
-const Sync = {col:null, uid:null, par:false, state:'local', dirty:new Set(MO_MOVED), busy:false, again:false, timer:null, timerAt:0, err:null, lastOk:0, pulled:0, part:200000, parts:{}, bad:{}, warned:false, synced:null, retry:null, hidAt:0};
+const Sync = {col:null, uid:null, par:false, state:'local', dirty:new Set(), busy:false, again:false, timer:null, timerAt:0, err:null, lastOk:0, pulled:0, part:200000, parts:{}, bad:{}, warned:false, synced:null, retry:null, hidAt:0};
 const SYNC_EVERY = 60000;
 const UID_KEY = 'tangoloop.uid';   // the account this device last merged with: its first sync on a device takes the account's settings
 const lsGet = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
@@ -5154,7 +5220,7 @@ const KEEP_KEY = 'tangoloop.keep.', SW_KEY = 'tangoloop.swap';
 let ACCT_ASK = null, ACCT_OK = null, acctT = 0, SW_AT = lsGet(SW_KEY);   // ASK: the account whose question waits; OK: the one that just answered 合わせる (until its pull)
 const hasRecords = () => hasProgress() || !!Object.keys(S.custom).length || !!Object.keys(S.kaiwa || {}).length || !!Object.keys(S.gram || {}).length || !!Object.keys(S.eis || {}).length;
 const acctDrop = () => { ACCT_ASK = null; clearTimeout(acctT); if ($('#acctask')) closeSheet(); };
-const acctMem = () => { clearTimeout(saveT); Sync.dirty.clear(); invalidateDecks(); deckSeenAll(); DICT_UNDO = SCAN_UNDO = KC_MID = KC_TST = null; grKeep(null); KC_LA = {}; route.deck = route.gbook = route.epg = route.weak = null; eiNoDraft(); route.scan = false; route.pfrom = null; applyZoom(); };   // S was replaced: nothing of the one before stays in memory or waits to be sent
+const acctMem = () => { clearTimeout(saveT); moDue = true; Sync.dirty.clear(); invalidateDecks(); deckSeenAll(); DICT_UNDO = SCAN_UNDO = KC_MID = KC_TST = null; grKeep(null); KC_LA = {}; route.deck = route.gbook = route.epg = route.weak = null; eiNoDraft(); route.scan = false; route.pfrom = null; applyZoom(); };   // S was replaced: nothing of the one before stays in memory or waits to be sent
 function keepTake(uid){   // the records kept for this account: in place again, no longer kept
   let o = null; try { o = JSON.parse(lsGet(KEEP_KEY + uid) || 'null'); } catch(e) {}
   if (!o || typeof o !== 'object') return false;
@@ -5371,7 +5437,7 @@ async function pull(){
   if (acctAsk()) return;                                            // another account than this device's records belong to: asked first
   Sync.synced = col; clearTimeout(Sync.retry);
   Sync.pulled = Date.now();
-  const rst = rstAt();   // a backup restored here and not pushed yet: the cloud's older records and days are not taken
+  const sc0 = !S.settings.senseCards, rst = rstAt(); let kc = null;   // a backup restored here and not pushed yet: the cloud's older records and days are not taken
   const first = !!Sync.uid && lsGet(UID_KEY) !== Sync.uid;  // a device's first sync with this account takes the account's settings (docs/changes.md)
   const rDecks = new Set(snap.docs.filter(d => /^deck_[^~]+$/.test(d.id)).map(d => d.id.slice(5)));
   let changed = false; const seen = new Set(), maps = {}, deckParts = {};
@@ -5391,6 +5457,7 @@ async function pull(){
     }
     seen.add(id);
     if (id === 'meta') {
+      if (data.settings) kc = !({...DEF, ...data.settings}).senseCards;
       const ru = data.settings?.upd || 0, lu = S.settings.upd || 0;
       // a new device that just logged in keeps the account's settings instead of pushing its own fresh defaults
       if (data.settings && (first || ru > lu)) {
@@ -5440,13 +5507,15 @@ async function pull(){
     }
   }
   for (const [id, g] of Object.entries(maps)) {
-    const R = g.R; seen.add(id); Sync.parts[id] = g.parts;
+    let R = g.R; seen.add(id); Sync.parts[id] = g.parts;
     if (id.startsWith('prog_')) {
-      const deck = id.slice(5), k0 = !S.settings.senseCards, L = S.prog[deck] ||= {};
+      const deck = id.slice(5), k0 = !S.settings.senseCards, kr = kc ?? k0; let L = S.prog[deck] ||= {};   // kr: the way the cloud's are kept
       for (const [raw, mo] of g.P) {                                // the cloud keeps the original order (a doc that says another: saved again in it)
-        if (remapProg(raw, mo, {}, k0) !== raw) g.legacy = true;
-        for (const [k, v] of Object.entries(remapProg(raw, mo, S.mo?.[deck], k0))) if (!(k in R) || progTime(v) > progTime(R[k])) R[k] = v;
+        if (remapProg(raw, mo, {}, kr) !== raw) g.legacy = true;
+        for (const [k, v] of Object.entries(remapProg(raw, mo, S.mo?.[deck], kr))) if (!(k in R) || progTime(v) > progTime(R[k])) R[k] = v;
       }
+      if (sc0 !== k0) { const T = moTurn(deck, L, R, k0); if (T !== L) { L = S.prog[deck] = T; changed = true; } }   // switched there
+      else if (kr !== k0) { R = moTurn(deck, R, L, k0); g.legacy = true; }   // switched here, not sent yet
       if (g.legacy) Sync.dirty.add(id);
       for (const [k,rp] of Object.entries(R)) { const lp = L[k];
         if (rst && progTime(rp) <= rst) { if (!sameObj(lp, rp)) Sync.dirty.add(id); continue; }
@@ -5470,7 +5539,7 @@ async function pull(){
   for (const deck of Object.keys(S.notes)) if (!seen.has('note_'+deck) && Object.keys(S.notes[deck]).length) Sync.dirty.add('note_'+deck);
   if (dictOne()) changed = true;
   if (Sync.uid) lsSet(UID_KEY, Sync.uid);
-  save(); if (changed) { invalidateDecks(); if ($('#screen').hidden) render(); }   // records from another device can bring back a retired deck in use
+  save(); if (changed) { moDue = true; invalidateDecks(); if ($('#screen').hidden) render(); }   // records from another device can bring back a retired deck in use
   if (Sync.err && !Object.keys(Sync.bad).length) { Sync.err = null; Sync.state = 'on'; renderSync(); }   // read from the server: an earlier failed read no longer stands
   scheduleFlush(true);
 }
@@ -7313,6 +7382,7 @@ function topFit(v = $('#view')){
 let topW = 0;
 addEventListener('resize', () => { if (innerWidth !== topW) { topW = innerWidth; topFit(); } });   // turned on its side and back
 function render(){
+  moSettle();
   if (studyAt()) route.side = route.tab;   // 学習 in the tab bar comes back to this side
   const v = $('#view'), key = route.tab + (route.tab === 'home' && route.weak ? '/weak' : '') + (route.tab === 'gram' ? '/' + (route.gbook || '') : route.tab === 'eis' ? '/' + (route.epg || '') : route.tab !== 'decks' ? '' : route.deck ? '/' + route.deck : route.scan ? '/scan' : '');
   // drawing the same page again: the dock doesn't rise again, and VoiceOver / the keyboard stay on the control they were on
@@ -9704,7 +9774,7 @@ function cardSheet(c, keep=false, from=null){   // from: opened from that word's
   openSheet(`<div class="sheet-h">${CARD_FROM ? `<button class="back dback" data-act="confBack" aria-label="${esc(CARD_FROM.w)} にもどる">${I.left}<b lang="en">${esc(CARD_FROM.w)}</b></button><span class="sp"></span>` : `<h3>${esc(deck?.name || '')}</h3>`}<button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
     <div class="fb v2 ent cardview">${entHead(c.w, c, `<div class="qword e-word" lang="en">${esc(c.w)}</div>`, `${c.n ? `No.${c.n}` : ''}${stMark(p, s)}`)}
       ${c.isD ? '' : sensesProgress(c)}${sensesHTML(c, -1, 'all')}${rows ? `<div class="facts">${rows}</div>` : ''}
-    </div>${scanCtx(c) ? (() => { const x = scanCtx(c); return `<div class="scx-card"><div class="scx-tag">長文で見た文${x.si >= 0 ? `（${esc(c.s[x.si].m)}）` : ''}</div><p class="fb-ex" lang="en">${markWord(x.t, c.w)}</p><p class="scx-note">${x.si >= 0 ? kPhrases('復習で、この文での意味を聞きます。') : kPhrases('答えの画面に出ます。長文の画面でこの文での意味を選ぶと、この文で問題も出ます。')}</p><button class="link" data-act="scanCtxOff" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">この文で出さない</button></div>`; })() : ''}
+    </div>${scanCtx(c) ? (() => { const x = scanCtx(c); return `<div class="scx-card"><div class="scx-tag">長文で見た文${x.si >= 0 ? `（${esc((c.isS ? c.parent : c).s[x.si].m)}）` : ''}</div><p class="fb-ex" lang="en">${markWord(x.t, c.w)}</p><p class="scx-note">${x.si >= 0 ? kPhrases('復習で、この文での意味を聞きます。') : kPhrases('答えの画面に出ます。長文の画面でこの文での意味を選ぶと、この文で問題も出ます。')}</p><button class="link" data-act="scanCtxOff" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">この文で出さない</button></div>`; })() : ''}
     ${memo ? `<div class="memo">${esc(memo)}</div>` : ''}
     <div class="btn-row">${dictRef(c) ? `<button class="btn btn-ghost" data-act="putOpen" data-ref="${esc(c.deck + '|' + c.k)}">単語帳に入れる</button>` : ''}<button class="btn btn-ghost" data-act="suspend" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">${p?.sus ? '出題に戻す' : '出題しない'}</button>${p?.wk ? `<button class="btn btn-ghost" data-act="unweak" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">苦手から外す</button>` : ''}</div>
     ${deck && !deck.builtin ? `<button class="btn btn-ghost btn-block" data-act="editCard" data-deck="${esc(c.deck)}" data-k="${esc(c.k)}">編集</button>` : ''}
@@ -13996,6 +14066,7 @@ function scanState(){
   let list = []; try { list = JSON.parse(lsGet(SCAN_KEY) || '[]').filter(x => x && x.id && typeof x.text === 'string'); } catch(e) {}
   const old = lsGet('kiwami.scan'); if (old && !list.length) list = [{id: uid('p'), t: Date.now(), text: old, sel: []}];   // the first version kept one
   if (old) { try { localStorage.removeItem('kiwami.scan'); } catch(e) {} if (list.length) lsSet(SCAN_KEY, JSON.stringify(list.slice(0, SCAN_N))); }
+  for (const y of list) for (const k in y.mean) if (typeof y.mean[k] !== 'string') delete y.mean[k];   // the version before kept a place
   const c = list[0];
   return SCAN = {list, cur: c?.id || null, text: c?.text || '', sel: scanKeys(c?.sel), mean: {...c?.mean}, last: null, busy: null, msg: '', err: '', edit: false, home: false, added: null};
 }
@@ -14160,7 +14231,7 @@ function scanDockHTML(){
   let peek;
   if (!k) peek = `<p class="scan-hint">${kPhrases('知らない単語をタップして選ぶ')}</p>`;
   else if (e) { const c = dictMain(e) || dictPseudo(e), cls = scanClass(e);
-    const ms = x.sel.has(e.k) && c.s.filter(y => y.m).length > 1 ? `<div class="scmean" role="group" aria-label="この長文での意味"><span class="scm-q">この文では？</span>${c.s.map((y, i) => y.m ? `<button class="scm-c${x.mean[e.k] === i ? ' on' : ''}" data-act="scanMean" data-k="${esc(e.k)}" data-i="${i}" aria-pressed="${x.mean[e.k] === i}">${esc(y.m)}</button>` : '').join('')}</div>` : '';
+    const ms = x.sel.has(e.k) && c.s.filter(y => y.m).length > 1 ? `<div class="scmean" role="group" aria-label="この長文での意味"><span class="scm-q">この文では？</span>${c.s.map((y, i) => y.m ? `<button class="scm-c${x.mean[e.k] === y.m ? ' on' : ''}" data-act="scanMean" data-k="${esc(e.k)}" data-i="${i}" data-m="${esc(y.m)}" aria-pressed="${x.mean[e.k] === y.m}">${esc(y.m)}</button>` : '').join('')}</div>` : '';
     peek = `<div class="scpeek"><b lang="en">${esc(e.w)}</b>${cls !== 'basic' ? `<span class="dst ${cls === 'in' ? 'learn' : cls}">${SCAN_LAB[cls]}</span>` : ''}<button class="link" data-act="dictOpen" data-k="${esc(e.k)}">詳しく</button>${ms || `<span class="m">${esc(allMeanings(c))}</span>`}</div>`; }
   else { const near = /^[a-z]{4,}$/.test(k) ? dictNear(k).map(y => y[1]).slice(0, 2) : [];
     peek = `<div class="scpeek"><b lang="en">${esc(k)}</b><span class="m">${near.length ? `読み違い？ ${near.map(y => `<button class="link" data-act="scanFix" data-from="${esc(k)}" data-to="${esc(y.w)}" lang="en">${esc(y.w)}</button>`).join('・')} に直す` : '極にない単語'}</span></div>`; }
@@ -14288,13 +14359,14 @@ function scanUndo(){
 }
 /* the marked words in: a word the app has as a reference to its card (once, whatever forms were marked); the others: the sheet */
 function scanAdd(){
+  moSettle();   // before the cards are taken: 元に戻す holds their records
   const x = scanState(), keys = [...x.sel]; if (!keys.length) return;
   const miss = keys.filter(k => !scanEntry(k)), got = keys.filter(k => scanEntry(k));
   if (!got.length) return scanMissSheet(miss);
   const snap = scanSnap(), {id, made} = scanDeckFirst(), D = S.custom[id], has = c => D.cards.some(y => y.ref ? y.ref === dictRef(c) : y.k === c.k);
   let n = 0, had = 0; const lrn = new Set(), off = new Set();   // lrn: the learned ones among them (the meaning chosen, when it has a card of its own and can come); off: set to 出題しない
   for (const k of got) {
-    const e = scanEntry(k), c = [...e.heads, ...e.ders].length ? dictMain(e) : null, t = scanSent(x.text, k), mi = x.mean[k];
+    const e = scanEntry(k), c = [...e.heads, ...e.ders].length ? dictMain(e) : null, t = scanSent(x.text, k), at = o => o.s.findIndex(s => s.m === x.mean[k]), mi = c ? at(c) : -1;
     if (c) { if (has(c)) had++; else { D.cards.push(storeCard({ref: dictRef(c), w: c.w, s: [{p: c.p, m: c.m}]})); n++; }
       const y0 = S.settings.senseCards && mi > 0 && c.sc?.[mi - 1] || c, y = y0 !== c && !isReview(prog(y0)) && (headFirst() || !senseUnlocked(y0)) ? c : y0;
       if (prog(y)?.sus) off.add(y); else if (isReview(prog(y))) lrn.add(y);
@@ -14302,7 +14374,7 @@ function scanAdd(){
     const old = D.cards.find(y => !y.ref && normW(y.w) === e.k);
     if (old) { had++; scanCtxPut(D, id + '|' + old.k, t, old.s?.[0]?.m); continue; }
     const y = e.own.find(o => o.deck !== id) || dictPseudo(e), st = storeCard({w: y.w, s: y.s}); D.cards.push(st); n++;   // one of your other decks': a copy
-    scanCtxPut(D, id + '|' + st.k, t, st.s.length === 1 ? st.s[0].m : st.s[mi]?.m);
+    scanCtxPut(D, id + '|' + st.k, t, st.s.length === 1 ? st.s[0].m : st.s[at(st)]?.m);
   }
   snap.soon = askSoon(lrn);
   touchDeck(id); SCAN_UNDO = snap; x.sel = new Set(miss); x.last = null; x.added = id; x.addT = Date.now(); scanSave(); render();
@@ -14335,7 +14407,7 @@ const SCAN_ACT = {
     if (x.busy == null && (x.home || x.edit) && x.text) { x.home = false; x.edit = false; render(); scrollTo(0, 0); return; }
     x.stop?.(); route.scan = false; route.tab = route.sfrom || 'decks'; render(); scrollTo(0, SCROLL[route.tab] || 0); },
   scanStop: () => scanState().stop?.(),
-  scanMean: t => { const x = scanState(), k = t.dataset.k, i = +t.dataset.i; if (x.mean[k] === i) delete x.mean[k]; else x.mean[k] = i;
+  scanMean: t => { const x = scanState(), k = t.dataset.k, m = t.dataset.m; if (x.mean[k] === m) delete x.mean[k]; else x.mean[k] = m;   // the text, not its place: the order can change
     scanSave(); const d = $('#scdock'); if (d) { d.innerHTML = scanDockHTML(); scanDockH(); } },
   scanCtxOff: t => { const c = findCard(t.dataset.deck, t.dataset.k), id = scanDeckId(), h = c?.isS ? c.parent : c; if (!h || !id) return;
     delete S.custom[id].ctx?.[h.deck + '|' + h.k]; touchDeck(id); cardSheet(findCard(t.dataset.deck, t.dataset.k) || c, true); toast('この単語は、長文の文では出しません'); },
@@ -15229,7 +15301,7 @@ const ACT = {
     if (f) { try { text = await f.text(); } catch(e) {} }
     try { const o = JSON.parse(text); if (o.app !== 'tangoloop' || !o.data) throw 0;
       const bl = S.settings.grpBlock || [], S0 = S;   // who is blocked stays blocked, whatever the backup is from
-      S = normalize(o.data); if (bl.length) S.settings.grpBlock = [...new Set([...(S.settings.grpBlock || []), ...bl])]; S.settings.upd = Date.now(); const now = Date.now();
+      const O = ORD; ORD = null; try { S = normalize(o.data); } finally { ORD = O; } moSet(S.mo, S0); if (bl.length) S.settings.grpBlock = [...new Set([...(S.settings.grpBlock || []), ...bl])]; S.settings.upd = Date.now(); const now = Date.now();
       for (const id of Object.keys(S0.custom)) if (!S.custom[id]) { S.custom[id] = {id, del: true, upd: now, cards: []}; markDirty('prog_' + id); }   // made after the backup: let go, so the cloud's copy does not come back
       for (const [deck, P] of Object.entries(S0.prog)) { const ks = Object.keys(P || {}); if (S.custom[deck]?.del || !ks.length) continue; const D = S.prog[deck] ||= {}; for (const k of ks) if (!D[k]) D[k] = {st: 0, last: now}; }   // studied after the backup: as resetGo
       for (const [deck, P] of Object.entries(S.prog)) for (const [k, p] of Object.entries(P || {})) { const q = S0.prog[deck]?.[k]; if (q && p && typeof p === 'object' && !sameObj(p, q)) p.u = now; }   // changed here since the backup: u, so a sync doesn't bring the later record back
@@ -15249,7 +15321,7 @@ const ACT = {
   resetSheet: () => openSheet(`<div class="sheet-h"><h3>学習記録をリセット</h3><button class="iconbtn" data-act="closeSheet" aria-label="閉じる">${I.close}</button></div>
     <div class="k-confirm"><p class="t">すべての単語の学習記録と、毎日の記録が消える</p><p class="s">覚えた単語、会話、文法、英作の記録、連続日数も消える。自作の単語帳と設定は残る</p><p class="s">元に戻せないので、先にバックアップをとると安心</p></div>
     <button class="btn btn-danger btn-block" data-act="resetGo">リセットする</button><button class="btn btn-ghost btn-block" data-act="backup">バックアップをとる</button><button class="btn btn-ghost btn-block" data-act="closeSheet">やめる</button>`),
-  resetGo: () => { const now = Date.now();
+  resetGo: () => { const now = Date.now(); moDue = true;
     for (const deck of Object.keys(S.prog)) { for (const k of Object.keys(S.prog[deck])) S.prog[deck][k] = {st:0, last:now}; markDirty('prog_'+deck); }
     S.daily = {}; S.ach = {}; S.dojo = {}; runSet({n: 0, b: 0}); KC_MID = KC_TST = null; KC_LA = {}; for (const k of Object.keys(S.kaiwa || {})) S.kaiwa[k] = {u: now, z: now}; grKeep(null); for (const k of Object.keys(S.gram || {})) S.gram[k] = {u: now, z: now}; markDirty('gram', true); for (const k of Object.keys(S.eis || {})) S.eis[k] = {u: now, z: now}; markDirty('eis', true); eiNoDraft(); S.settings.upd = now; markDirty('meta', true); markDirty('ach', true); markDirty('dojo', true); markDirty('kaiwa', true); saveNow(); invalidateDecks(); closeSheet(); render(); toast('リセットしました'); },
 };
@@ -15259,7 +15331,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('[data-act],a,input,select,textarea,label,summary')) { const s = e.target.closest('.frow')?.querySelector('.switch'); if (s) { s.click(); return; } }
   const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
   const fn = ACT[t.dataset.act], inSheet = !!t.closest('#sheetroot');   // before fn: closing the sheet takes t out of the page
-  if (fn) { e.preventDefault(); fn(t, e); }
+  if (fn) { e.preventDefault(); if (moDue && MO_NEXT.has(t.dataset.act) && !locked()) moSettle(true); fn(t, e); }
   if (fn && inSheet && e.isTrusted && !sheetOpen()) TAPHOLD = Math.max(TAPHOLD, Date.now() + 350);   // a tap closed the sheet: its double tap's second tap does nothing on what was under it
 });
 document.addEventListener('touchstart', () => {}, {passive: true});   // iOS WebKit shows :active only on a page that listens for touches
