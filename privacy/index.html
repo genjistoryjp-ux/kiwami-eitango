@@ -329,7 +329,7 @@ a.hq-t:hover{background:var(--soft);border-color:var(--field-line)}
 .wsec h2 + h3{margin-top:0}
 .unl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
 .unl li{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.unl a{color:var(--blue);font-weight:700;text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unl a{color:var(--blue);font-weight:700;text-decoration:none;min-width:0;line-height:1.4}
 .unl span{flex:none;color:var(--sub);font-size:13px}
 .unl a::after{content:"";position:absolute;inset:0}
 @media (min-width:521px){.unl{column-gap:32px}}
@@ -391,7 +391,7 @@ ol.ms .mh .topb,ol.ms .mh .share{margin-left:0}
 .fm li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;align-items:baseline;font-size:15px;line-height:1.6}
 .fm li .etl{grid-row:span 6;align-self:start;margin:3px 0 0}
 .fm .fw{grid-column:2}
-.fm .fw{white-space:nowrap}
+.fm .fw a{white-space:nowrap}
 .fm a{font:700 17px/1.4 var(--en);color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .fm a:hover{color:var(--blue)}
 .fm small{margin-left:6px;font-size:13px;color:var(--sub)}
@@ -468,8 +468,8 @@ ol.ms > li{scroll-margin-top:16px}
 .u-find[hidden]{display:none}
 .u-find input{box-sizing:border-box;width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:400 16px var(--jp);color:var(--ink)}
 .u-find input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
-.u-none{margin:16px 0;color:var(--sub);font-size:14px}
-.u-none:empty{margin:0}
+.art .u-none{margin:12px 0;color:var(--sub);font-size:14px}   /* .art p (bigger, no space above) won over .u-none alone: the line stuck to the box */
+.art .u-none:empty{margin:0}
 .u-none a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .u-jump[hidden]{display:none}
 .u-jump{display:flex;gap:8px;margin:12px 0 0}
@@ -479,10 +479,10 @@ ol.ms > li{scroll-margin-top:16px}
 .u-ts{scroll-margin-top:8px}
 .wd h3.u-rg{margin:18px 0 0;padding:0 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
 .wl.ul2{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
-.wl.ul2 a{font-family:var(--jp);font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+.wl.ul2 a{font-family:var(--jp);font-size:15px;line-height:1.35;min-width:0;white-space:normal;flex:0 1 auto}
 .wl.ul2 span{flex:none;margin-left:auto;padding-left:8px}
 @media (min-width:900px){.u-jump a{flex:0 0 auto;padding:10px 22px}.u-find{max-width:440px}}
-.u-note{margin:12px 0 0}
+.wli .cnote.u-note{margin:12px 0 0}   /* .wli .cnote (below) won over .u-note alone: the note stuck to the buttons */
 @media (min-width:900px){.wl.ul2{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}}
 .wl a:hover{text-decoration:underline}
 .wl span{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -492,7 +492,8 @@ ol.ms > li{scroll-margin-top:16px}
 }
 
 /* 単語ページ: review fixes (one-meaning words, 熟語 phrases, pronunciation group, long words) */
-.wh .pr{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.wh .pr{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 12px;max-width:100%}   /* a long word on a narrow phone: the button goes to a second line */
+.wh .pr>span{overflow-wrap:anywhere}
 .wh h1.lw{font-size:clamp(30px,9.4vw,40px)}
 .wd .ph{font-family:var(--en);font-weight:700;margin-right:6px}
 .wd .gist.one .no{display:none}
@@ -812,14 +813,15 @@ ol.ms.one > li::before{display:none}
 .kh-lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .kyo .kh-s{margin:10px 0 0;font-size:13px;color:var(--sub);line-height:1.6}
 .ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.ks div{padding:10px 8px;text-align:center;min-width:0}
+.ks div{display:flex;flex-direction:column;justify-content:space-between;padding:10px 8px;text-align:center;min-width:0}
 .ks div + div{border-left:1px solid var(--line)}
-.ks dt{font-size:12px;color:var(--sub);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ks dt{font-size:12px;color:var(--sub);line-height:1.4;word-break:auto-phrase;text-wrap:balance}
 .ks dd{margin:2px 0 0;font:700 20px/1.2 var(--en)}
 .ks dd small{font:500 12px var(--jp);margin-left:1px}
 .ktoc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 0}
 .ktoc a{padding:11px 4px;text-align:center;white-space:nowrap;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;color:var(--ink);background:var(--card)}
 .ktoc a:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:359px){.ktoc{gap:5px} .ktoc a{padding:11px 2px;font-size:12px;letter-spacing:-.02em}}   /* 320 px: 何％読める stays inside its pill */
 .kyo .wsec{scroll-margin-top:8px}
 .kc-tab{display:flex;gap:4px;padding:4px;margin:0 0 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
 .kc-tab[hidden]{display:none}
@@ -1125,8 +1127,6 @@ ol.ms.one > li::before{display:none}
    li.th: a list item with its small picture */
 .wk p{line-height:1.9;margin:.6em 0}
 .wk h1{overflow-wrap:anywhere}
-.wk .wh .pr{flex-wrap:wrap;gap:0 12px;white-space:normal;max-width:100%}
-.wk .wh .pr>span{overflow-wrap:anywhere}
 .wk .wkuse{margin:6px 0 4px;font-size:13px;line-height:1.7;color:var(--sub)}
 .wk .wkalso{font-size:14px;color:var(--sub)}
 .wk .wkimg{margin:1.2em 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--soft)}
@@ -1188,7 +1188,7 @@ ol.ms.one > li::before{display:none}
     <li><b>保存するもの</b><span>学習記録（単語、会話、文法、英作の問題にいつ答えて、合っていたか。読んだ講義と付けた印も。英作は、書いた英文と自分で入れた問題も）、設定、自作の単語帳とメモ。ログイン中は、メールアドレスと名前、ユーザーID、ニックネームとアイコンも保存します。</span></li>
     <li><b>保存先と、見られる人</b><span>ログインしないと、この端末の中だけに保存します（ブラウザで開くアプリでは、下の「アクセス解析」のとおり、答えた単語と正誤の数字は送ります）。ログインすると、アカウント（GoogleのFirebase）にも保存します。ほかの人からは見えません（運営者が不具合を調べるときに見ることはあります）。友達のグループに入ると、そのグループの人にだけ、ニックネーム・アイコン・今週の数字（XP、解いた問題の数、連続日数）と、記録タブの記録（級、覚えた単語の数、目標、学習時間、正答数、学習した日と学習カレンダー、単語帳の進み、称号など）が見えます。グループを抜けると、そのグループからは消えます。</span></li>
     <li><b>送り先</b><span>アカウントの保存に Google の Firebase、ログインに Apple と Google、問い合わせと通報に Google フォームを使います。これらの会社にも、このポリシーと同じか同等の保護を求めています。通報の内容、グループコード、相手の名前とID、任意の返信先は対応のために保存します。</span></li>
-    <li><b>アクセス解析</b><span>このサイトとブラウザで開くアプリでは、Cloudflare Web Analytics、Google アナリティクスで、開かれた回数や見られたページ、どこから来たか、どのように使われたかを調べて、使いやすくするのに役立てています。Google アナリティクスは Cookie を使います。アプリからは、覚えた単語の数、学習した日数、解いた問題の数などの数字と、答えた単語とその正誤（アプリの単語帳の単語だけ）を送ります。みんなが間違えやすい単語を調べるためで、名前やメールアドレス、自作の単語帳の単語など入力した文字は送りません。Google アナリティクスは<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">オプトアウト アドオン</a>で止められます。くわしくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のデータの使い方</a>をご覧ください。</span></li>
+    <li><b>アクセス解析</b><span>このサイトとブラウザで開くアプリでは、Cloudflare Web Analytics、Google アナリティクスで、開かれた回数や見られたページ、どこから来たか、どのように使われたかを調べて、使いやすくするのに役立てています。Google アナリティクスは Cookie を使います。アプリからは、覚えた単語の数、学習した日数、解いた問題の数などの数字と、選んだ目標（共通テスト、難関大など）、答えた単語とその正誤（アプリの単語帳の単語だけ）を送ります。みんなが間違えやすい単語を調べるためで、名前やメールアドレス、自作の単語帳の単語など入力した文字は送りません。Google アナリティクスは<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">オプトアウト アドオン</a>で止められます。くわしくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のデータの使い方</a>をご覧ください。</span></li>
     <li><b>集計</b><span>アカウントの記録を、だれのものかわからない形にまとめて、出題の改善に使うことがあります。</span></li>
     <li><b>消し方</b><span>アプリの「設定 → 学習記録をリセット」で成績を初期化します（ログイン中はアカウントの記録も）。自作の単語帳は、その単語帳のページで消せます。アカウントごと消すときは「設定 → アカウントを削除」を使います。アカウントの記録、ユーザーID、特典を消し、自分で作った友達グループは解散して、入っているグループからは抜けます。アカウントの記録は、消すまで保存します。</span></li>
     <li><b>iPhoneアプリ</b><span>iPhoneアプリには、広告とアクセス解析は入っていません。Apple や Google でログインすると、ログインの確認に必要な情報（メールアドレスなど）をそのサービスから受け取ります。ログインの部品が、個人にひもづかない診断情報を送ることがあります。カメラと写真は、長文の単語を調べるときだけ使い、読み取りは端末の中で行います。写真はどこにも送りません。</span></li>
@@ -1202,7 +1202,7 @@ ol.ms.one > li::before{display:none}
     <li><b>責任について</b><span>このサイトとアプリの内容を使って生じたことについて、運営者は責任を負いかねます。リンク先のほかのサイトの内容についても同じです。</span></li>
     <li><b>内容の変更</b><span>このページの内容は、予告なく変えることがあります。変えたときは、下の日付を新しくします。</span></li>
   </ul>
-  <p class="upd">最終更新：2026年12月23日</p>
+  <p class="upd">最終更新：2027年1月1日</p>
 </article>
 </main>
 
@@ -1241,7 +1241,7 @@ ol.ms.one > li::before{display:none}
     <div class="ft-c">© 2026 極（きわみ）英単語</div>
   </div>
 </footer>
-<script src="/assets/sug.443eb7e2.js" defer></script>
+<script src="/assets/sug.3a37d659.js" defer></script>
 <script>if(location.hostname==="kiwami-eitango.com"){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-4FGEKWQYJH");var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-4FGEKWQYJH";document.head.appendChild(g);}</script><!-- Cloudflare Web Analytics --><script>if(location.hostname==="kiwami-eitango.com"){var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "5dedc341bc184ed59cae8fbf670adedf"}');document.body.appendChild(s)}</script>
 </body>
 </html>
